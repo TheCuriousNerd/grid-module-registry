@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
+import {mkdtempSync, symlinkSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -33,4 +33,15 @@ test('CLI check, add, failed edit, upgrade and removal', t => {
   assert.equal(run('remove',sample.id),0);
   assert.deepEqual(read('history.json').releases,[sample,update]);
   assert.deepEqual(read('index.json').modules,[]);
+});
+
+test('a symlinked CLI still rejects an invalid catalog', {skip:process.platform==='win32'}, t => {
+  const dir = mkdtempSync(join(tmpdir(),'catalog-link-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const link = join(dir,'check.mjs');
+  symlinkSync(fileURLToPath(new URL('catalog.mjs', import.meta.url)),link);
+  writeFileSync(join(dir,'invalid.json'),'{}');
+  const result = spawnSync(process.execPath,[link,'invalid.json'],{cwd:dir,encoding:'utf8'});
+  assert.equal(result.status,1);
+  assert.match(result.stderr,/Expected a v1 registry/);
 });

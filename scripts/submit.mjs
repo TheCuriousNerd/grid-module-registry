@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, realpathSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { checkRegistry, parse, pin, readRegistry, validate } from './catalog.mjs';
@@ -97,7 +97,7 @@ export function propose(base, entry, removeId) {
   return next;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const [command,input,path,ref] = process.argv.slice(2);
   if (command === 'init') {
     process.stdout.write(format(await draft(input,path,ref)));

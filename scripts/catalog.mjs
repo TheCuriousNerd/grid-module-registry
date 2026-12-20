@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { readFileSync, lstatSync } from 'node:fs';
+import { existsSync, realpathSync, readFileSync, lstatSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -89,7 +89,7 @@ export function checkRegistry(state, base) {
   check(archived.length === 0, 'Only superseded or removed releases can be archived');
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const [arg, path] = process.argv.slice(2);
   if (arg === '--pin') console.log(pin(readFileSync(path)));
   else if (arg && arg !== '--base') console.log('Valid catalog. Entries:',validate(readFileSync(arg)));

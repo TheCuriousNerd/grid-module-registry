@@ -26,6 +26,7 @@ jobs:
         run: |
           set -eu
           trusted=$(mktemp -d)
+          trusted=$(cd "$trusted" && pwd -P)
           # Only the initial migration starts from the single-file validator.
           if [ "$BASE" = d55c090abcfa7e3a54aa6dc870a7c3dabd34777c ]; then
             git show "$BASE:scripts/catalog.mjs" > "$trusted/catalog.mjs"
