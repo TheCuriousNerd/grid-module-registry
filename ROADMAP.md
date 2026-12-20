@@ -16,6 +16,12 @@ For each accepted release, retain the version, source revision, integrity hash, 
 
 Let users choose an older compatible version for installation or replace the installed version with it. Recheck dependencies and integrity before switching. Warn when a newer version has migrated saved data. Rolling back code does not undo data migrations.
 
+## Alpha · Optional release channels
+
+Publishers can maintain one or more channels under the same module ID and publisher. **Stable** is for general use, **Beta** previews upcoming features, **Alpha** offers experimental releases and **Nightly** tracks frequent development builds. Maintaining a single channel is sufficient. A channel selects an update stream. Maturity describes an individual release.
+
+Keep only the default release in the v1 index for Grid Zero 0.0.42. Store additional channels separately for clients that support them. Let each profile explicitly opt into another channel and switch back. Check for updates within the selected channel and respect version pins. When switching would install an older version, apply the existing rollback and saved-data warnings.
+
 ## Alpha · Installed module updates
 
 Periodically check configured registries for updates by default. Let users disable automatic checks, check manually, skip a release or pin an installed version. Show the current and proposed versions, publisher, compatibility, release notes and changes to access or saved data. Install only when the user chooses to update. Recheck publisher identity, dependencies and integrity before switching versions.
@@ -288,6 +294,10 @@ Connect Grid Editor to developer workspaces so authors can create, edit, debug a
 ## Future · Graphical submission tool
 
 Explore a form in Grid or on the web with a live preview of how the module will appear in Browse. Use the same listing format, validation rules and maintainer review process as the terminal wizard.
+
+## Future · Custom release channels
+
+Let publishers define additional named channels for long-term support, legacy hardware, development branches or specialized editions. Explain the purpose of each channel before users opt in and preserve the single default listing for older clients.
 
 ## Future · Configurable automatic installation
 
