@@ -128,6 +128,12 @@ Explore reviews signed with portable Grid identities. Let independent registries
 
 The [submission helper](CONTRIBUTING.md#generate-a-draft) resolves GitHub revisions, reads add-on manifests and calculates integrity pins. For Alpha, add a terminal wizard that walks developers through the remaining questions in plain language, validates their answers and previews the listing and pull request description. Keep the existing JSON and individual commands available for automation. Developers review and certify their own submissions.
 
+From an existing registry checkout, offer to create a local branch and prepare the catalog changes. Show the diff, destination and proposed pull request before submission. Require explicit confirmation before committing, pushing or opening a pull request. Developers can stop at any step and finish manually. Leave the certification checkbox for the developer to complete.
+
+## Future · Automated repository setup
+
+Let developers start with their module repository and a GitHub sign-in. Offer to fork and clone the registry, prepare a branch and submit a pull request after review, without requiring manual Git setup. Keep personal certification and maintainer approval in place.
+
 ## Future · Graphical submission tool
 
 Explore a form in Grid or on the web with a live preview of how the module will appear in Browse. Use the same listing format, validation rules and maintainer review process as the terminal wizard.
