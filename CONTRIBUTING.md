@@ -74,3 +74,5 @@ For removal, identify the listing, explain why it should be removed and describe
 By submitting a change for inclusion, you confirm that you have the right to contribute it under the [registry licenses](LICENSE.md). You dedicate original catalog metadata under CC0 1.0, license tooling changes under MIT and license documentation changes under CC BY 4.0.
 
 Write your own short listing description or obtain permission to dedicate it under CC0. Link to third-party documentation, artwork and videos rather than copying them into the catalog. The module itself keeps its own license. Include a link to that license in your submission.
+
+Check the contributor certification at the end of the PR description when you are ready to certify. Keep the wording and link intact. If the check fails, edit the description and save it to rerun the check. No per-commit sign-off is required. See [governance](GOVERNANCE.md) for review and merge requirements.

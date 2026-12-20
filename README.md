@@ -20,7 +20,7 @@ Run the checks with Node.js 22 or newer. No package installation is required.
 
 ```sh
 node scripts/catalog.mjs
-node --test scripts/catalog.test.mjs
+node --test scripts/*.test.mjs
 ```
 
 GitHub Actions runs both checks on pull requests and pushes to main. The checks validate the index offline. Maintainers separately verify the publisher, license, source, hash and behavior before accepting a listing.
@@ -30,3 +30,7 @@ Report security concerns privately to [grid@thecuriousnerd.com](mailto:grid@thec
 ## Licensing
 
 Catalog metadata is dedicated under CC0 1.0. Tooling uses MIT and documentation uses CC BY 4.0. Each module keeps its own license. See the [registry licenses](LICENSE.md) for reuse, credit and branding details.
+
+## Governance
+
+Community members can submit and review changes. The maintainer makes the final decision on listings. See [how registry decisions are made](GOVERNANCE.md).

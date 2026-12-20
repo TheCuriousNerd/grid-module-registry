@@ -6,7 +6,7 @@ Copyright © 2026 Alexander Strupinski (TheCuriousNerd). Contributors retain rig
 | --- | --- |
 | [Catalog](index.json), including original listing metadata and the compilation | [CC0 1.0 Universal](LICENSES/CC0-1.0.txt) |
 | Validation scripts, tests and automation in `scripts/` and `.github/workflows/` | [MIT](LICENSES/MIT.txt) |
-| README, roadmap, contribution guide, pull request template and original explanatory text in this notice | [Creative Commons Attribution 4.0 International](LICENSES/CC-BY-4.0.txt) |
+| README, roadmap, governance, contribution guide, pull request template and original explanatory text in this notice | [Creative Commons Attribution 4.0 International](LICENSES/CC-BY-4.0.txt) |
 
 The license texts in `LICENSES/` retain their own terms. Each dedication or license applies only to rights the contributor has authority to grant.
 

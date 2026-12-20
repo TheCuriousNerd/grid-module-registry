@@ -1,0 +1,15 @@
+# Grid Zero Module Registry governance
+
+Anyone with repository access can propose listings, test changes, discuss policy and review pull requests. Alexander Strupinski (TheCuriousNerd) maintains the official catalog and is the only person authorized to merge into main. Community reviews inform that decision. No additional approving review is required.
+
+## How a listing is accepted
+
+1. Open a pull request using the [submission guide](CONTRIBUTING.md). The submitter checks the certification in the PR description. A maintainer cannot certify for someone else.
+2. Keep the branch current with main. The catalog and certification checks must pass. The checkbox records a declaration. The maintainer still reviews the submitter’s authority, source, license, integrity pin and disclosures.
+3. Address review feedback and resolve all review conversations. The maintainer reviews the final changes, verifies the certification and merges or explains what needs to change.
+
+Only the maintainer is exempt from the restriction on who may update main. The normal merge path requires both checks and resolved conversations. Force pushes and branch deletion are prohibited.
+
+For a disputed listing, send evidence about the publisher, source and affected version in an issue or pull request. The maintainer can reconsider a decision when new information becomes available. Report suspected compromise privately to grid@thecuriousnerd.com.
+
+These decisions govern the official registry. Developers can distribute modules directly or maintain independent catalogs.
