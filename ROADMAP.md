@@ -108,6 +108,12 @@ Transfer the package with its publisher identity, original source, version, inte
 
 Recipients review and approve installation. Show which checks could be completed offline. A hash supplied by the sender alone cannot establish publisher identity.
 
+## Alpha · Publisher-scoped module IDs
+
+Encourage new modules to use `ext.<publisher>.<module>`, such as `ext.example.sketchbook`. Preserve existing IDs and reserve `core.*` and bundled IDs. Display the current publisher alongside the module name so different publishers can use the same display name.
+
+Keep IDs unique within this catalog for Grid Zero 0.0.42. Independent registries need no central namespace registration. A prefix alone cannot establish ownership. Keep the ID stable across verified transfers and show the current publisher even when the original prefix differs.
+
 ## Alpha · Module identity across registries
 
 Identify a module by its publisher and module ID. Use verified control of the publisher’s source repository as evidence of identity. Record the publisher, repository and registry used at installation so users can trace where an update comes from.
@@ -282,6 +288,10 @@ Explore portable publisher keys so users can verify continuity across repository
 ## Future · Automated module health monitoring
 
 Periodically check source and download availability, repository archival status, compatibility and known security advisories. Send findings to the maintainer for review before changing a listing. A failed check alone never establishes abandonment.
+
+## Future · Cryptographic namespaces
+
+Explore binding module namespaces to publisher keys so independent registries can distinguish identical names without relying on GitHub usernames or domain ownership. Retain readable names and plan for key rotation, recovery and verified transfers while preserving existing references.
 
 ## Future · Signed publisher transfers
 
