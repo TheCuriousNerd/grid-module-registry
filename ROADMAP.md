@@ -22,6 +22,10 @@ Publishers should declare supported runtime version ranges and list required and
 
 The planned Module Hub display distinguishes four outcomes. A supported runtime with all dependencies is **Compatible**. A missing optional dependency means **Limited functionality**. A confirmed unmet requirement means **Incompatible**. Show **Unknown** when the client lacks enough information to decide.
 
+## Alpha · Platform declarations
+
+Publishers can choose **Platform-independent** for modules that use standard Grid APIs without platform-specific requirements. Otherwise, mark Windows, macOS, Linux, browser, mobile and WebXR as **Supported**, **Limited**, **Untested** or **Unsupported**. Explain limitations such as a keyboard requirement or desktop-only file access. Keep actual test results separate so a portability claim never implies testing on every platform.
+
 ## Alpha · Dependency installation
 
 Grid should reuse compatible installed modules and look for missing dependencies in registries the user has configured. Never add or trust a new registry automatically.
@@ -188,6 +192,8 @@ Explore portable publisher keys so users can verify continuity across repository
 Explore how to resolve nested dependencies, detect cycles and find versions that satisfy several modules at once. When requirements conflict, explain which modules need incompatible versions and let the user review possible solutions before changing an existing installation.
 
 ## Future · Granular capability detection
+
+Evaluate declared requirements against the current hardware, input devices, client APIs and server capabilities. Show which requirements are missing or unknown and which features remain usable. Keep publisher platform guidance visible alongside the result.
 
 Let modules declare individual APIs, interface versions and device capabilities. Clients should check what the running environment provides, including replacements supplied by custom core images and independent clients. For example, a drawing module could require spatial rendering and optionally use pressure input. A compatible implementation should be able to satisfy those requirements under its own name.
 
