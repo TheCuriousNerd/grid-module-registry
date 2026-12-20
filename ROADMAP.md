@@ -54,6 +54,12 @@ Store one copy of identical verified package bytes per Grid installation. Check 
 
 Each profile can select one version per module. Different profiles can select different versions. Keep package files until no profile or retained recovery dependency needs them. Updating or uninstalling in one profile leaves the others unchanged.
 
+## Alpha · Guest module sessions
+
+Both persistent and temporary guests can install external modules, configure permissions and export module data. Persistent guests retain their installations, permissions, settings and data across sessions.
+
+For temporary guests, keep installations, trust decisions, permissions, settings, managed data and recovery snapshots scoped to the session. Before leaving with unsaved module data, warn the guest and offer export. Clear session records when the session ends. Preserve explicit exports and external files. Verified package bytes may remain in the shared cache without retaining the guest’s installation or personal records.
+
 ## Alpha · Dependency installation
 
 Grid should reuse compatible installed modules and look for missing dependencies in registries the user has configured. Never add or trust a new registry automatically.
@@ -168,6 +174,10 @@ Let authors supply a portable 3D model, interface or simplified behavior built w
 ## Future · Temporary sandboxed modules for shared spaces
 
 Explore running a module in an isolated sandbox for the duration of a visit without a permanent installation. Define how visitors grant capabilities, how the runtime isolates each space’s data and how it stops temporary code and releases its permissions when the visitor leaves. Keep the option to continue without the module.
+
+## Future · Guest policies
+
+Let the machine owner configure guest installation permissions, storage quotas, network access and approved module lists. Show guests which restrictions apply before they install a module.
 
 ## Future · Administrator-managed installation
 
