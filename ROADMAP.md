@@ -156,6 +156,10 @@ When a release is confirmed malicious or compromised, delist the affected releas
 
 Grid should warn users whose installed copies match the advisory and offer to disable or remove the module. The user decides what to do. Delisting alone should never disable an installation or flag unaffected releases.
 
+## Alpha · Listing eligibility
+
+Apply the [official registry’s eligibility rules](GOVERNANCE.md#listing-eligibility) during maintainer review of new listings and updates. Independent catalogs can set their own policies.
+
 ## Alpha · Community nominations
 
 Anyone can [nominate a public module](CONTRIBUTING.md#nominate-a-module) through GitHub Issues. Require publisher confirmation and a reviewed, certified pull request before listing it.

@@ -2,6 +2,8 @@
 
 A listing points to your independently hosted client. You can also distribute a module directly or run your own registry. No promotional materials or registry account are required.
 
+Check the [listing eligibility rules](GOVERNANCE.md#listing-eligibility) before you submit. Describe what the module actually does, including any data it collects and how it affects other users or systems.
+
 ## Nominate a module
 
 If someone else publishes a module you would like to see listed, search the catalog and existing issues first. Open a [module nomination](https://github.com/TheCuriousNerd/grid-module-registry/issues/new?template=nominate.yml) with the module name, a public project link and a short description in your own words. No fork, code upload or contributor certification is needed to nominate a module.
@@ -143,7 +145,7 @@ Open **Check catalog → Summary** on the pull request to compare the proposed l
 
 To reproduce the report locally, run `node scripts/review.mjs /path/to/approved-registry` from the proposed registry checkout using trusted tooling. The command validates the proposed catalog and its history offline. It compares metadata and cannot detect undeclared code changes.
 
-The maintainer checks publisher control, license and redistribution terms, source revision and integrity, literal JS manifest, required services, dependency ranges and privacy declarations. Check anonymous browser access including CORS, redirects and size limits. Inspect source before testing it in an isolated profile. Try installation, launch, disable, re-enable, removal and, where applicable, an upgrade. Record what you could not test. Automation does not establish ownership, runtime safety or legal rights.
+The maintainer reviews eligibility and checks publisher control, license and redistribution terms, source revision and integrity, literal JS manifest, required services, dependency ranges and privacy declarations. Check anonymous browser access including CORS, redirects and size limits. Inspect source before testing it in an isolated profile. Try installation, launch, disable, re-enable, removal and, where applicable, an upgrade. Record what you could not test. Automation does not establish ownership, runtime safety or legal rights.
 
 ## Contribution terms
 

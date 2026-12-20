@@ -2,6 +2,20 @@
 
 Anyone with repository access can nominate modules, test changes, discuss policy and review pull requests. Alexander Strupinski (TheCuriousNerd) maintains the official catalog and is the only person authorized to merge into main. Community reviews inform that decision. No additional approving review is required.
 
+## Listing eligibility
+
+The official registry welcomes experimental, commercial, unconventional and controversial modules that meet the submission requirements. These rules apply to listings in this catalog. Developers can distribute modules directly and independent registries can set their own policies.
+
+### Grounds for declining or removing a listing
+
+- Malware, credential theft or deliberately destructive behavior.
+- Undisclosed surveillance or data collection.
+- Fraud, impersonation or deceptive functionality.
+- Deliberate interference with other users or systems without authorization.
+- Unlawful content or functionality.
+
+The maintainer reviews the listing and the behavior of the submitted release. If a release violates these rules, the maintainer may decline or remove it and explain the applicable rule without exposing sensitive information. Report suspected security incidents privately to [grid@thecuriousnerd.com](mailto:grid@thecuriousnerd.com).
+
 ## Community nominations
 
 Anyone can [nominate a publicly available module](CONTRIBUTING.md#nominate-a-module). Check for duplicates, identify the original publisher and invite them to participate. Verify agreement through an established publisher account or the source repository before accepting a submission from a representative. A publisher’s own listing PR can serve as confirmation. Record the outcome without exposing private correspondence.
