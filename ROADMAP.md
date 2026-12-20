@@ -8,6 +8,16 @@ For a GitHub listing, use a full commit ID and a separate path. Reviewers check 
 
 If a publisher removes a release, new installations may fail. The registry cannot recover the file from its hash. Removing a listing leaves installed copies in place.
 
+## Alpha · Module compatibility
+
+Publishers should declare supported runtime version ranges and list required and optional module dependencies by ID and applicable version range. Explain what still works when an optional dependency is missing. Record these details in the submission until the catalog and Module Hub support structured declarations.
+
+The planned Module Hub display distinguishes four outcomes. A supported runtime with all dependencies is **Compatible**. A missing optional dependency means **Limited functionality**. A confirmed unmet requirement means **Incompatible**. Show **Unknown** when the client lacks enough information to decide.
+
+## Future · Granular capability detection
+
+Let modules declare individual APIs, interface versions and device capabilities. Clients should check what the running environment provides, including replacements supplied by custom core images and independent clients. For example, a drawing module could require spatial rendering and optionally use pressure input. A compatible implementation should be able to satisfy those requirements under its own name.
+
 ## Future · Optional archival mirrors
 
 Explore preserving the exact files needed to install accepted releases when the original host is unavailable. A mirror would serve the reviewed release files without copying the publisher’s entire Git history.
