@@ -24,6 +24,8 @@ Periodically check configured registries for updates by default. Let users disab
 
 Before updating a module, automatically snapshot its Grid-managed data for the active profile. Record the publisher, module ID, version, time and size. Offer recovery after a failed update and let users review snapshots and configure retention and storage limits in Cyberdeck Data Management.
 
+Enable automatic cleanup by default. Set the initial limits to three snapshots per module, 30 days of retention and 2 GB total across modules. Let users adjust these settings and protect individual snapshots. Automatic cleanup must always preserve each module’s latest recovery snapshot and every manually protected snapshot, even when they exceed a limit. Warn the user if there is no room for a new snapshot after cleanup.
+
 Let users restore managed data separately from switching to an available, verified earlier release. Show any changes that restoration would overwrite and ask for confirmation. Leave external files and saved spaces untouched. A data snapshot does not guarantee that the old executable will still be available.
 
 ## Alpha · Module compatibility
@@ -128,6 +130,10 @@ Let users filter Module Hub by maturity level and remember whether to show exper
 ## Future · Optional decentralized synchronization
 
 Let users opt in to synchronizing selected module data directly between their devices, through self-hosted storage or through a provider they trust. Keep local use and encrypted transfers available without an official Grid account. Explore how to handle conflicting offline changes and revoke a device’s access.
+
+## Future · Efficient snapshot storage
+
+Explore incremental snapshots, deduplication of identical content and cleanup based on available disk space. Preserve the data needed to restore retained snapshots, including any shared content or earlier data they depend on.
 
 ## Future · Transactional module updates
 
