@@ -17,3 +17,7 @@ How did you check the client hash? Which Grid version and platforms did you test
 Optional extras such as demos, documentation, changelogs or support links are welcome. A link to your README is enough.
 
 Use **N/A** for questions that do not apply. Keep secrets and private user data out of the PR.
+
+## Contributor certification
+
+- [ ] I confirm that I have the right to submit this material under the [registry’s contribution terms](https://github.com/TheCuriousNerd/grid-module-registry/blob/main/CONTRIBUTING.md#contribution-terms) and that the information provided is accurate to the best of my knowledge.
