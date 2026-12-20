@@ -2,7 +2,7 @@
 
 This is the default catalog for **Cyberdeck → Modules → Browse** in [Grid Zero](https://github.com/TheCuriousNerd/grid). The catalog lists independently distributed client modules. Hello Grid, Player Stats and AI Dev already ship with Grid and appear separately.
 
-[Browse the catalog](index.json) · [Submit a module](CONTRIBUTING.md) · [Registry format](https://github.com/TheCuriousNerd/grid/blob/v0.0.42/docs/module-registry/README.md)
+[Browse the catalog](index.json) · [Roadmap](ROADMAP.md) · [Submit a module](CONTRIBUTING.md) · [Registry format](https://github.com/TheCuriousNerd/grid/blob/v0.0.42/docs/module-registry/README.md)
 
 ## Using the catalog
 
