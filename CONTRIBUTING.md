@@ -30,6 +30,18 @@ node scripts/catalog.mjs --pin /path/to/client.js
 
 See the [field reference](CATALOG.md) for accepted values and source formats.
 
+## Release notes
+
+Add a short `releaseNotes` line for each new version of an already listed module, including new channels and relistings. First submissions can omit it. An exact promotion keeps the approved release unchanged. One sentence is enough for a small fix.
+
+```json
+{ "releaseNotes": "Fixed a crash when reopening a sketch." }
+```
+
+Mention breaking changes, new permissions and saved-data migrations when relevant. Update the corresponding disclosures. Provide a full changelog through `links.changelog` if useful.
+
+When you run `init` with an explicit GitHub release tag, the helper checks that the tag resolves to the pinned commit and suggests a line from the release body plus a changelog link when available. Review and edit the draft before submission. Use your own wording if you lack permission to contribute the upstream text under the registry terms. For missing or unsuitable notes, write the summary yourself.
+
 ## Categories and tags
 
 Choose the main task people will use the module for. Use **Other** if none fits.

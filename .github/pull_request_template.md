@@ -1,6 +1,6 @@
 ## What changes?
 
-Give the module ID, version and change summary. For updates, explain any compatibility or data migration concerns.
+Identify the release and summarize any changes missing from the generated notes. Highlight breaking changes, new permissions and saved-data migrations where applicable.
 
 ## Source and rights
 

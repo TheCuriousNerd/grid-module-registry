@@ -51,7 +51,7 @@ test('beta update archives only beta, flags sensitive changes and protects immut
 });
 
 test('default updates, switching defaults, removal and delisting preserve distinct history',()=>{
-  const next = propose(state,channelDraft(state,'stable',{...stable,version:'1.0.1'}));
+  const next = propose(state,channelDraft(state,'stable',{...stable,version:'1.0.1',releaseNotes:'Fixed undo.'}));
   assert.deepEqual(next.history.releases,[stable]);
   assert.deepEqual(next.index.modules[0].channels.beta,beta);
   const switched = propose(state,{...beta,channel:'beta',channels:{stable}});

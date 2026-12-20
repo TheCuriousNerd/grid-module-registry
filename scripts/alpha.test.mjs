@@ -13,7 +13,7 @@ const blank = () => ({
 const entry = fields => ({...structuredClone(example), ...fields});
 const accept = item => validate(Buffer.from(JSON.stringify({...blank().index,modules:[item]})));
 const base = propose(blank(),entry());
-const updated = propose(base,entry({version:'1.1.0',integrity:pin(Buffer.from('changed'))}));
+const updated = propose(base,entry({version:'1.1.0',releaseNotes:'Added a brush.',integrity:pin(Buffer.from('changed'))}));
 
 test('require identity, exact pins, license, compatibility and privacy', () => {
   for (const key of Object.keys(example).filter(k => !['tags','links','path'].includes(k))) {

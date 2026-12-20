@@ -127,6 +127,15 @@ export function checkRegistry(state, base) {
     archived.splice(pos,1);
   }
   check(archived.length === 0, 'Only superseded or removed releases can be archived');
+
+  // An unchanged release may switch channels without rewriting its approved metadata.
+  const known = new Set([...base.history.releases,...base.index.modules].map(item => item.id));
+  const approved = new Map(base.index.modules.map(item => [item.id,releases(item)]));
+  for (const item of active) {
+    if (!known.has(item.id) || item.releaseNotes) continue;
+    const retained = approved.get(item.id)?.some(old => isDeepStrictEqual(old,item) || isPromotion(old,item));
+    check(retained, 'Add releaseNotes describing what changed for ' + releaseKey(item) + ' ' + item.version);
+  }
 }
 
 if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {

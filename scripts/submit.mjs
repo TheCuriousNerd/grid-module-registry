@@ -53,6 +53,28 @@ export async function draft(repo, path = '', ref = 'HEAD', request = fetch) {
   };
 }
 
+// Import suggestions only during draft creation. Verification never needs release metadata.
+export async function initialDraft(repo, path, ref, request = fetch) {
+  const entry = await draft(repo,path,ref,request);
+  if (!ref || ref === 'HEAD' || /^[a-f0-9]{40}$/i.test(ref)) return entry;
+  const api = 'https://api.github.com/repos/' + repo.slice('https://github.com/'.length).replace(/\/$/,'');
+  try {
+    const release = parse(await download(api + '/releases/tags/' + ref,256*1024,request));
+    if (release.tag_name !== ref || release.draft || typeof release.body !== 'string') return entry;
+    // A branch can have the same name as a tag. Confirm the pinned commit.
+    const tag = parse(await download(api + '/commits/refs/tags/' + ref,256*1024,request));
+    if (entry.repository !== repo.replace(/\/$/,'') + '/tree/' + tag.sha) return entry;
+    const note = release.body.split(/\r?\n/).map(line => line.trim())
+      .find(line => line && !line.startsWith('#') && !line.startsWith('<!--'));
+    if (note && note.length <= 1000 && !/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/u.test(note))
+      entry.releaseNotes = note;
+    entry.links = {changelog:repo.replace(/\/$/,'') + '/releases/tag/' + ref};
+  } catch {
+    // Missing releases, rate limits and invalid optional metadata must not block manual input.
+  }
+  return entry;
+}
+
 // Explicit reviewer operation. Never run network checks against submitted URLs in CI.
 export async function verifySource(entry, request = fetch) {
   const match = /^https:\/\/github\.com\/([\w-]+)\/([\w.-]+)\/tree\/([a-f0-9]{40})$/.exec(entry.repository);
@@ -89,6 +111,8 @@ export function summary(entry) {
     (i === 0 ? 'Default channel: ' : 'Channel: ') + (entry.channel ?? 'stable'),
     entry.name + ' (' + entry.id + ' ' + entry.version + ')',
     entry.description,
+    ...(entry.releaseNotes ? ['Release notes: ' + entry.releaseNotes] : []),
+    ...(entry.links?.changelog ? ['Changelog: ' + entry.links.changelog] : []),
     entry.category + ' / ' + entry.publisher.id,
     entry.repository ?? entry.url,
     entry.path ?? entry.revision ?? 'root addon.json',
@@ -155,7 +179,7 @@ export function propose(base, entry, removeId) {
 if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const [command,input,path,ref] = process.argv.slice(2);
   if (command === 'init') {
-    process.stdout.write(format(await draft(input,path,ref)));
+    process.stdout.write(format(await initialDraft(input,path,ref)));
   } else if (command === 'promote' && input && path && ref) {
     const base = readRegistry();
     checkRegistry(base);

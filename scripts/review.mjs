@@ -64,6 +64,7 @@ export function review(base, next) {
       lines.push('Check the removal reason and archived release.', '', '    Removed ' + old.version);
       continue;
     }
+    if (current.releaseNotes) lines.push('    Release notes: ' + display(current.releaseNotes), '');
     if (sourceRelease) {
       lines.push('Exact release from ' + sourceRelease.channel + ' · ' + current.version + '.',
         'Recheck the pin, compatibility and disclosures. Maintainer approval required.', '',

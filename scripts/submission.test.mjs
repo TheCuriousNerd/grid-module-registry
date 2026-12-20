@@ -26,7 +26,7 @@ test('CLI check, add, failed edit, upgrade and removal', t => {
   assert.equal(run('apply','draft.json'),1);
   assert.deepEqual(read('index.json').modules,[sample]);
   assert.equal(read('history.json').releases.length,0);
-  const update={...sample,version:'1.0.1',integrity:'sha256-'+'f'.repeat(64)};
+  const update={...sample,version:'1.0.1',releaseNotes:'Fixed undo.',integrity:'sha256-'+'f'.repeat(64)};
   save('draft.json',update);
   assert.equal(run('apply','draft.json'),0);
   assert.deepEqual(read('history.json').releases,[sample]);

@@ -66,11 +66,14 @@ export function validatePublishers(records, check) {
 
 export function validateEntry(entry, check) {
   fields(entry, ['id','name','version','description','category','tags','icon','publisher','license',
-    'repository','path','url','revision','integrity','compatibility','privacy','links','signature'], 'entry', check);
+    'repository','path','url','revision','integrity','compatibility','privacy','links','signature','releaseNotes'], 'entry', check);
   const {id,name,version,description,category,tags = [],icon,publisher,license,repository,path,
     url,revision,integrity,compatibility,privacy,links,signature} = entry;
   check(validID(id) && !id.startsWith('core.') && !bundled.has(id), 'invalid or bundled module ID');
   check(plain(name) && plain(description,1000), 'provide a name and description');
+  if (entry.releaseNotes !== undefined)
+    check(plain(entry.releaseNotes,1000) && !/[\u0080-\u009f\u2028\u2029]/u.test(entry.releaseNotes),
+      'releaseNotes must be a short plain-text line (1–1,000 characters)');
   check(validVersion(version), 'expected a three-part module version');
   check(icon === undefined || (plain(icon) && /^grid:[a-z][A-Za-z0-9]*$/.test(icon)), 'invalid icon');
   check(categories.includes(category), 'unknown category');

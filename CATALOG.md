@@ -13,6 +13,7 @@ The root [index](index.json) stays at format `grid-module-registry`, version 1. 
 | id | Unique external ID, up to 128 characters. Begin with an ASCII letter or digit. Dots, underscores, colons and hyphens are also allowed. Reserve core.* and the three bundled IDs. |
 | name, description | Trimmed text up to 128 and 1,000 characters respectively. |
 | version | Three numeric components with optional prerelease and build identifiers, matching the JS manifest. Build labels alone do not distinguish releases. |
+| releaseNotes | One trimmed plain-text line, up to 1,000 characters. Required for new versions after initial listing. See [release notes](CONTRIBUTING.md#release-notes). |
 | category, tags | One [category](CONTRIBUTING.md#categories-and-tags). Optional tags are unique ignoring case and at most 64 characters each. |
 | icon | Optional Grid icon token such as `grid:puzzle`. |
 | publisher | An object with a display name and stable id. Use `github:owner` in lowercase for GitHub, or the HTTPS origin for direct hosting. |

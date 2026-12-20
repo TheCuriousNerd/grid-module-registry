@@ -13,7 +13,7 @@ const sample = JSON.parse(readFileSync(new URL('../examples/listing.json',import
 const blank = {index:{format:'grid-module-registry',version:1,modules:[]},
   history:{format:'grid-module-history',version:1,releases:[]}, publishers:{}};
 const base = propose(blank,sample);
-const patch = {...sample,version:'1.0.1',integrity:'sha256-'+'f'.repeat(64),
+const patch = {...sample,version:'1.0.1',releaseNotes:'Fixed undo.',integrity:'sha256-'+'f'.repeat(64),
   repository:sample.repository.replace(/[a-f0-9]{40}$/, 'a'.repeat(40))};
 
 test('new, delisted and returning releases have distinct review paths',()=>{

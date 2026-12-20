@@ -319,6 +319,10 @@ Let publishers recommend a successor channel, specify compatible source and dest
 
 Let users choose a preferred channel across modules and override it per module. Keep explicit subscriptions and version pins intact when publisher defaults change. Require explicit opt-in for Nightly.
 
+## Future · Structured changelogs
+
+Support categorized changes, security fixes, breaking changes, migrations and deprecations. Let clients combine notes for skipped versions along the user’s update path, keeping important warnings and release boundaries visible.
+
 ## Future · Automated promotion pipelines
 
 Allow publishers to define minimum testing periods, required test results and automated compatibility checks before proposing a promotion. Attach the results to the review and preserve the exact tested release.
