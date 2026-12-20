@@ -134,6 +134,10 @@ From an existing registry checkout, offer to create a local branch and prepare t
 
 Ask developers to select all applicable [privacy categories](CATALOG.md#compatibility-and-privacy) or explicitly choose “None of the above.” Ask for details only where applicable. Ask separately whether execution is sandboxed or unrestricted. Show the complete disclosure and require confirmation before recording unselected categories as `none`. An unanswered checklist stays incomplete.
 
+### Incremental listing updates
+
+Start from the current listing, preserve its ID and publisher, and refresh the version, source revision and integrity pin. Ask what changed and collect release notes. Let developers review unchanged answers together and edit affected sections, including permissions, privacy, licensing, pricing, dependencies, compatibility and saved data. Show the differences and require confirmation that the whole listing remains accurate before submission.
+
 ## Future · Source-assisted privacy review
 
 Explore analyzing module source without running it to suggest capabilities and flag possible omissions. Explain each suggestion so developers can confirm or correct it. Keep the developer responsible for the final disclosures even when analysis finds nothing.
@@ -148,7 +152,7 @@ Explore a form in Grid or on the web with a live preview of how the module will 
 
 ## Future · Update detection
 
-Offer an opt-in way to watch upstream releases. Proposed updates should open reviewable pull requests and require maintainer approval.
+Offer an optional GitHub Action that publishers can install in their module repositories. When a publisher releases a new version, prepare a registry update pull request with the proposed changes. The developer still reviews and personally certifies the submission, and the maintainer reviews and approves it before merge.
 
 ## Future · Optional automatic revocation
 
