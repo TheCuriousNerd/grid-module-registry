@@ -6,7 +6,7 @@ This is the default catalog for **Cyberdeck → Modules → Browse** in [Grid Ze
 
 ## List a module
 
-Review the [official registry’s eligibility rules](GOVERNANCE.md#listing-eligibility) before submitting or nominating a module.
+Both open-source and proprietary modules are welcome when free to download and use. Optional donations and disclosed integrations with paid external services are allowed. Review the [official registry’s eligibility rules](GOVERNANCE.md#listing-eligibility) before submitting or nominating a module.
 
 Use the [submission helper](CONTRIBUTING.md#generate-a-draft) to pin a public GitHub release and compute a client hash. Review the [example](examples/listing.json) and [field reference](CATALOG.md). Publisher designations and archived releases live outside the active catalog. Grid 0.0.42 continues to read the v1 fields.
 

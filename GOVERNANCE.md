@@ -4,7 +4,13 @@ Anyone with repository access can nominate modules, test changes, discuss policy
 
 ## Listing eligibility
 
-The official registry welcomes experimental, commercial, unconventional and controversial modules that meet the submission requirements. These rules apply to listings in this catalog. Developers can distribute modules directly and independent registries can set their own policies.
+The official registry lists modules that are free to download and use. Both open-source and proprietary modules qualify, including software developed by companies. Experimental, unconventional and controversial modules are welcome under the same rules.
+
+Every listed release must make all its module features available without a purchase, subscription, time limit or paid unlock. Donations are welcome when entirely optional and confer no additional module features.
+
+A free module may connect to an independent service that charges for access or usage. Disclose which service costs money, which features use it and whether it is required or optional. A payment that unlocks module functionality through an external checkout still counts as a paid unlock.
+
+This policy applies only to the official catalog. Developers can distribute paid modules directly or through independent registries under their own policies.
 
 ### Grounds for declining or removing a listing
 

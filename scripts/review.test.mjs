@@ -75,3 +75,20 @@ test('trusted CLI writes the Actions summary and still rejects transfers and mis
   assert.match(readFileSync(report,'utf8'),/Blocked.*publisher identity/);
   assert.match(run({...propose(base,patch),history:blank.history}).stderr,/Archive the exact/);
 });
+
+test('free proprietary listings remain eligible and external service charges prompt review',()=>{
+  const entry = {...sample,license:{name:'Proprietary',url:'https://example.org/terms',redistribution:'restricted'},
+    privacy:{...sample.privacy,subscriptions:'Optional API bills per request.'}};
+  const report = review(blank,propose(blank,entry));
+  assert.match(report,/all module features are free/);
+  assert.match(report,/Service disclosure: "Optional API bills per request."/);
+  assert.doesNotMatch(report,/Blocked/);
+  assert.doesNotMatch(review(blank,base),/Service disclosure:/);
+});
+
+test('new donation links require review of voluntary access even on corrections',()=>{
+  const next = propose(base,{...sample,links:{...sample.links,donate:'https://example.org/donate'}});
+  const report = review(base,next);
+  assert.match(report,/donations are optional and unlock no features/);
+  assert.match(report,/Publisher authorization required/);
+});

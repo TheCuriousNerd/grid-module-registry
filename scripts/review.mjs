@@ -67,6 +67,15 @@ export function review(base, next) {
       lines.push('Check the removal reason and archived release.', '', '    Removed ' + old.version);
       continue;
     }
+    // Payment terms require human review. A proprietary license alone says nothing about cost.
+    if (!correction || old.links?.donate !== current.links?.donate) {
+      lines.push('Check that all module features are free, with no trials or paid unlocks.', '');
+      if (current.links?.donate) lines.push('Confirm donations are optional and unlock no features.', '');
+      if (current.privacy.subscriptions.toLowerCase() !== 'none') {
+        lines.push('Verify independent service costs and whether access is required. Check the description for required costs.', '',
+          '    Service disclosure: ' + display(current.privacy.subscriptions), '');
+      }
+    }
     if (correction) lines.push('Community corrections welcome. Verify accuracy and link destinations. Release pins are unchanged.', '');
     // Human review verifies authority. A contributor checkbox cannot prove control.
     const affected = ['donate','support'].filter(key => old?.links?.[key] !== current.links?.[key]);

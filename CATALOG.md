@@ -66,7 +66,7 @@ Set privacy.execution to sandboxed or unrestricted. Supply short text for each o
 | collection | Analytics, telemetry and other collection |
 | retention | Storage locations, duration and deletion |
 | accounts | Sign-in or account requirements |
-| subscriptions | Charges and features that require payment |
+| subscriptions | Independent external service charges, affected features and whether each service is required or optional. Use `none` when absent. Module features must remain free under the [eligibility rules](GOVERNANCE.md#listing-eligibility). |
 | server | Additional server components or setup |
 
 ## Publisher reviews and history

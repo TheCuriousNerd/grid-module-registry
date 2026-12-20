@@ -14,7 +14,7 @@ For community corrections, cite the source of the correction and explain permiss
 
 ## Access and verification
 
-Highlight sensitive permissions, paid services, optional dependencies or changed disclosures. How did you verify the client hash? Which Grid version and platforms did you test? Include any untested behavior.
+Confirm that all module features are free. Identify any paid external services and whether they are required. Highlight sensitive permissions, optional dependencies or changed disclosures. How did you verify the client hash? Which Grid version and platforms did you test? Include any untested behavior.
 
 Use **N/A** where appropriate. Keep credentials and private user data out of the PR.
 

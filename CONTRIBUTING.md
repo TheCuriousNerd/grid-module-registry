@@ -33,7 +33,9 @@ node scripts/catalog.mjs --pin /path/to/client.js
 ## What to provide
 
 - Give the external ID, literal module version, name and short description. Bundle dependencies required by the client into one self-contained JS file. List any Grid module dependencies separately.
-- Identify the publisher and explain your connection to the source. Link the applicable license, including commercial terms where relevant. Purchases, donations and subscriptions stay with the publisher. Free public access to the client entry is required for Browse.
+- Identify the publisher, explain your connection to the source and link the applicable license. Free proprietary modules can retain redistribution restrictions. Browse requires a publicly accessible client entry.
+- Keep all module features free on every listed channel. Exclude trials, paid upgrades and subscription gates. Use `links.donate` only for voluntary contributions.
+- In `privacy.subscriptions`, describe independent paid services, whether they are required and what works without them. For example, “Local inference is free. Optional hosted inference requires a separate API key and the provider charges per request.” Use `none` if no paid services apply. Mention required paid services in the description so Grid 0.0.42 users see them before installation.
 - Declare the supported runtime range, required and optional dependencies and which features need them.
 - Complete every privacy declaration. Use **none** when something does not apply. Describe actual data use, permissions, services and retention. Do not assume a sandbox based on the listing alone.
 - Choose one category. Tags, media, documentation, support and funding links are optional.

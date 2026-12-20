@@ -162,7 +162,7 @@ Grid should warn users whose installed copies match the advisory and offer to di
 
 ## Alpha · Listing eligibility
 
-Apply the [official registry’s eligibility rules](GOVERNANCE.md#listing-eligibility) during maintainer review of new listings and updates. Independent catalogs can set their own policies.
+List free open-source and free proprietary modules. Allow optional donations and disclosed independent service costs. Apply the [official registry’s eligibility rules](GOVERNANCE.md#listing-eligibility) during maintainer review of new listings and updates. Independent catalogs can set their own policies.
 
 ## Alpha · Community nominations
 
@@ -293,7 +293,7 @@ Ask developers to select all applicable [privacy categories](CATALOG.md#compatib
 
 ### Incremental listing updates
 
-Start from the current listing, preserve its ID and publisher, and refresh the version, source revision and integrity pin. Ask what changed and collect release notes. Let developers review unchanged answers together and edit affected sections, including permissions, privacy, licensing, pricing, dependencies, compatibility and saved data. Show the differences and require confirmation that the whole listing remains accurate before submission.
+Start from the current listing, preserve its ID and publisher, and refresh the version, source revision and integrity pin. Ask what changed and collect release notes. Let developers review unchanged answers together and edit affected sections, including permissions, privacy, licensing, external service charges, dependencies, compatibility and saved data. Show the differences and require confirmation that the whole listing remains accurate before submission.
 
 ### Metadata corrections
 
