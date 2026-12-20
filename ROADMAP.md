@@ -28,6 +28,16 @@ Identify a module by its publisher and module ID. Use verified control of the pu
 
 Different registries can list the same module. Group their listings only when the publisher and module ID match. A matching ID alone never authorizes an update. If another publisher uses the same ID, show the conflict and prevent silent replacement. If ownership is uncertain, keep the installed copy and ask the user to review the source.
 
+## Alpha · Compromised releases
+
+When a release is confirmed malicious or compromised, delist the affected release and publish a security advisory. Identify the publisher, module ID, affected versions and known integrity hashes. Explain the risk and link to a verified fix when one is available.
+
+Grid should warn users whose installed copies match the advisory and offer to disable or remove the module. The user decides what to do. Delisting alone should never disable an installation or flag unaffected releases.
+
+## Future · Optional automatic revocation
+
+Let users choose which advisory providers they trust, including independent registries. Offer advisory-only, ask-first and automatic modes. Automatic disabling requires explicit opt-in and a verified, signed revocation from a trusted provider that matches the installed release. Preserve local data, explain what was disabled and provide a recovery path if the advisory is withdrawn or a fix becomes available.
+
 ## Future · Cryptographic publisher identities
 
 Explore portable publisher keys so users can verify continuity across repository moves, self-hosted distribution and independent registries. Design for key rotation, recovery and revocation. Keep publisher identity separate from a registry’s review of a particular release.
