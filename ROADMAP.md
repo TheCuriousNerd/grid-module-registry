@@ -44,6 +44,16 @@ Keep unsupported components and their saved configuration intact when a user edi
 
 Let users move, rotate, scale and duplicate the object without interpreting or discarding the missing component’s data. When a compatible module becomes available, restore the component with its saved settings and retain the user’s edits. Test this by editing a space on a second client without the module and reopening the saved result on the original client.
 
+## Alpha · Uninstall and Cyberdeck Data Management
+
+Grid Zero 0.0.42 already preserves registered profile data on uninstall and offers a separate reset for installed modules. Build on that behavior with three choices:
+
+- **Uninstall** removes the module and keeps its settings and saved data by default.
+- **Export data** saves a portable copy before the user decides whether to remove anything.
+- **Uninstall and delete data** previews the affected module data and requires explicit confirmation. Report any data that could not be cleared.
+
+Add a **Data Management** section to the Cyberdeck. Show storage use by module for the current profile, including data left by uninstalled modules. Let users export or explicitly remove retained data without silently reinstalling or running removed code. Preserve objects, files and component data belonging to saved spaces across all three choices.
+
 ## Alpha · Direct and peer-to-peer module sharing
 
 Let users share a module through Grid’s file transfers, including on a local network without internet access, when its license permits redistribution and the sender can meet its conditions. If permission is unclear or redistribution is prohibited, share a link to the authorized source instead.
@@ -71,6 +81,10 @@ A short description and links to the publisher’s repository and source are eno
 ## Alpha · Categories and tags
 
 Use [one primary category](CONTRIBUTING.md#categories-and-tags) per listing and optional tags chosen by the publisher. Plan for alphabetical browsing by default. As the catalog grows, add filters for compatibility, license and publisher verification.
+
+## Future · Optional archival restoration
+
+Offer a separate opt-in archive of the module’s exact version, executable package and associated data where permitted. Let users review the archive contents and restore data separately. Before running archived code, check integrity, compatibility and current security advisories and ask for approval.
 
 ## Future · Automatic package delivery with shared spaces
 
