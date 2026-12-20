@@ -35,6 +35,10 @@ The top-level release is the default that Grid Zero 0.0.42 sees. Its optional `c
 - The default cannot appear again in the map. One module with four releases counts as one listing. All bytes count toward the 512 KiB index limit.
 - Changing the default changes what older clients see. To switch defaults, move the new default to the top level, set its channel and put the previous release under its original key. Preserve each release and version unchanged.
 
+## Metadata corrections
+
+On an active release, a reviewed correction may change only `description`, `category`, `tags`, `links.documentation`, `links.screenshots`, `links.support` and `links.donate`. The same rules apply to each channel. Existing validation still applies. Other release fields stay fixed for that version. Git and PR history preserve the before and after values. When a release is eventually replaced or removed, archive its last approved metadata. Archived records remain immutable.
+
 ## Promotion
 
 Move an approved release toward Stable along Nightly → Alpha → Beta → Stable. Skipping intermediate channels is allowed. Only the channel label can change. The previously reviewed version, source, hash, signature metadata, compatibility and disclosures must match exactly. The promoted release stays active once. Git and the original PR retain its review history. Archive only displaced or removed releases.

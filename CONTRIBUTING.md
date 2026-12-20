@@ -77,6 +77,12 @@ git diff -- index.json history.json
 
 For an update, start from the current listing, keep its publisher and ID, and supply a new version, revision and pin. Describe changes to privileges and saved data. The helper archives the previous listing. To propose delisting, run `node scripts/submit.mjs remove ext.example.sketchbook` with the actual ID and explain the reason. Delisting leaves existing installations alone. Send private security reports to grid@thecuriousnerd.com.
 
+## Correct listing metadata
+
+Copy the current complete listing from `index.json`, including all channels. You can correct the description, category, tags, documentation, screenshots, support and donation links without rebuilding. Keep the version and original release notes. Follow [Check and submit](#check-and-submit) and explain the correction in the PR. Reviewers check the wording and link destinations. The Git diff and PR record the correction without adding a release to `history.json`.
+
+For example, to fix a broken guide link, edit only `links.documentation`. Keep the source, integrity pin, permissions, license and dependencies unchanged. Submit promotions separately from corrections to the promoted release.
+
 ## Add or update a channel
 
 Prefer ordinary version numbers on every channel. In the [example](examples/channels.json), Sketchbook 1.0.0 is Stable and 1.1.0 is in Beta. Promote the same 1.1.0 to Stable if testing passes. If you change the client, use a new version such as 1.1.1. Traditional versions such as `1.1.0-beta.1` also work.
@@ -103,7 +109,7 @@ node scripts/submit.mjs promote ext.example.sketchbook beta stable > ../listing.
 
 Follow [Check and submit](#check-and-submit) with the draft. Link the previous review in your PR, confirm the source pin again, retest compatibility and confirm all disclosures. Explain the effect on the default and on subscribers to the former channel. Maintainer approval is required.
 
-Promotion preserves the exact release, including any prerelease suffix in its manifest. If you need a different version or changed metadata, submit a new release. The former channel closes unless you include another release for it in the same draft.
+Promotion preserves the exact release, including any prerelease suffix in its manifest. For presentation changes, use a [metadata correction](#correct-listing-metadata). Changes to the client or its disclosures require a new release. The former channel closes unless you include another release for it in the same draft.
 
 ## Review
 

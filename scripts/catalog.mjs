@@ -49,10 +49,25 @@ export function isPromotion({channel:from = 'stable', ...source}, {channel:to = 
   return channelNames.indexOf(to) < channelNames.indexOf(from) && isDeepStrictEqual(source,target);
 }
 
+// Compare every field except the explicitly editable presentation fields.
+// New schema fields stay locked by default. Operate on individual releases only.
+function lockedFields({description, category, tags, links = {}, ...locked}) {
+  const {documentation, screenshots, support, donate, ...otherLinks} = links;
+  return {...locked, links:otherLinks};
+}
+
+export function isMetadataCorrection(old, item) {
+  return !isDeepStrictEqual(old,item) && isDeepStrictEqual(lockedFields(old),lockedFields(item));
+}
+
+function retainedRelease(old, item) {
+  return isDeepStrictEqual(old,item) || isPromotion(old,item) || isMetadataCorrection(old,item);
+}
+
 export function superseded(previous, current) {
   const active = new Map(current.map(item => [item.id,releases(item)]));
   return previous.flatMap(releases).filter(old => !(active.get(old.id) ?? []).some(item =>
-    isDeepStrictEqual(old,item) || isPromotion(old,item)));
+    retainedRelease(old,item)));
 }
 
 export function validate(bytes) {
@@ -133,7 +148,7 @@ export function checkRegistry(state, base) {
   const approved = new Map(base.index.modules.map(item => [item.id,releases(item)]));
   for (const item of active) {
     if (!known.has(item.id) || item.releaseNotes) continue;
-    const retained = approved.get(item.id)?.some(old => isDeepStrictEqual(old,item) || isPromotion(old,item));
+    const retained = approved.get(item.id)?.some(old => retainedRelease(old,item));
     check(retained, 'Add releaseNotes describing what changed for ' + releaseKey(item) + ' ' + item.version);
   }
 }

@@ -275,6 +275,10 @@ Ask developers to select all applicable [privacy categories](CATALOG.md#compatib
 
 Start from the current listing, preserve its ID and publisher, and refresh the version, source revision and integrity pin. Ask what changed and collect release notes. Let developers review unchanged answers together and edit affected sections, including permissions, privacy, licensing, pricing, dependencies, compatibility and saved data. Show the differences and require confirmation that the whole listing remains accurate before submission.
 
+### Metadata corrections
+
+Allow [reviewed presentation corrections](CONTRIBUTING.md#correct-listing-metadata) to active listings without a rebuild or version bump. Keep the audit trail in Git and pull requests. Require maintainer approval.
+
 ### Streamlined release reviews
 
 Review initial submissions in full. For each update, automate validation and summarize differences from the last approved release. Highlight changes to permissions, licensing, dependencies and publisher identity for closer review. Require maintainer approval for each official catalog release. Publishers may distribute nightly builds directly between reviewed releases.

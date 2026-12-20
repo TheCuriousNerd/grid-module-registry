@@ -2,7 +2,7 @@
 import { appendFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual as equal } from 'node:util';
-import { readRegistry, checkRegistry, releases, releaseKey, isPromotion } from './catalog.mjs';
+import { readRegistry, checkRegistry, releases, releaseKey, isPromotion, isMetadataCorrection } from './catalog.mjs';
 
 const sensitive = new Map([
   ['privacy', 'Permissions and privacy'], ['license', 'License and redistribution'],
@@ -55,7 +55,8 @@ export function review(base, next) {
     const old = previous ?? prior.get(id);
     const remaining = !current && next.index.modules.find(item => item.id === old.id);
     const sourceRelease = promotions.get(id);
-    const kind = sourceRelease ? 'Promotion' : !current ? (remaining ? 'Channel retirement' : 'Delisting')
+    const correction = previous && current && isMetadataCorrection(previous,current);
+    const kind = correction ? 'Metadata correction' : sourceRelease ? 'Promotion' : !current ? (remaining ? 'Channel retirement' : 'Delisting')
       : !previous ? (old ? 'Relisting' : 'New listing') : 'Update';
     lines.push('', '### ' + kind + ' · ' + id, '');
     if (!current) {
@@ -64,7 +65,8 @@ export function review(base, next) {
       lines.push('Check the removal reason and archived release.', '', '    Removed ' + old.version);
       continue;
     }
-    if (current.releaseNotes) lines.push('    Release notes: ' + display(current.releaseNotes), '');
+    if (correction) lines.push('Review the corrected text and link destinations. Release pins are unchanged.', '');
+    if (!correction && current.releaseNotes) lines.push('    Release notes: ' + display(current.releaseNotes), '');
     if (sourceRelease) {
       lines.push('Exact release from ' + sourceRelease.channel + ' · ' + current.version + '.',
         'Recheck the pin, compatibility and disclosures. Maintainer approval required.', '',
@@ -79,7 +81,7 @@ export function review(base, next) {
     if (source(old) !== source(current) || old.path !== current.path) flags.push('Source location');
     if (old.publisher.id !== current.publisher.id) lines.push('**Blocked — publisher identity changed.**', '');
     if (flags.length) lines.push('**Closer review required** — ' + flags.join(', '), '');
-    lines.push('    Version ' + old.version + ' → ' + current.version);
+    lines.push('    Version ' + (correction ? current.version : old.version + ' → ' + current.version));
     const compare = (path, a, b) => {
       if (equal(a,b)) return;
       if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a)) {
