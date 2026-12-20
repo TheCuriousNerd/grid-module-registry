@@ -235,6 +235,12 @@ Show optional screenshots, demonstrations, tutorials, documentation, changelogs,
 
 Explore reviews signed with portable Grid identities. Let independent registries choose which reviews to aggregate and how to moderate them. Consider how readers can distinguish reviews of older versions from those of the current release.
 
+## Alpha · Developer workspaces
+
+Let developers link a local module directory in the Cyberdeck and clearly label the development version. Offer automatic reload on source changes, manual reload, manifest and compatibility validation, and module-specific logs and errors. Keep the workspace separate from registry installations. Unlinking stops the watcher and leaves the source files intact.
+
+When ready, let developers prepare a draft registry submission from the workspace. Verify the published client and its integrity pin before submission. Keep local paths and logs out of the listing.
+
 ## Alpha · Interactive submission wizard
 
 The [submission helper](CONTRIBUTING.md#generate-a-draft) resolves GitHub revisions, reads add-on manifests and calculates integrity pins. For Alpha, add a terminal wizard that walks developers through the remaining questions in plain language, validates their answers and previews the listing and pull request description. Keep the existing JSON and individual commands available for automation. Developers review and certify their own submissions.
@@ -264,6 +270,10 @@ Explore analyzing module source without running it to suggest capabilities and f
 ## Future · Automated repository setup
 
 Let developers start with their module repository and a GitHub sign-in. Offer to fork and clone the registry, prepare a branch and submit a pull request after review, without requiring manual Git setup. Keep personal certification and maintainer approval in place.
+
+## Future · Module development in Grid Editor
+
+Connect Grid Editor to developer workspaces so authors can create, edit, debug and test modules, then review and submit a listing from inside Grid. Reuse the submission wizard’s validation and personal certification steps.
 
 ## Future · Graphical submission tool
 
