@@ -2,7 +2,7 @@
 import { appendFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual as equal } from 'node:util';
-import { readRegistry, checkRegistry } from './catalog.mjs';
+import { readRegistry, checkRegistry, releases, releaseKey } from './catalog.mjs';
 
 const sensitive = new Map([
   ['privacy', 'Permissions and privacy'], ['license', 'License and redistribution'],
@@ -19,11 +19,20 @@ function display(value) {
 }
 
 export function review(base, next) {
-  const before = new Map(base.index.modules.map(m => [m.id,m]));
-  const after = new Map(next.index.modules.map(m => [m.id,m]));
-  const prior = new Map(base.history.releases.map(m => [m.id,m]));
+  const byChannel = modules => new Map(modules.flatMap(releases).map(m => [releaseKey(m),m]));
+  const before = byChannel(base.index.modules);
+  const after = byChannel(next.index.modules);
+  const prior = new Map(base.history.releases.map(m => [releaseKey(m),m]));
   const lines = ['## Registry review', '', 'Compare against the approved catalog. Maintainer approval required.'];
   let changed = false;
+  for (const item of next.index.modules) {
+    const old = base.index.modules.find(m => m.id === item.id);
+    if (old && (old.channel ?? 'stable') !== (item.channel ?? 'stable')) {
+      changed = true;
+      lines.push('', '**Default channel changed** · ' + item.id + ' · ' +
+        (old.channel ?? 'stable') + ' → ' + (item.channel ?? 'stable'));
+    }
+  }
   for (const id of new Set([...before.keys(), ...after.keys()])) {
     const previous = before.get(id);
     const current = after.get(id);

@@ -20,7 +20,7 @@ Let users choose an older compatible version for installation or replace the ins
 
 Publishers can maintain one or more channels under the same module ID and publisher. **Stable** is for general use, **Beta** previews upcoming features, **Alpha** offers experimental releases and **Nightly** tracks frequent development builds. Maintaining a single channel is sufficient. A channel selects an update stream. Maturity describes an individual release.
 
-Keep only the default release in the v1 index for Grid Zero 0.0.42. Store additional channels separately for clients that support them. Let each profile explicitly opt into another channel and switch back. Check for updates within the selected channel and respect version pins. When switching would install an older version, apply the existing rollback and saved-data warnings.
+The v1 index stores [additional channels](CATALOG.md#release-channels) inside each listing. Grid Zero 0.0.42 reads only the top-level default. Channel selection is future client work. Let each profile explicitly opt into another channel and switch back. Check for updates within the selected channel and respect version pins. When switching would install an older version, apply the existing rollback and saved-data warnings.
 
 ## Alpha · Installed module updates
 

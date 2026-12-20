@@ -65,6 +65,20 @@ git diff -- index.json history.json
 
 For an update, start from the current listing, keep its publisher and ID, and supply a new version, revision and pin. Describe changes to privileges and saved data. The helper archives the previous listing. To propose delisting, run `node scripts/submit.mjs remove ext.example.sketchbook` with the actual ID and explain the reason. Delisting leaves existing installations alone. Send private security reports to grid@thecuriousnerd.com.
 
+## Add or update a channel
+
+For one release, use the ordinary listing. Set `channel` explicitly if the default is not stable. For multiple releases, see the [complete example](examples/channels.json) and [channel rules](CATALOG.md#release-channels). The default is the only version offered to Grid Zero 0.0.42.
+
+For an existing listing, generate and complete a single release draft as above, without channel fields. From a current branch, combine it with the existing releases. For example, to add or replace a beta, run
+
+```sh
+node scripts/submit.mjs channel beta ../beta.json > ../listing.json
+```
+
+Use the [check and submit](#check-and-submit) steps on the resulting file. The same command with `stable`, `alpha` or `nightly` updates just that channel. Verify checks every GitHub release. For direct files it reports the channels needing manual pin checks. Review any other failures before submitting.
+
+A complete draft replaces the whole listing. To retire a channel, remove its key, omit the map if empty and explicitly state the remaining default in `channel`. Check that history archives only the intended releases. The `remove` command delists **all** channels. Explain any default switch in the PR.
+
 ## Review
 
 New and relisted modules receive a full review. For an update, explain what changed, how you tested it and any impact on saved data. You may distribute nightly builds directly between approved registry releases.

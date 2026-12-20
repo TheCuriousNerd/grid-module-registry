@@ -2,7 +2,7 @@
 import { existsSync, realpathSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { checkRegistry, parse, pin, readRegistry, validate } from './catalog.mjs';
+import { checkRegistry, parse, pin, readRegistry, validate, releases, superseded, channelNames } from './catalog.mjs';
 import { disclosures, safePath } from './metadata.mjs';
 
 const format = data => JSON.stringify(data,null,2) + '\n';
@@ -66,11 +66,27 @@ export async function verifySource(entry, request = fetch) {
     throw new Error('Add-on ID or version mismatch');
 }
 
-export function summary(entry) {
+function listingReleases(entry) {
   validate(Buffer.from(format({format:'grid-module-registry',version:1,modules:[entry]})));
+  return releases(entry);
+}
+
+export async function verifyListing(entry, request = fetch) {
+  const items = listingReleases(entry);
+  const failures = [];
+  for (const item of items) {
+    try { await verifySource(item,request); }
+    catch (error) { failures.push((item.channel ?? 'stable') + ': ' + error.message); }
+  }
+  if (failures.length) throw new Error(failures.join('\n'));
+}
+
+export function summary(entry) {
+  const items = listingReleases(entry);
   const template = readFileSync(new URL('../.github/pull_request_template.md',import.meta.url),'utf8');
   // Render untrusted text as indented code, never as links, mentions or task lists.
-  const lines = [
+  const lines = items.flatMap((entry,i) => [
+    (i === 0 ? 'Default channel: ' : 'Channel: ') + (entry.channel ?? 'stable'),
     entry.name + ' (' + entry.id + ' ' + entry.version + ')',
     entry.description,
     entry.category + ' / ' + entry.publisher.id,
@@ -81,16 +97,37 @@ export function summary(entry) {
     'Redistribution: ' + entry.license.redistribution,
     'Compatibility: ' + JSON.stringify(entry.compatibility),
     ...Object.entries(entry.privacy).map(([key,value]) => key + ': ' + value)
-  ];
+  ]);
   return '## Proposed listing\n\n' + lines.map(line => '    ' + line).join('\n') + '\n\n' + template;
+}
+
+// Build a complete draft from the local catalog without changing sibling channels.
+export function channelDraft(base, name, item) {
+  if (!channelNames.includes(name)) throw new Error('Unknown release channel');
+  if (listingReleases(item).length !== 1 || item.channel !== undefined)
+    throw new Error('Provide one untagged release');
+  const current = base.index.modules.find(m => m.id === item.id);
+  if (!current) throw new Error('Submit the default listing first');
+  if ((current.channel ?? 'stable') === name) {
+    const {channels,channel} = current;
+    return {...item, ...(channel ? {channel} : {}), ...(channels ? {channels} : {})};
+  }
+  const draft = {...current,channels:{...current.channels,[name]:item}};
+  listingReleases(draft);
+  return draft;
 }
 
 export function propose(base, entry, removeId) {
   const next = structuredClone(base);
   const id = removeId ?? entry.id;
   const at = next.index.modules.findIndex(item => item.id === id);
-  if (at !== -1) next.history.releases.push(next.index.modules.splice(at,1)[0]);
-  else if (removeId) throw new Error('Unknown listing');
+  if (at !== -1) {
+    const [old] = next.index.modules.splice(at,1);
+    if (!removeId && (old.channels || old.channel) && !entry.channels && entry.channel === undefined)
+      throw new Error('Use a complete draft or the channel command to preserve other channels');
+    if (!removeId) listingReleases(entry);
+    next.history.releases.push(...superseded([old],removeId ? [] : [entry]));
+  } else if (removeId) throw new Error('Unknown listing');
   if (!removeId) next.index.modules.push(entry);
   checkRegistry(next,base);
   next.index.modules.sort((a,b) => a.name.localeCompare(b.name,'en') || a.id.localeCompare(b.id,'en'));
@@ -101,12 +138,18 @@ if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathTo
   const [command,input,path,ref] = process.argv.slice(2);
   if (command === 'init') {
     process.stdout.write(format(await draft(input,path,ref)));
+  } else if (command === 'channel' && input && path) {
+    const base = readRegistry();
+    checkRegistry(base);
+    const entry = channelDraft(base,input,parse(readFileSync(path)));
+    propose(base,entry);
+    process.stdout.write(format(entry));
   } else if (command === 'summary' && input) {
     process.stdout.write(summary(parse(readFileSync(input))));
   } else if (command === 'verify' && input) {
     const entry = parse(readFileSync(input));
-    await verifySource(entry);
-    console.log('Pinned client matches. Review its literal manifest and behavior separately.');
+    await verifyListing(entry);
+    console.log('All pinned clients match. Review its literal manifest and behavior separately.');
   } else if (['check','apply','remove'].includes(command) && input) {
     const base = readRegistry();
     checkRegistry(base);
@@ -122,6 +165,6 @@ if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathTo
     }
     console.log(command, remove ? input : entry.id, 'Current:',next.index.modules.length,'Archived:',next.history.releases.length);
   } else {
-    throw new Error('Use init REPOSITORY [PATH] [REF], check FILE, verify FILE, summary FILE, apply FILE or remove ID');
+    throw new Error('Use init REPOSITORY [PATH] [REF], channel NAME FILE, check FILE, verify FILE, summary FILE, apply FILE or remove ID');
   }
 }

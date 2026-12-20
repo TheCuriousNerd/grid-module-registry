@@ -45,3 +45,27 @@ test('a symlinked CLI still rejects an invalid catalog', {skip:process.platform=
   assert.equal(result.status,1);
   assert.match(result.stderr,/Expected a v1 registry/);
 });
+
+test('channel command prepares a merged draft without writing the catalog', t => {
+  const cwd = mkdtempSync(join(tmpdir(),'grid-channels-'));
+  t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+  const fixture = JSON.parse(readFileSync(new URL('../examples/channels.json',import.meta.url)));
+  const {channels,...main} = fixture;
+  const save = (name,value) => writeFileSync(join(cwd,name),JSON.stringify(value));
+  const index = {format:'grid-module-registry',version:1,modules:[main]};
+  save('index.json',index);
+  save('history.json',{format:'grid-module-history',version:1,releases:[]});
+  save('publishers.json',{});
+  save('beta.json',channels.beta);
+  const run = (...args) => spawnSync(process.execPath,
+    [fileURLToPath(new URL('submit.mjs',import.meta.url)),...args],{cwd,encoding:'utf8'});
+  const result = run('channel','beta','beta.json');
+  assert.equal(result.status,0,result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout),fixture);
+  assert.deepEqual(JSON.parse(readFileSync(join(cwd,'index.json'))),index);
+  save('draft.json',fixture);
+  assert.equal(run('apply','draft.json').status,0);
+  assert.equal(run('channel','custom','beta.json').status,1);
+  assert.deepEqual(JSON.parse(readFileSync(join(cwd,'index.json'))).modules,[fixture]);
+  assert.deepEqual(JSON.parse(readFileSync(join(cwd,'history.json'))).releases,[]);
+});

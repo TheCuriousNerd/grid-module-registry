@@ -1,0 +1,109 @@
+{
+  "id": "ext.example.sketchbook",
+  "name": "Sketchbook",
+  "version": "1.0.0",
+  "description": "Draw and organize sketches in a Grid space.",
+  "category": "Creativity",
+  "tags": [
+    "drawing",
+    "sketching"
+  ],
+  "publisher": {
+    "id": "github:example",
+    "name": "Example"
+  },
+  "license": {
+    "name": "MIT",
+    "url": "https://example.org/license",
+    "redistribution": "permitted"
+  },
+  "repository": "https://github.com/example/sketchbook/tree/0123456789abcdef0123456789abcdef01234567",
+  "path": "dist/client.js",
+  "integrity": "sha256-2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+  "compatibility": {
+    "runtime": ">=0.0.42 <0.1.0",
+    "required": [
+      {
+        "id": "core.ui",
+        "range": "*"
+      }
+    ],
+    "optional": [
+      {
+        "id": "ext.example.brushes",
+        "publisher": "github:example",
+        "range": "^1.0.0"
+      }
+    ]
+  },
+  "privacy": {
+    "execution": "unrestricted",
+    "data": "Reads and writes drawings selected by the user.",
+    "network": "none",
+    "hardware": "none",
+    "collection": "none",
+    "retention": "Sketches stay in the profile until deleted.",
+    "accounts": "none",
+    "subscriptions": "none",
+    "server": "none"
+  },
+  "links": {
+    "documentation": "https://example.org/guide"
+  },
+  "channel": "stable",
+  "channels": {
+    "beta": {
+      "id": "ext.example.sketchbook",
+      "name": "Sketchbook",
+      "version": "1.1.0-beta.1",
+      "description": "Draw and organize sketches in a Grid space.",
+      "category": "Creativity",
+      "tags": [
+        "drawing",
+        "sketching"
+      ],
+      "publisher": {
+        "id": "github:example",
+        "name": "Example"
+      },
+      "license": {
+        "name": "MIT",
+        "url": "https://example.org/license",
+        "redistribution": "permitted"
+      },
+      "repository": "https://github.com/example/sketchbook/tree/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "path": "dist/client.js",
+      "integrity": "sha256-f44e64e75f3948e9f73f8dfa94721c4ce8cbb4f265c4790c702b2d41cfbf2753",
+      "compatibility": {
+        "runtime": ">=0.0.42 <0.1.0",
+        "required": [
+          {
+            "id": "core.ui",
+            "range": "*"
+          }
+        ],
+        "optional": [
+          {
+            "id": "ext.example.brushes",
+            "publisher": "github:example",
+            "range": "^1.0.0"
+          }
+        ]
+      },
+      "privacy": {
+        "execution": "unrestricted",
+        "data": "Reads and writes drawings selected by the user.",
+        "network": "none",
+        "hardware": "none",
+        "collection": "none",
+        "retention": "Sketches stay in the profile until deleted.",
+        "accounts": "none",
+        "subscriptions": "none",
+        "server": "none"
+      },
+      "links": {
+        "documentation": "https://example.org/guide"
+      }
+    }
+  }
+}

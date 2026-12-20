@@ -45,11 +45,16 @@ try {
     return entries;
   }
   await load(data);
+  const beta = JSON.parse(readFileSync(new URL('../examples/channels.json',import.meta.url))).channels.beta;
   for (const example of [item,{...item,path:undefined},
     {...item,repository:undefined,path:undefined,url:'https://example.org/v1/client.js',
       revision:sha,publisher:{id:'https://example.org',name:'Example'}}]) {
     const [entry] = await load(Buffer.from(JSON.stringify({...JSON.parse(data),modules:[example]})));
-    const resolved = await catalog.fetchCatalogSource(entry);
+    const nested = await load(Buffer.from(JSON.stringify({...JSON.parse(data),
+      modules:[{...example,channel:'stable',channels:{beta:{...beta,publisher:example.publisher,
+        ...(example.url ? {repository:undefined,path:undefined,revision:'b'.repeat(40),url:'https://example.org/beta.js'} : {})}}}]})));
+    assert.deepEqual(nested,[entry], 'legacy reader must expose only the unchanged default');
+    const resolved = await catalog.fetchCatalogSource(nested[0]);
     assert.deepEqual(catalog.moduleUpdateSource(entry),{registry});
     const metadata = versions.inspectModuleMetadata(resolved.source);
     assert.equal(metadata.id,item.id);
@@ -57,5 +62,5 @@ try {
     await manager.verifyCodeIntegrity(resolved.source,entry.integrity);
     await assert.rejects(manager.verifyCodeIntegrity(resolved.source+' ',entry.integrity));
   }
-  console.log('Grid 0.0.42 accepted the index, JS, add-on and direct fixtures and rejected changed bytes.');
+  console.log('Grid 0.0.42 read only defaults in nested JS, add-on and direct fixtures and rejected changed bytes.');
 } finally { globalThis.fetch = original; }

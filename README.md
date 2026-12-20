@@ -18,7 +18,7 @@ The catalog does not install server add-ons or replace the Grid runtime.
 
 ## Maintaining the registry
 
-The root [index.json](index.json) is the catalog. Its version describes the catalog format. Module releases have their own versions.
+The root [index.json](index.json) contains one default release per module and optional [nested release channels](CATALOG.md#release-channels). Grid Zero 0.0.42 sees only the default. Its version describes the catalog format. Module releases have their own versions.
 
 Run the checks with Node.js 22 or newer. No package installation is required.
 

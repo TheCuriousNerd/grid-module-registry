@@ -23,6 +23,15 @@ The root [index](index.json) stays at format `grid-module-registry`, version 1. 
 | links | Optional HTTPS links under website, documentation, tutorial, changelog, discussion, support, donate or video. Use an array for screenshots. |
 | signature | Optional detached signature reference with algorithm, keyId and url. The tools check the reference format only. They do not authenticate the signature. |
 
+## Release channels
+
+The top-level release is the default that Grid Zero 0.0.42 sees. Its optional `channel` is `stable` when omitted. Valid names are `stable`, `beta`, `alpha` and `nightly`. Use the optional `channels` object for additional releases keyed by channel name. Omit it when there are no alternatives. See the [two-channel example](examples/channels.json).
+
+- Each alternate value is a complete release with the same module ID and publisher ID. Its key supplies its channel. Nested values cannot contain `channel` or `channels`.
+- Pin and disclose each release independently, including source, integrity, license, dependencies and privacy. No fields are inherited. Every version must be distinct across current and archived channels, ignoring build labels.
+- The default cannot appear again in the map. One module with four releases counts as one listing. All bytes count toward the 512 KiB index limit.
+- Changing the default changes what older clients see. To switch defaults, move the new default to the top level, set its channel and put the previous release under its original key. Preserve each release and version unchanged.
+
 ## Pin one source
 
 - **GitHub** uses `repository` in the form `https://github.com/owner/project/tree/FULL_SHA` with a 40-character lowercase commit ID. Put the relative file or directory in `path`. Omit path for a root addon.json. The manifest must fit 64 KiB and name the client in client.entry. The Hub only retrieves the client. Disclose necessary server setup.
@@ -51,6 +60,6 @@ Set privacy.execution to sandboxed or unrestricted. Supply short text for each o
 
 Default listings are community submissions. The maintainer records verified and official designations in [publishers.json](publishers.json) in a separate review. Each key is the publisher ID. Its value has a level of verified or official and an evidence URL pointing to a public review record. Never include private identity documents. Verification concerns identity only. Review control of the actual distribution source on every release.
 
-The [history file](history.json) has format grid-module-history, version 1 and an append-only releases array. Archive the entire old listing when replacing or removing it. Active and historical records share the same publisher for each ID. The global ID restriction in this catalog avoids ambiguity in 0.0.42. It does not reserve names across registries.
+The [history file](history.json) has format grid-module-history, version 1 and an append-only releases array. Archive each replaced or removed release separately, omitting the sibling map. Stable releases omit the channel tag in history. Other releases retain their channel name. Changing a sibling alone leaves the other releases out of history. Active and historical records share the same publisher for each ID. The global ID restriction in this catalog avoids ambiguity in 0.0.42. It does not reserve names across registries.
 
 History preserves metadata and source pointers. Availability depends on the host. Before using an older release, check current advisories and saved-data compatibility. Historical entries are never offered as automatic downgrades.
