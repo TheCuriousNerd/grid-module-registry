@@ -26,6 +26,12 @@ The planned Module Hub display distinguishes four outcomes. A supported runtime 
 
 Publishers can choose **Platform-independent** for modules that use standard Grid APIs without platform-specific requirements. Otherwise, mark Windows, macOS, Linux, browser, mobile and WebXR as **Supported**, **Limited**, **Untested** or **Unsupported**. Explain limitations such as a keyboard requirement or desktop-only file access. Keep actual test results separate so a portability claim never implies testing on every platform.
 
+## Alpha · Compatibility warnings and overrides
+
+In the Module Hub installation review, proceed normally for supported and platform-independent modules. Explain limited functionality and show an informational notice for untested platforms. For a platform marked unsupported, warn the user and offer **Install Anyway**.
+
+Block activation while a mandatory runtime requirement is known to be unmet. A platform override never bypasses this block, integrity verification, security restrictions or permission checks.
+
 ## Alpha · Dependency installation
 
 Grid should reuse compatible installed modules and look for missing dependencies in registries the user has configured. Never add or trust a new registry automatically.
@@ -100,6 +106,10 @@ Publishers choose a maturity level for each listed release and disclose known li
 - **Alpha** — Functional and under active development.
 - **Beta** — Ready for broader testing.
 - **Stable** — Suitable for general use.
+
+## Future · Cyberdeck compatibility preferences
+
+Let users choose a global compatibility policy. **Strict** allows only confirmed compatible modules. **Standard** follows the Alpha warnings and explicit overrides. **Developer** allows experimental compatibility overrides. All modes retain mandatory activation and security checks.
 
 ## Future · Maturity filters and preferences
 
