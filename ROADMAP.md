@@ -130,6 +130,14 @@ The [submission helper](CONTRIBUTING.md#generate-a-draft) resolves GitHub revisi
 
 From an existing registry checkout, offer to create a local branch and prepare the catalog changes. Show the diff, destination and proposed pull request before submission. Require explicit confirmation before committing, pushing or opening a pull request. Developers can stop at any step and finish manually. Leave the certification checkbox for the developer to complete.
 
+### Adaptive privacy questions
+
+Ask developers to select all applicable [privacy categories](CATALOG.md#compatibility-and-privacy) or explicitly choose “None of the above.” Ask for details only where applicable. Ask separately whether execution is sandboxed or unrestricted. Show the complete disclosure and require confirmation before recording unselected categories as `none`. An unanswered checklist stays incomplete.
+
+## Future · Source-assisted privacy review
+
+Explore analyzing module source without running it to suggest capabilities and flag possible omissions. Explain each suggestion so developers can confirm or correct it. Keep the developer responsible for the final disclosures even when analysis finds nothing.
+
 ## Future · Automated repository setup
 
 Let developers start with their module repository and a GitHub sign-in. Offer to fork and clone the registry, prepare a branch and submit a pull request after review, without requiring manual Git setup. Keep personal certification and maintainer approval in place.
