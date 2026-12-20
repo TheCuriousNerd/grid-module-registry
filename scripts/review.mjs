@@ -62,6 +62,8 @@ export function review(base, next) {
     if (!current) {
       if (remaining) lines.push('Remaining default: ' + (remaining.channel ?? 'stable') +
         ' ' + remaining.version + '. Review any saved-data risks before switching.', '');
+      if (!remaining) lines.push('Verify publisher authorization for voluntary withdrawal. Check all archived channels. ' +
+        'Handle security incidents separately.', '');
       lines.push('Check the removal reason and archived release.', '', '    Removed ' + old.version);
       continue;
     }

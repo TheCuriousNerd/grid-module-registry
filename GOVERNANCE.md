@@ -20,6 +20,12 @@ First listings and relistings require full review. For updates, use the automate
 
 Anyone can propose a [listing correction](CONTRIBUTING.md#correct-listing-metadata) through a certified PR. The maintainer checks accuracy, link destinations and media rights. Before accepting changes to funding, support contacts or other sensitive information, verify the publisher’s authorization for the exact change through an established publisher account or source repository. Record the decision in the PR without exposing private evidence. Keep disputed changes pending. A contributor’s certification alone cannot establish publisher consent. The existing restrictions on ownership changes still apply.
 
+## Voluntary withdrawal
+
+Publishers can [request delisting](CONTRIBUTING.md#withdraw-a-module) at any time. Verify the request through the established publisher account or source repository. Identify the module and record the voluntary withdrawal in the removal PR. Confirm that all active channels leave the index and their exact records are preserved in history. The maintainer reviews and merges the change.
+
+Withdrawal alone carries no security finding. Handle suspected compromise privately and separately. A returning publisher can request relisting under the same ID through full review. Keep archived records intact.
+
 ## Branch protection
 
 Only the maintainer is exempt from the restriction on who may update main. The normal merge path requires both checks and resolved conversations. Force pushes and branch deletion are prohibited.

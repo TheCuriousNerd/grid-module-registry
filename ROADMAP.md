@@ -146,6 +146,10 @@ Keep the module ID only when both publishers confirm the handoff and the maintai
 
 Ask existing users to accept the new publisher before installing its first update. Declining keeps the installed copy. The current catalog requires one publisher per ID across history. Keep that safeguard until validation can verify the transfer record and clients can enforce the consent step.
 
+## Alpha · Voluntary withdrawal
+
+Follow the [withdrawal policy](GOVERNANCE.md#voluntary-withdrawal). Remove active listings and registry update offers, preserve historical records, and leave installations and user data intact. Allow reviewed relisting. Never infer a security advisory from a withdrawal.
+
 ## Alpha · Compromised releases
 
 When a release is confirmed malicious or compromised, delist the affected release and publish a security advisory. Identify the publisher, module ID, affected versions and known integrity hashes. Explain the risk and link to a verified fix when one is available.

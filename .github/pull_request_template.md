@@ -2,6 +2,8 @@
 
 Identify the release and summarize any changes missing from the generated notes. Highlight breaking changes, new permissions and saved-data migrations where applicable.
 
+For a voluntary withdrawal, give the module ID and link the publisher request or identify yourself as the publisher. Keep suspected security incidents private.
+
 ## Source and rights
 
 Link the exact source revision and license. How are you associated with the publisher? Mention any redistribution conditions.

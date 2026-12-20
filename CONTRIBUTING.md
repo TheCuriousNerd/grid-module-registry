@@ -81,7 +81,21 @@ git diff -- index.json history.json
 
 **check** previews validation locally. **verify** is an explicit online GitHub source check. For direct sources, compare the locally calculated pin with the draft instead. **summary** writes a suggested PR description. Review it, fill in the test results and complete the personal certification yourself. **apply** edits local JSON only. Review the diff and submit the listing in a pull request. The CLI never commits, publishes, signs or certifies for you.
 
-For an update, start from the current listing, keep its publisher and ID, and supply a new version, revision and pin. Describe changes to privileges and saved data. The helper archives the previous listing. To propose delisting, run `node scripts/submit.mjs remove ext.example.sketchbook` with the actual ID and explain the reason. Delisting leaves existing installations alone. Send private security reports to grid@thecuriousnerd.com.
+For an update, start from the current listing, keep its publisher and ID, and supply a new version, revision and pin. Describe changes to privileges and saved data. The helper archives the previous listing.
+
+## Withdraw a module
+
+Publishers can request voluntary withdrawal in an issue or submit a PR. Give the module ID and a public way to verify publisher control. No personal explanation is required. Report suspected compromise privately to grid@thecuriousnerd.com.
+
+To prepare the PR, replace the example ID and run
+
+```sh
+node scripts/submit.mjs remove ext.example.sketchbook
+node scripts/catalog.mjs
+git diff -- index.json history.json
+```
+
+Confirm every channel has left the index and the previous releases are archived. The registry stops offering discovery and updates for the module. Existing installations, local data and independently hosted files stay untouched. The [withdrawal policy](GOVERNANCE.md#voluntary-withdrawal) preserves the publisher’s ability to return. For relisting, submit a new version under the same publisher and ID with release notes and link the withdrawal PR.
 
 ## Correct listing metadata
 

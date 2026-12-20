@@ -19,7 +19,7 @@ const patch = {...sample,version:'1.0.1',releaseNotes:'Fixed undo.',integrity:'s
 test('new, delisted and returning releases have distinct review paths',()=>{
   assert.match(review(blank,base),/New listing.*Full review/s);
   const removed = propose(base,null,sample.id);
-  assert.match(review(base,removed),/Delisting/);
+  assert.match(review(base,removed),/Delisting.*publisher authorization for voluntary withdrawal/s);
   assert.match(review(removed,propose(removed,patch)),/Relisting.*Full review/s);
   assert.match(review(base,base),/No active listing changes/);
 });
