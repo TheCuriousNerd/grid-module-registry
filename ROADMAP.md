@@ -150,6 +150,10 @@ Ask existing users to accept the new publisher before installing its first updat
 
 Follow the [withdrawal policy](GOVERNANCE.md#voluntary-withdrawal). Remove active listings and registry update offers, preserve historical records, and leave installations and user data intact. Allow reviewed relisting. Never infer a security advisory from a withdrawal.
 
+## Alpha · Reporting module problems
+
+Use [dedicated GitHub issue forms](README.md#report-a-problem) for download, listing and compatibility problems. Route suspected malware, security issues, privacy violations and sensitive disputes to the private reporting mailbox.
+
 ## Alpha · Compromised releases
 
 When a release is confirmed malicious or compromised, delist the affected release and publish a security advisory. Identify the publisher, module ID, affected versions and known integrity hashes. Explain the risk and link to a verified fix when one is available.
@@ -192,6 +196,10 @@ Publishers choose a maturity level for each listed release and disclose known li
 - **Alpha** — Functional and under active development.
 - **Beta** — Ready for broader testing.
 - **Stable** — Suitable for general use.
+
+## Future · Reporting in Module Hub
+
+Add a **Report Module** action with public and private reporting options, optional diagnostics and report status tracking. Let users preview and remove diagnostic details before sending. Support reporting from Grid without a GitHub account and keep private submissions and status updates out of public issues.
 
 ## Future · Cyberdeck compatibility preferences
 

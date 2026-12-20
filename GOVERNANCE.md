@@ -44,6 +44,8 @@ Withdrawal alone carries no security finding. Handle suspected compromise privat
 
 Only the maintainer is exempt from the restriction on who may update main. The normal merge path requires both checks and resolved conversations. Force pushes and branch deletion are prohibited.
 
-For a disputed listing, send evidence about the publisher, source and affected version in an issue or pull request. The maintainer can reconsider a decision when new information becomes available. Report suspected compromise privately to grid@thecuriousnerd.com.
+## Reports and disputes
+
+Use the [public issue forms](README.md#report-a-problem) for broken downloads, listing errors and compatibility problems. Email [grid@thecuriousnerd.com](mailto:grid@thecuriousnerd.com) privately for suspected malware, security concerns, privacy violations and sensitive disputes. The maintainer can reconsider a decision when new evidence becomes available. Keep private evidence out of public discussions and review summaries.
 
 These decisions govern the official registry. Developers can distribute modules directly or maintain independent catalogs.

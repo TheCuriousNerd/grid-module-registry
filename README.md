@@ -35,7 +35,17 @@ To exercise the actual Grid loader offline, run `node scripts/check-grid.mjs /pa
 
 GitHub Actions runs both checks on pull requests and pushes to main. The checks validate the index offline. Maintainers separately verify the publisher, license, source, hash and behavior before accepting a listing.
 
-Report security concerns privately to [grid@thecuriousnerd.com](mailto:grid@thecuriousnerd.com). Include the module ID, version and source revision. Keep credentials and private Grid data out of issues and pull requests.
+## Report a problem
+
+**Private reports** — Email [grid@thecuriousnerd.com](mailto:grid@thecuriousnerd.com) for suspected malware, security issues, privacy violations or sensitive disputes. Include the module ID, version and source revision if known, plus a short description. Keep sensitive details out of GitHub Issues and pull requests. Never send credentials.
+
+For public reports, choose the form that fits the problem.
+
+- [Broken download](https://github.com/TheCuriousNerd/grid-module-registry/issues/new?template=download.yml)
+- [Incorrect listing information](https://github.com/TheCuriousNerd/grid-module-registry/issues/new?template=listing.yml)
+- [Compatibility problem](https://github.com/TheCuriousNerd/grid-module-registry/issues/new?template=compatibility.yml)
+
+Check for an existing issue first. Remove personal information, private links and sensitive data from any examples or screenshots.
 
 ## Licensing
 

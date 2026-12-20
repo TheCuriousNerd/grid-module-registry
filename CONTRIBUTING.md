@@ -4,6 +4,8 @@ A listing points to your independently hosted client. You can also distribute a 
 
 Check the [listing eligibility rules](GOVERNANCE.md#listing-eligibility) before you submit. Describe what the module actually does, including any data it collects and how it affects other users or systems.
 
+To flag a problem without submitting a correction, [choose a reporting route](README.md#report-a-problem).
+
 ## Nominate a module
 
 If someone else publishes a module you would like to see listed, search the catalog and existing issues first. Open a [module nomination](https://github.com/TheCuriousNerd/grid-module-registry/issues/new?template=nominate.yml) with the module name, a public project link and a short description in your own words. No fork, code upload or contributor certification is needed to nominate a module.
