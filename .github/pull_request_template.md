@@ -1,6 +1,6 @@
 ## What changes?
 
-Give the module ID, version and a short description. Which runtime versions and dependencies does it need? Is this a new listing, update, removal or registry change?
+Give the module ID, version, primary category and a short description. Tags are optional. Which runtime versions and dependencies does it need? Is this a new listing, update, removal or registry change?
 
 ## Source and rights
 

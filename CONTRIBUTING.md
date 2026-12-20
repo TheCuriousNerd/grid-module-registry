@@ -8,6 +8,25 @@ For a new listing or update, include the module ID, name, short description, ver
 
 **Optional extras** include screenshots, demonstration videos, documentation, tutorials, changelogs, discussion and support links, a website and donation links. Share any of these in the pull request or link an existing README. The current Grid browser does not display these as structured fields.
 
+## Categories and tags
+
+Choose one primary category for the catalog entry. Pick the task people will most often use the module for. Use **Other** if none fits.
+
+- Productivity
+- Development
+- Creativity
+- Games & Entertainment
+- Communication & Social
+- Audio & Music
+- Networking
+- Hardware & Integrations
+- Utilities
+- Customization
+- Experimental
+- Other
+
+Tags are optional. Add short terms that help people find a feature, device or use case. For example, a synthesizer could use **Audio & Music** with the tags **MIDI** and **VR**. Omit the tags field if you have none. Grid Zero 0.0.42 ignores these fields when displaying listings.
+
 ## Prepare the client
 
 1. Publish a self-contained UTF-8 JavaScript entry file with a literal module ID and version. Bundle its dependencies. Grid reads up to 1 MiB of source. The entry must be available anonymously without redirects and allow browser access from Grid.
@@ -27,6 +46,8 @@ Here is an illustrative template. Replace all example values and the placeholder
 {
   "id": "ext.example.sketchbook",
   "name": "Sketchbook",
+  "category": "Creativity",
+  "tags": ["drawing", "sketching"],
   "description": "Draw and organize sketches in a Grid space.",
   "version": "1.0.0",
   "icon": "grid:puzzle",

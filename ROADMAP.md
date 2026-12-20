@@ -38,6 +38,14 @@ Grid should warn users whose installed copies match the advisory and offer to di
 
 A short description and links to the publisher’s repository and source are enough to introduce a module. Keep the [submission requirements](CONTRIBUTING.md#what-to-provide) focused on identity, compatibility, rights and safety. Developers can include optional materials in the submission or project README. A listing can stand on its own without a screenshot, video or promotional page.
 
+## Alpha · Categories and tags
+
+Use [one primary category](CONTRIBUTING.md#categories-and-tags) per listing and optional tags chosen by the publisher. Plan for alphabetical browsing by default. As the catalog grows, add filters for compatibility, license and publisher verification.
+
+## Future · Featured collections and community discovery
+
+Explore curated collections and lists that people can create, share and follow. Show who selected each collection and why. Keep discovery useful without tracking browsing or installation activity. Users should still be able to browse the full alphabetical catalog.
+
 ## Future · Richer listings
 
 Show optional screenshots, demonstrations, tutorials, documentation, changelogs, discussions, support, project websites and donation links in Module Hub. Keep listings usable when these materials are absent.
