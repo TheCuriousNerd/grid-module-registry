@@ -21,11 +21,15 @@ node scripts/submit.mjs
 ```
 
 1. Choose **new**, **update**, **correct**, **promote**, **withdraw** or **draft**. Draft loads a completed JSON file. Type `:quit` at any prompt to stop.
-2. For a new release, enter the public GitHub project, path and tag or commit. For direct HTTPS hosting, supply the public URL, source commit and a local copy of the exact JS file to hash. Local paths stay out of the listing.
-3. Describe compatibility, license, maturity and service use. Select applicable privacy topics or explicitly choose none. Review the complete disclosure. Updates carry forward the previous answers and let you select changed sections.
+2. Paste a GitHub release URL such as `https://github.com/example/sketchbook/releases/tag/v1.0.0`. A repository URL uses HEAD and the root add-on. You can also paste a GitHub folder or file URL, or type `guided` for separate project, path and revision questions. For direct HTTPS hosting, supply the public URL, source commit and a local copy of the exact JS file to hash. Local paths stay out of the listing.
+3. Review GitHub’s suggested repository license at the pinned commit. Choose redistribution rights explicitly or select **edit** for different module terms. If detection fails, enter the terms manually. Enter a category and optional tags together, for example `3, drawing, sketching`. Use the customization checklist to change the suggested settings. Choose applicable privacy topics or explicitly select none. Review the complete disclosure. Updates carry forward the previous answers and let you select changed sections.
 4. Review the proposed changes and report your test results. You can report untested platforms. Leave private information out of your answers. The wizard previews a PR and saves the draft files in a temporary directory outside Git. Copy them elsewhere if you need longer storage.
 5. Stop there to [submit manually](#check-and-submit), or approve a new branch and inspect the Git diff. Commit, push and opening a draft PR each require separate confirmation. Declining a later action keeps earlier local work. The wizard commits only the changed index and history files.
 6. Read the proposed PR and personally complete the [certification](#contribution-terms) on GitHub. Mark the draft ready when you are satisfied. The maintainer handles catalog signing.
+
+**Editing answers.** Before saving, type `:back` to return one question or `:answers` to view numbered answers. Enter `:edit 5` to revisit question 5. Earlier answers stay in place. The wizard asks the following questions again because they may depend on the change. Git approvals always require separate confirmation.
+
+**Testing.** Select the platforms actually tested or choose 0 if untested. For tested releases, give the Grid version and one result for each of the six checks in order. Use P for passed, F for failed, U for untested and N for not applicable. For example, `PPPPPN` records five passes and no applicable upgrade. Explain any failures when prompted.
 
 The assisted path requires a clean checkout at the current upstream main commit. For pushing, configure a single GitHub `origin` pointing to your fork or the registry and authenticate the GitHub CLI. The wizard checks the destination before pushing. It never signs, merges or publishes the catalog.
 

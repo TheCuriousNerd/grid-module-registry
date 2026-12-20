@@ -39,7 +39,7 @@ test('real temporary Git branch, commit and bare push with simulated GitHub API 
   git('commit','-m','Empty fixture');
   const base = git('rev-parse','HEAD');
   const answers=['draft',fileURLToPath(new URL('../examples/listing.json',import.meta.url)),
-    'y','publisher','first','y','local','0.0.42','1','1','1','1','1','1','4','none'];
+    'publisher','1','0.0.42','PPPPPN','local','y'];
   const proposal = await submission(prompts(async()=>answers.shift(),()=>{}),readRegistry());
   const calls=[];
   const execute = (bin,args,input)=>{

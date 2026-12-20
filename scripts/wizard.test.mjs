@@ -13,7 +13,8 @@ const sample = JSON.parse(readFileSync(new URL('../examples/listing.json',import
 const template = readFileSync(new URL('../.github/pull_request_template.md',import.meta.url),'utf8');
 const blank = {index:{format:'grid-module-registry',version:1,modules:[]},
   history:{format:'grid-module-history',version:1,releases:[]},publishers:{}};
-const tested = ['yes','maintainer','Reviewed','yes','SHA-256','0.0.42','1,2','1','1','1','1','1','4','none'];
+const tested = ['maintainer','1,2','0.0.42','PPPPPN','yes'];
+const checked = ['maintainer','1,2','0.0.42','PPPPPN','SHA-256','yes'];
 function scripted(answers,log=[]) {
   const queue = [...answers];
   return prompts(async label=>{
@@ -32,9 +33,8 @@ const remote = async url => {
 
 test('guided GitHub release collects only relevant disclosures and leaves the checkbox empty',async()=>{
   const log=[];
-  const answers = ['new','beta','github','https://github.com/example/sketchbook','','HEAD',
-    '','','','','Creativity','drawing','active','n','beta','independent','','MIT','https://example.org/license',
-    'permitted','>=0.0.42','n','unrestricted','1,5','selected files','until deleted','y','n','n',...tested];
+  const answers = ['new','beta','https://github.com/example/sketchbook','MIT','https://example.org/license',
+    'permitted','Creativity, drawing','0','1,5','selected files','until deleted',...tested];
   const result = await submission(scripted(answers,log),blank,remote);
   assert.equal(result.entry.privacy.hardware,'none');
   assert.equal(result.entry.privacy.data,'selected files');
@@ -66,18 +66,18 @@ test('guided update keeps declarations, refreshes pins and archives exactly the 
 });
 
 test('draft, correction, promotion and withdrawal previews do not modify the original catalog',async()=>{
-  const draft = await submission(scripted(['draft',fileURLToPath(new URL('../examples/channels.json',import.meta.url)),...tested]),blank);
+  const draft = await submission(scripted(['draft',fileURLToPath(new URL('../examples/channels.json',import.meta.url)),...checked]),blank);
   const state = draft.next;
-  const correction = await submission(scripted(['correct','','stable','1','New wording','','','y','community','typo']),state);
+  const correction = await submission(scripted(['correct','','stable','1','New wording','','','community typo','y']),state);
   assert.equal(correction.entry.description,'New wording');
   assert.equal(correction.next.history.releases.length,0);
-  const promoted = await submission(scripted(['promote','','beta','stable',...tested]),state);
+  const promoted = await submission(scripted(['promote','','beta','stable',...checked]),state);
   assert.equal(promoted.entry.version,'1.1.0');
-  const removed = await submission(scripted(['withdraw','','y','publisher','withdraw']),state);
+  const removed = await submission(scripted(['withdraw','','publisher withdrawal','y']),state);
   assert.equal(removed.next.history.releases.length,2);
   assert.equal(state.history.releases.length,0);
   assert.ok(!certified(removed.body,template));
-  assert.equal(await submission(scripted(['withdraw','','n']),state),undefined);
+  assert.equal(await submission(scripted(['withdraw','','publisher','n']),state),undefined);
 });
 
 test('invalid platform, relationship and maturity claims fail closed',()=>{

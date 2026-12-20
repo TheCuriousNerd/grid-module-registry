@@ -73,6 +73,23 @@ export async function initialDraft(repo, path, ref, request = fetch) {
   return entry;
 }
 
+// A repository license is a suggestion. A subdirectory can use different terms.
+export async function detectLicense(repository, request = fetch) {
+  const match = /^https:\/\/github\.com\/([\w-]+)\/([\w.-]+)\/tree\/([a-f0-9]{40})$/.exec(repository);
+  if (!match || ['.','..'].includes(match[2])) return;
+  const [,owner,project,sha] = match;
+  try {
+    const url = 'https://api.github.com/repos/'+owner+'/'+project+'/license?ref='+sha;
+    const result = parse(await download(url,256*1024,request));
+    const name = result.license?.spdx_id;
+    if (typeof name !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9.+-]{0,100}$/.test(name) ||
+        ['NOASSERTION','NONE'].includes(name) || !safePath(result.path)) return;
+    return {name,url:repository.replace('/tree/','/blob/')+'/'+result.path.split('/').map(encodeURIComponent).join('/')};
+  } catch {
+    // A missing license or rate limit still permits manual entry.
+  }
+}
+
 // Explicit reviewer operation. Never run network checks against submitted URLs in CI.
 export async function verifySource(entry, request = fetch) {
   const match = /^https:\/\/github\.com\/([\w-]+)\/([\w.-]+)\/tree\/([a-f0-9]{40})$/.exec(entry.repository);
@@ -101,29 +118,44 @@ export async function verifyListing(entry, request = fetch) {
   if (failures.length) throw new Error(failures.join('\n'));
 }
 
-export function summary(entry, template = readFileSync(new URL('../.github/pull_request_template.md',import.meta.url),'utf8')) {
-  const items = listingReleases(entry);
-  // Render untrusted text as indented code, never as links, mentions or task lists.
-  const lines = items.flatMap((entry,i) => [
-    (i === 0 ? 'Default channel: ' : 'Channel: ') + (entry.channel ?? 'stable'),
-    entry.name + ' (' + entry.id + ' ' + entry.version + ')',
-    entry.description,
-    ...(entry.releaseNotes ? ['Release notes: ' + entry.releaseNotes] : []),
-    ...(entry.links?.changelog ? ['Changelog: ' + entry.links.changelog] : []),
-    'Maturity: ' + entry.maturity + ' / Maintenance: ' + entry.maintenance,
-    'Platforms: ' + JSON.stringify(entry.platforms),
-    ...(entry.limitations ? ['Limitations: ' + entry.limitations] : []),
-    ...(entry.relationships?.length ? ['Relationships: ' + JSON.stringify(entry.relationships)] : []),
-    entry.category + ' / ' + entry.publisher.id,
-    entry.repository ?? entry.url,
-    entry.path ?? entry.revision ?? 'root addon.json',
-    entry.integrity,
-    'License: ' + entry.license.name + ' ' + entry.license.url,
-    'Redistribution: ' + entry.license.redistribution,
-    'Compatibility: ' + JSON.stringify(entry.compatibility),
-    ...Object.entries(entry.privacy).map(([key,value]) => key + ': ' + value)
-  ]);
-  return '## Proposed listing\n\n' + lines.map(line => '    ' + line).join('\n') + '\n\n' + template;
+export function summary(entry, template = readFileSync(new URL('../.github/pull_request_template.md',import.meta.url),'utf8'), title = 'Proposed listing') {
+  // Render submitted values as indented text, never as Markdown links or tasks.
+  const block = lines => lines.map(line => '    '+line).join('\n');
+  const sections = listingReleases(entry).map((item,i) => {
+    const {compatibility,privacy,publisher,license} = item;
+    const describe = obj => Object.entries(obj).map(([key,value])=>key+' '+value).join(', ');
+    const dependencies = kind => compatibility[kind].map(dep =>
+      dep.id+' '+dep.range+(dep.publisher ? ' ('+dep.publisher+')' : '')).join(', ') || 'none';
+    const used = disclosures.filter(key => privacy[key].toLowerCase()!=='none');
+    const unused = disclosures.filter(key => !used.includes(key));
+    return [
+      '### '+(i === 0 ? 'Default channel: ' : 'Channel: ')+(item.channel ?? 'stable'),
+      block([
+        item.name+' '+item.version+' · '+item.id,
+        item.description,
+        publisher.name+' ('+publisher.id+') · '+item.category+' · '+item.maturity+' · '+item.maintenance,
+        ...(item.tags?.length ? ['Tags: '+item.tags.join(', ')] : []),
+        ...(item.releaseNotes ? ['Release notes: '+item.releaseNotes] : []),
+        ...(item.links?.changelog ? ['Changelog: '+item.links.changelog] : [])
+      ]),
+      '**Compatibility**',
+      block(['Grid '+compatibility.runtime,
+        'Platforms: '+(typeof item.platforms==='string' ? item.platforms : describe(item.platforms)),
+        ...(item.limitations ? ['Limitations: '+item.limitations] : []),
+        'Required: '+dependencies('required'),'Optional: '+dependencies('optional'),
+        ...(item.relationships ?? []).map(link=>link.type+' · '+link.publisher+' / '+link.id+' '+(link.details ?? ''))]),
+      '**Access and data**',
+      block(['Execution: '+privacy.execution,...used.map(key=>key+': '+privacy[key]),
+        ...(unused.length ? ['None: '+unused.join(', ')] : [])]),
+      '**Source and license**',
+      block([item.repository ?? item.url,item.path ?? item.revision ?? 'root addon.json',
+        item.integrity,license.name+' · Redistribution: '+license.redistribution,license.url,
+        ...(item.signature ? ['Publisher signature: '+item.signature.algorithm+' · '+item.signature.keyId,item.signature.url] : []),
+        ...Object.entries(item.links ?? {}).filter(([key])=>key!=='changelog')
+          .flatMap(([key,value])=>[value].flat().map(url=>key+': '+url))])
+    ].join('\n\n');
+  });
+  return '## '+title+'\n\n'+sections.join('\n\n')+'\n\n'+template;
 }
 
 // Build a complete draft from the local catalog without changing sibling channels.

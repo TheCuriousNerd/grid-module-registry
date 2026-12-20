@@ -9,7 +9,7 @@ export * from './listing.mjs';
 if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const [command,input,path,ref] = process.argv.slice(2);
   if (command === '--help' || command === '-h') {
-    console.log('Run node scripts/submit.mjs for the guided wizard. Type :quit to stop.');
+    console.log('Run node scripts/submit.mjs for the guided wizard. Use :back, :answers or :edit N while drafting. Type :quit to stop.');
     console.log('Manual commands: init, channel, promote, check, verify, summary, apply, remove. See CONTRIBUTING.md.');
   } else if (!command || command === 'wizard') {
     const { wizard } = await import('./wizard.mjs');
