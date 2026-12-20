@@ -22,6 +22,10 @@ Publishers can maintain one or more channels under the same module ID and publis
 
 The v1 index stores [additional channels](CATALOG.md#release-channels) inside each listing. Grid Zero 0.0.42 reads only the top-level default. Publishers select Stable (recommended), Beta or Alpha through a reviewed submission. Nightly requires explicit opt-in. Channel selection is future client work. Changing the publisher default must preserve existing explicit channel subscriptions. Let each profile explicitly opt into another channel and switch back. Check for updates within the selected channel and respect version pins. When switching would install an older version, apply the existing rollback and saved-data warnings.
 
+## Alpha · Retired release channels
+
+When a successful catalog refresh confirms that a subscribed channel has disappeared from an otherwise active listing, keep the installed version and its data. A failed refresh does not establish retirement. Notify the user and offer to review the publisher’s default, choose another channel or keep the current version. Never silently switch channels, downgrade or remove software. Continue showing applicable security advisories even when updates are paused.
+
 ## Alpha · Installed module updates
 
 Periodically check configured registries for updates by default. Let users disable automatic checks, check manually, skip a release or pin an installed version. Show the current and proposed versions, publisher, compatibility, release notes and changes to access or saved data. Install only when the user chooses to update. Recheck publisher identity, dependencies and integrity before switching versions.
@@ -302,6 +306,10 @@ Explore a form in Grid or on the web with a live preview of how the module will 
 ## Future · Trusted publisher automation
 
 Explore explicit, revocable authorization for qualifying publishers to distribute signed updates automatically within maintainer-defined limits. Verify signatures and run automated checks for every release. Route changes outside the authorized scope to manual review.
+
+## Future · Publisher-recommended migration paths
+
+Let publishers recommend a successor channel, specify compatible source and destination releases and provide migration instructions. Show these recommendations during retirement review. Keep the decision with the user and retain normal compatibility, integrity and saved-data checks.
 
 ## Future · Release channel preferences
 

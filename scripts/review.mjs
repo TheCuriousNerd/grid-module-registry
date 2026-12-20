@@ -39,9 +39,13 @@ export function review(base, next) {
     if (equal(previous,current)) continue;
     changed = true;
     const old = previous ?? prior.get(id);
-    const kind = !current ? 'Delisting' : !previous ? (old ? 'Relisting' : 'New listing') : 'Update';
+    const remaining = !current && next.index.modules.find(item => item.id === old.id);
+    const kind = !current ? (remaining ? 'Channel retirement' : 'Delisting')
+      : !previous ? (old ? 'Relisting' : 'New listing') : 'Update';
     lines.push('', '### ' + kind + ' · ' + id, '');
     if (!current) {
+      if (remaining) lines.push('Remaining default: ' + (remaining.channel ?? 'stable') +
+        ' ' + remaining.version + '. Review any saved-data risks before switching.', '');
       lines.push('Check the removal reason and archived release.', '', '    Removed ' + old.version);
       continue;
     }

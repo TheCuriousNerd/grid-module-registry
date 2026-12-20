@@ -77,7 +77,7 @@ node scripts/submit.mjs channel beta ../beta.json > ../listing.json
 
 Use the [check and submit](#check-and-submit) steps on the resulting file. The same command with `stable`, `alpha` or `nightly` updates just that channel. Verify checks every GitHub release. For direct files it reports the channels needing manual pin checks. Review any other failures before submitting.
 
-A complete draft replaces the whole listing. To retire a channel, remove its key, omit the map if empty and explicitly state the remaining default in `channel`. Check that history archives only the intended releases. The `remove` command delists **all** channels. Explain any default switch in the PR.
+A complete draft replaces the whole listing. To retire a channel, remove its key, omit the map if empty and explicitly state the remaining default in `channel`. Check that history archives only the intended releases. The `remove` command delists **all** channels. Explain retirements and default switches in the PR, including any risks to saved data when changing channels.
 
 ## Review
 

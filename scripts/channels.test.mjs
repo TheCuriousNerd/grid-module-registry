@@ -60,6 +60,9 @@ test('default updates, switching defaults, removal and delisting preserve distin
   const drop = propose(state,{...stable,channel:'stable'});
   assert.deepEqual(drop.history.releases,[{...beta,channel:'beta'}]);
   const removed = propose(state,null,stable.id);
+  assert.match(review(state,drop),/Channel retirement · ext.example.sketchbook@beta.*Remaining default: stable 1.0.0/s);
+  assert.doesNotMatch(review(state,switched),/Channel retirement/);
+  assert.doesNotMatch(review(state,removed),/Channel retirement/);
   assert.deepEqual(removed.history.releases,[stable,{...beta,channel:'beta'}]);
   assert.equal(removed.index.modules.length,0);
 });
