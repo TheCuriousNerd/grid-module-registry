@@ -53,4 +53,4 @@ Catalog metadata is dedicated under CC0 1.0. Tooling uses MIT and documentation 
 
 ## Governance
 
-Community members can submit and review changes. The maintainer makes the final decision on listings. See [how registry decisions are made](GOVERNANCE.md).
+Community members can submit and review changes. The maintainer makes the final decision on listings. See [how registry decisions are made](GOVERNANCE.md) and [how to appeal a decision](GOVERNANCE.md#appeals).

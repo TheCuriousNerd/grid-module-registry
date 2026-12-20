@@ -46,6 +46,16 @@ Only the maintainer is exempt from the restriction on who may update main. The n
 
 ## Reports and disputes
 
-Use the [public issue forms](README.md#report-a-problem) for broken downloads, listing errors and compatibility problems. Email [grid@thecuriousnerd.com](mailto:grid@thecuriousnerd.com) privately for suspected malware, security concerns, privacy violations and sensitive disputes. The maintainer can reconsider a decision when new evidence becomes available. Keep private evidence out of public discussions and review summaries.
+Use the [public issue forms](README.md#report-a-problem) for broken downloads, listing errors and compatibility problems. Email [grid@thecuriousnerd.com](mailto:grid@thecuriousnerd.com) privately for suspected malware, security concerns, privacy violations and sensitive disputes. Keep private evidence out of public discussions and review summaries.
+
+## Appeals
+
+When declining a submission, removing a listing or deciding a publisher ownership dispute, the maintainer explains the reason and identifies the applicable policy.
+
+1. To request reconsideration, reply on the original PR or issue, or open an issue linking to the decision. For sensitive disputes, email [grid@thecuriousnerd.com](mailto:grid@thecuriousnerd.com) privately.
+2. Identify the module and affected version, explain what you believe should change, and include any corrections, supporting evidence or changed circumstances.
+3. The maintainer reviews the request and records the outcome and reasoning in the original discussion or private correspondence. Share only a summary safe for public view when updating a public record.
+
+The maintainer makes the final decision. You can request another review if new evidence emerges or circumstances change. There is no fixed response deadline.
 
 These decisions govern the official registry. Developers can distribute modules directly or maintain independent catalogs.

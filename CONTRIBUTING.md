@@ -149,6 +149,10 @@ To reproduce the report locally, run `node scripts/review.mjs /path/to/approved-
 
 The maintainer reviews eligibility and checks publisher control, license and redistribution terms, source revision and integrity, literal JS manifest, required services, dependency ranges and privacy declarations. Check anonymous browser access including CORS, redirects and size limits. Inspect source before testing it in an isolated profile. Try installation, launch, disable, re-enable, removal and, where applicable, an upgrade. Record what you could not test. Automation does not establish ownership, runtime safety or legal rights.
 
+## Request reconsideration
+
+If you disagree with a rejection, delisting or ownership decision, follow the [appeals process](GOVERNANCE.md#appeals). Reply on the original discussion with your proposed correction or send sensitive evidence privately to [grid@thecuriousnerd.com](mailto:grid@thecuriousnerd.com).
+
 ## Contribution terms
 
 By submitting a change for inclusion, you confirm that you have the right to contribute it under the [registry licenses](LICENSE.md). You dedicate original catalog metadata under CC0 1.0, license tooling changes under MIT and license documentation changes under CC BY 4.0.
