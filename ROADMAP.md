@@ -58,7 +58,9 @@ Each profile can select one version per module. Different profiles can select di
 
 Both persistent and temporary guests can install external modules, configure permissions and export module data. Persistent guests retain their installations, permissions, settings and data across sessions.
 
-For temporary guests, keep installations, trust decisions, permissions, settings, managed data and recovery snapshots scoped to the session. Before leaving with unsaved module data, warn the guest and offer export. Clear session records when the session ends. Preserve explicit exports and external files. Verified package bytes may remain in the shared cache without retaining the guest’s installation or personal records.
+For temporary guests, keep installations, trust decisions, permissions, settings, managed data and recovery snapshots scoped to the session. Before leaving, summarize installed modules, saved spaces and data size. Offer **Create Profile**, **Keep as Persistent Guest**, **Export Data** and **Discard Session**. Warn about unsaved work before discarding. Clear temporary session records on discard. Preserve explicit exports and external files. Verified package bytes may remain in the shared cache without retaining the guest’s installation or personal records.
+
+When converting in place to a full profile or persistent guest, preserve the guest’s identity, spaces, installed modules, settings and saved data. Let the guest review permission grants before making them persistent. Keep the original session recoverable until conversion succeeds.
 
 ## Alpha · Dependency installation
 
@@ -174,6 +176,10 @@ Let authors supply a portable 3D model, interface or simplified behavior built w
 ## Future · Temporary sandboxed modules for shared spaces
 
 Explore running a module in an isolated sandbox for the duration of a visit without a permanent installation. Define how visitors grant capabilities, how the runtime isolates each space’s data and how it stops temporary code and releases its permissions when the visitor leaves. Keep the option to continue without the module.
+
+## Future · Merge into an existing profile
+
+Let temporary guests unlock an existing profile and choose which spaces, modules, settings and saved data to transfer. Preview conflicts and let the user resolve duplicates before writing changes. Preserve the destination identity and review permissions separately.
 
 ## Future · Guest policies
 
