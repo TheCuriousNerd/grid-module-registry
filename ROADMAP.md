@@ -44,6 +44,14 @@ Keep unsupported components and their saved configuration intact when a user edi
 
 Let users move, rotate, scale and duplicate the object without interpreting or discarding the missing component’s data. When a compatible module becomes available, restore the component with its saved settings and retain the user’s edits. Test this by editing a space on a second client without the module and reopening the saved result on the original client.
 
+## Alpha · Direct and peer-to-peer module sharing
+
+Let users share a module through Grid’s file transfers, including on a local network without internet access, when its license permits redistribution and the sender can meet its conditions. If permission is unclear or redistribution is prohibited, share a link to the authorized source instead.
+
+Transfer the package with its publisher identity, original source, version, integrity hash, license, attribution, permission and privacy disclosures, and publisher signature when available. Include any required source and notices. Keep local settings, credentials and user data out of the package.
+
+Recipients review and approve installation. Show which checks could be completed offline. A hash supplied by the sender alone cannot establish publisher identity.
+
 ## Alpha · Module identity across registries
 
 Identify a module by its publisher and module ID. Use verified control of the publisher’s source repository as evidence of identity. Record the publisher, repository and registry used at installation so users can trace where an update comes from.
@@ -63,6 +71,10 @@ A short description and links to the publisher’s repository and source are eno
 ## Alpha · Categories and tags
 
 Use [one primary category](CONTRIBUTING.md#categories-and-tags) per listing and optional tags chosen by the publisher. Plan for alphabetical browsing by default. As the catalog grows, add filters for compatibility, license and publisher verification.
+
+## Future · Automatic package delivery with shared spaces
+
+Allow a shared space to deliver eligible module packages alongside its content. Check redistribution permission for each module and dependency separately. Fall back to authorized links for packages that cannot be shared. Respect the recipient’s download preferences and keep installation subject to the shared-space review prompt. Receiving a package never authorizes code execution.
 
 ## Future · Portable fallback representations
 
