@@ -20,6 +20,12 @@ Let users choose an older compatible version for installation or replace the ins
 
 Periodically check configured registries for updates by default. Let users disable automatic checks, check manually, skip a release or pin an installed version. Show the current and proposed versions, publisher, compatibility, release notes and changes to access or saved data. Install only when the user chooses to update. Recheck publisher identity, dependencies and integrity before switching versions.
 
+## Alpha · Recovery snapshots
+
+Before updating a module, automatically snapshot its Grid-managed data for the active profile. Record the publisher, module ID, version, time and size. Offer recovery after a failed update and let users review snapshots and configure retention and storage limits in Cyberdeck Data Management.
+
+Let users restore managed data separately from switching to an available, verified earlier release. Show any changes that restoration would overwrite and ask for confirmation. Leave external files and saved spaces untouched. A data snapshot does not guarantee that the old executable will still be available.
+
 ## Alpha · Module compatibility
 
 Publishers should declare supported runtime version ranges and list required and optional module dependencies by ID and applicable version range. Explain what still works when an optional dependency is missing. The catalog records these declarations. Displaying and resolving them in Module Hub is future client work.
@@ -122,6 +128,10 @@ Let users filter Module Hub by maturity level and remember whether to show exper
 ## Future · Optional decentralized synchronization
 
 Let users opt in to synchronizing selected module data directly between their devices, through self-hosted storage or through a provider they trust. Keep local use and encrypted transfers available without an official Grid account. Explore how to handle conflicting offline changes and revoke a device’s access.
+
+## Future · Transactional module updates
+
+Stage the new release in isolation with a working copy of managed data. Validate migrations and startup before committing code and data together. If validation fails or the update is interrupted, automatically return to the previous working version and data. Keep external writes outside the staging process.
 
 ## Future · Optional archival restoration
 
