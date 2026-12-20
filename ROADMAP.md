@@ -24,7 +24,11 @@ Periodically check configured registries for updates by default. Let users disab
 
 Before updating a module, automatically snapshot its Grid-managed data for the active profile. Record the publisher, module ID, version, time and size. Offer recovery after a failed update and let users review snapshots and configure retention and storage limits in Cyberdeck Data Management.
 
-Enable automatic cleanup by default. Set the initial limits to three snapshots per module, 30 days of retention and 2 GB total across modules. Let users adjust these settings and protect individual snapshots. Automatic cleanup must always preserve each module’s latest recovery snapshot and every manually protected snapshot, even when they exceed a limit. Warn the user if there is no room for a new snapshot after cleanup.
+Enable automatic cleanup by default. Set the initial limits to three snapshots per module, 30 days of retention and 2 GB total across modules. Let users adjust these settings and protect individual snapshots. Automatic cleanup must always preserve each module’s latest recovery snapshot and every manually protected snapshot, even when they exceed a limit. Keep the previous latest snapshot protected until its replacement is saved and verified.
+
+When space is short and automatic cleanup is enabled, remove expired or excess eligible snapshots first, oldest first. If the new snapshot would exceed the storage budget, reclaim only as much additional space as needed from the oldest eligible snapshots. Recheck available space and retry before prompting.
+
+If a snapshot still cannot be created, pause automatic updates for that module. For a manual update, explain the failure and the risk of permanent data loss. Show required and available space when known. Offer **Manage Storage**, **Update Without Backup** and **Cancel**, with Cancel selected by default. Require explicit confirmation for this update only. Skipping the backup leaves all remaining snapshots intact.
 
 Let users restore managed data separately from switching to an available, verified earlier release. Show any changes that restoration would overwrite and ask for confirmation. Leave external files and saved spaces untouched. A data snapshot does not guarantee that the old executable will still be available.
 
@@ -130,6 +134,10 @@ Let users filter Module Hub by maturity level and remember whether to show exper
 ## Future · Optional decentralized synchronization
 
 Let users opt in to synchronizing selected module data directly between their devices, through self-hosted storage or through a provider they trust. Keep local use and encrypted transfers available without an official Grid account. Explore how to handle conflicting offline changes and revoke a device’s access.
+
+## Future · Alternative backup destinations
+
+Let users choose an external drive or another configured storage provider when local storage is insufficient. Verify the snapshot at the chosen destination before proceeding with the update.
 
 ## Future · Efficient snapshot storage
 
