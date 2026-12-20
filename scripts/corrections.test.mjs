@@ -49,3 +49,27 @@ test('archived descriptions remain immutable and promotions preserve the origina
   assert.throws(()=>checkRegistry(changed,removed),/append-only/);
   assert.throws(()=>propose(base,{...beta,channel:'stable',description:'Changed in promotion'}),/Duplicate release/);
 });
+
+test('ordinary corrections need review and new screenshots prompt a rights check',()=>{
+  const corrected = {...listing,description:'Sketch together.',links:{
+    documentation:'https://example.org/docs',screenshots:['https://example.org/drawing.png']}};
+  const report = review(base,propose(base,corrected));
+  assert.match(report,/Community corrections/);
+  assert.match(report,/screenshot rights/);
+  assert.doesNotMatch(report,/Publisher authorization required/);
+});
+
+test('review identifies sensitive destinations added, replaced or removed in any channel',()=>{
+  for (const key of ['donate','support']) {
+    const change = url => ({...listing,channels:{beta:{...beta,links:{[key]:url}}}});
+    const added = propose(base,change('https://example.org/contact'));
+    const replaced = propose(added,change('https://example.org/other'));
+    for (const [old,next] of [[base,added],[added,replaced],[replaced,base]]) {
+      const report = review(old,next);
+      assert.match(report,/Metadata correction .*@beta/);
+      assert.ok(report.includes('Publisher authorization required** — '+key));
+    }
+    const typo = propose(added,{...added.index.modules[0],description:'Fixed typo.'});
+    assert.doesNotMatch(review(added,typo),/Publisher authorization required/);
+  }
+});

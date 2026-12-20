@@ -37,7 +37,7 @@ The top-level release is the default that Grid Zero 0.0.42 sees. Its optional `c
 
 ## Metadata corrections
 
-On an active release, a reviewed correction may change only `description`, `category`, `tags`, `links.documentation`, `links.screenshots`, `links.support` and `links.donate`. The same rules apply to each channel. Existing validation still applies. Other release fields stay fixed for that version. Git and PR history preserve the before and after values. When a release is eventually replaced or removed, archive its last approved metadata. Archived records remain immutable.
+On an active release, a reviewed correction may change only `description`, `category`, `tags`, `links.documentation`, `links.screenshots`, `links.support` and `links.donate`. The same rules apply to each channel. Changes to support or donation destinations require [publisher authorization](GOVERNANCE.md#community-corrections), including removals. Existing validation still applies. Other release fields stay fixed for that version. Git and PR history preserve the before and after values. When a release is eventually replaced or removed, archive its last approved metadata. Archived records remain immutable.
 
 ## Promotion
 

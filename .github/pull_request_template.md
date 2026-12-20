@@ -6,6 +6,8 @@ Identify the release and summarize any changes missing from the generated notes.
 
 Link the exact source revision and license. How are you associated with the publisher? Mention any redistribution conditions.
 
+For community corrections, cite the source of the correction and explain permission for any screenshots. For changes to donations, support contacts or other sensitive information, where can the maintainer verify publisher authorization?
+
 ## Access and verification
 
 Highlight sensitive permissions, paid services, optional dependencies or changed disclosures. How did you verify the client hash? Which Grid version and platforms did you test? Include any untested behavior.

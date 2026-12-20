@@ -277,7 +277,7 @@ Start from the current listing, preserve its ID and publisher, and refresh the v
 
 ### Metadata corrections
 
-Allow [reviewed presentation corrections](CONTRIBUTING.md#correct-listing-metadata) to active listings without a rebuild or version bump. Keep the audit trail in Git and pull requests. Require maintainer approval.
+Allow anyone to propose [reviewed presentation corrections](CONTRIBUTING.md#correct-listing-metadata) to active listings without a rebuild or version bump. Keep the audit trail in Git and pull requests. Require maintainer approval and verify publisher authorization for sensitive changes, including support and donation links.
 
 ### Streamlined release reviews
 

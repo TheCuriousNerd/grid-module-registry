@@ -10,6 +10,12 @@ Anyone with repository access can propose listings, test changes, discuss policy
 
 First listings and relistings require full review. For updates, use the automated comparison to focus additional scrutiny on sensitive changes. Passing checks never approves a release automatically.
 
+## Community corrections
+
+Anyone can propose a [listing correction](CONTRIBUTING.md#correct-listing-metadata) through a certified PR. The maintainer checks accuracy, link destinations and media rights. Before accepting changes to funding, support contacts or other sensitive information, verify the publisher’s authorization for the exact change through an established publisher account or source repository. Record the decision in the PR without exposing private evidence. Keep disputed changes pending. A contributor’s certification alone cannot establish publisher consent. The existing restrictions on ownership changes still apply.
+
+## Branch protection
+
 Only the maintainer is exempt from the restriction on who may update main. The normal merge path requires both checks and resolved conversations. Force pushes and branch deletion are prohibited.
 
 For a disputed listing, send evidence about the publisher, source and affected version in an issue or pull request. The maintainer can reconsider a decision when new information becomes available. Report suspected compromise privately to grid@thecuriousnerd.com.

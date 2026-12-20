@@ -65,7 +65,16 @@ export function review(base, next) {
       lines.push('Check the removal reason and archived release.', '', '    Removed ' + old.version);
       continue;
     }
-    if (correction) lines.push('Review the corrected text and link destinations. Release pins are unchanged.', '');
+    if (correction) lines.push('Community corrections welcome. Verify accuracy and link destinations. Release pins are unchanged.', '');
+    // Human review verifies authority. A contributor checkbox cannot prove control.
+    const affected = ['donate','support'].filter(key => old?.links?.[key] !== current.links?.[key]);
+    if (old && !equal(old.publisher,current.publisher)) affected.push('publisher');
+    if (affected.length) {
+      lines.push('**Publisher authorization required** — ' + affected.join(', ') +
+        '. Verify the exact change with the established publisher before merging.', '');
+    }
+    if (current.links?.screenshots?.length && !equal(old?.links?.screenshots,current.links.screenshots))
+      lines.push('Verify screenshot rights and check for private information.', '');
     if (!correction && current.releaseNotes) lines.push('    Release notes: ' + display(current.releaseNotes), '');
     if (sourceRelease) {
       lines.push('Exact release from ' + sourceRelease.channel + ' · ' + current.version + '.',

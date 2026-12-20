@@ -79,6 +79,10 @@ For an update, start from the current listing, keep its publisher and ID, and su
 
 ## Correct listing metadata
 
+Anyone can propose a correction. Identify yourself as a community contributor if you have no publisher affiliation. Cite the source for the correction, such as the project README. You can fix typos, descriptions, categories, tags and documentation links without publisher approval. For screenshots, link to material you have permission to share, explain the rights and check for personal information.
+
+Adding, replacing or removing donation or support destinations requires publisher authorization. Link to confirmation from the publisher or ask them to confirm the exact change in the PR. The maintainer verifies it before merging. Other sensitive changes, including identity or access changes, require publisher authorization and the applicable separate review. Publisher ID changes remain blocked.
+
 Copy the current complete listing from `index.json`, including all channels. You can correct the description, category, tags, documentation, screenshots, support and donation links without rebuilding. Keep the version and original release notes. Follow [Check and submit](#check-and-submit) and explain the correction in the PR. Reviewers check the wording and link destinations. The Git diff and PR record the correction without adding a release to `history.json`.
 
 For example, to fix a broken guide link, edit only `links.documentation`. Keep the source, integrity pin, permissions, license and dependencies unchanged. Submit promotions separately from corrections to the promoted release.
