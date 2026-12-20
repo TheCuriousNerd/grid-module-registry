@@ -30,6 +30,14 @@ Before installing anything, show one review prompt that distinguishes the reques
 
 When removing a module, keep dependencies that other installed modules still use.
 
+## Alpha · Missing modules in shared spaces
+
+When someone enters a shared space, group missing modules and their dependencies into one prompt. Distinguish modules required for specific features from optional extras. Explain which features will be unavailable if the visitor declines.
+
+- **Review & Install** opens the dependency review before the visitor confirms installation. Entering a space alone never authorizes new code to run.
+- **Continue Without** opens the space with the available features and shows placeholders for unsupported components.
+- **Leave Space** exits without installing anything.
+
 ## Alpha · Module identity across registries
 
 Identify a module by its publisher and module ID. Use verified control of the publisher’s source repository as evidence of identity. Record the publisher, repository and registry used at installation so users can trace where an update comes from.
@@ -49,6 +57,10 @@ A short description and links to the publisher’s repository and source are eno
 ## Alpha · Categories and tags
 
 Use [one primary category](CONTRIBUTING.md#categories-and-tags) per listing and optional tags chosen by the publisher. Plan for alphabetical browsing by default. As the catalog grows, add filters for compatibility, license and publisher verification.
+
+## Future · Temporary sandboxed modules for shared spaces
+
+Explore running a module in an isolated sandbox for the duration of a visit without a permanent installation. Define how visitors grant capabilities, how the runtime isolates each space’s data and how it stops temporary code and releases its permissions when the visitor leaves. Keep the option to continue without the module.
 
 ## Future · Side-by-side module versions
 
