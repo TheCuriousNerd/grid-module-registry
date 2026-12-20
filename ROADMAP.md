@@ -88,6 +88,19 @@ A short description and links to the publisher’s repository and source are eno
 
 Use [one primary category](CONTRIBUTING.md#categories-and-tags) per listing and optional tags chosen by the publisher. Plan for alphabetical browsing by default. As the catalog grows, add filters for compatibility, license and publisher verification.
 
+## Alpha · Module maturity
+
+Publishers choose a maturity level for each listed release and disclose known limitations. All levels share the same catalog and undergo the same security, licensing and integrity review.
+
+- **Experimental** — A proof of concept that may be incomplete.
+- **Alpha** — Functional and under active development.
+- **Beta** — Ready for broader testing.
+- **Stable** — Suitable for general use.
+
+## Future · Maturity filters and preferences
+
+Let users filter Module Hub by maturity level and remember whether to show experimental modules in Browse. Explain that publishers choose these labels so users can distinguish maturity from compatibility and review status.
+
 ## Future · Optional decentralized synchronization
 
 Let users opt in to synchronizing selected module data directly between their devices, through self-hosted storage or through a provider they trust. Keep local use and encrypted transfers available without an official Grid account. Explore how to handle conflicting offline changes and revoke a device’s access.
