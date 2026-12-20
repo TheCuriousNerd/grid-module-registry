@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {validate, checkRegistry, releases} from './catalog.mjs';
-import {channelDraft, propose, summary, verifyListing} from './submit.mjs';
+import {channelDraft, promotionDraft, propose, summary, verifyListing} from './submit.mjs';
 import {review} from './review.mjs';
 
 const listing = JSON.parse(readFileSync(new URL('../examples/channels.json',import.meta.url)));
@@ -105,4 +105,40 @@ test('publisher defaults allow early releases but Nightly stays opt-in, includin
   const removed = propose(active,{...stable,channel:'stable'});
   assert.deepEqual(removed.history.releases,[{...nightly,channel:'nightly'}]);
   checkRegistry(removed,active);
+});
+
+test('promotion keeps signed release metadata and archives only the displaced destination',()=>{
+  const signed = {...beta,signature:{algorithm:'Ed25519',keyId:'example',url:'https://example.org/client.sig'}};
+  const base = propose(blank,{...listing,channels:{beta:signed}});
+  const draft = promotionDraft(base,stable.id,'beta','stable');
+  assert.deepEqual(draft,{...signed,channel:'stable'});
+  const next = propose(base,draft);
+  assert.deepEqual(next.history.releases,[stable]);
+  assert.deepEqual(base.index.modules[0].channels.beta,signed);
+  const report = review(base,next);
+  assert.match(report,/Promotion.*Exact release from beta/s);
+  assert.doesNotMatch(report,/Channel retirement/);
+  assert.throws(()=>checkRegistry({...next,history:blank.history},base),/Archive/);
+  for (const patch of [{signature:undefined},{integrity:stable.integrity},{repository:stable.repository},
+    {privacy:{...beta.privacy,network:'Sync'}},{compatibility:{...beta.compatibility,runtime:'*'}},
+    {version:beta.version+'+label'}]) {
+    const changed = JSON.parse(JSON.stringify({...draft,...patch}));
+    assert.throws(()=>propose(base,changed),/Duplicate release/);
+    assert.throws(()=>checkRegistry({...next,index:{...next.index,modules:[changed]}},base),/Archive/);
+  }
+});
+
+test('promotion preserves unrelated streams and can promote a single default',()=>{
+  const nightly = {...beta,version:'1.2.0-nightly.1'};
+  const base = propose(blank,{...listing,channels:{beta,nightly}});
+  const draft = promotionDraft(base,stable.id,'nightly','alpha');
+  assert.deepEqual(draft,{...listing,channels:{beta,alpha:nightly}});
+  assert.deepEqual(propose(base,draft).history.releases,[]);
+  const only = propose(blank,{...beta,channel:'beta'});
+  const promoted = promotionDraft(only,stable.id,'beta','stable');
+  assert.deepEqual(promoted,{...beta,channel:'stable'});
+  assert.match(review(only,propose(only,promoted)),/Default channel changed/);
+  for (const pair of [['beta','beta'],['stable','beta'],['alpha','beta'],['beta','unknown'],['bad','stable']])
+    assert.throws(()=>promotionDraft(state,stable.id,...pair));
+  assert.throws(()=>promotionDraft(state,'ext.absent','beta','stable'));
 });

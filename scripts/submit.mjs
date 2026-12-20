@@ -117,6 +117,24 @@ export function channelDraft(base, name, item) {
   return draft;
 }
 
+export function promotionDraft(base, id, from, to) {
+  if (!channelNames.includes(to) || channelNames.indexOf(from) <= channelNames.indexOf(to))
+    throw new Error('Choose a promotion toward stable: nightly → alpha → beta → stable');
+  const listing = base.index.modules.find(item => item.id === id);
+  if (!listing) throw new Error('Unknown listing');
+  const {channel = 'stable', channels = {}, ...main} = structuredClone(listing);
+  const entries = new Map([[channel,main], ...Object.entries(channels)]);
+  if (!entries.has(from)) throw new Error('Source channel does not exist');
+  entries.set(to,entries.get(from));
+  entries.delete(from);
+  const selected = channel === from ? to : channel;
+  const result = {...entries.get(selected),channel:selected};
+  entries.delete(selected);
+  if (entries.size) result.channels = Object.fromEntries(entries);
+  propose(base,result);
+  return result;
+}
+
 export function propose(base, entry, removeId) {
   const next = structuredClone(base);
   const id = removeId ?? entry.id;
@@ -138,6 +156,10 @@ if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathTo
   const [command,input,path,ref] = process.argv.slice(2);
   if (command === 'init') {
     process.stdout.write(format(await draft(input,path,ref)));
+  } else if (command === 'promote' && input && path && ref) {
+    const base = readRegistry();
+    checkRegistry(base);
+    process.stdout.write(format(promotionDraft(base,input,path,ref)));
   } else if (command === 'channel' && input && path) {
     const base = readRegistry();
     checkRegistry(base);
@@ -165,6 +187,6 @@ if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathTo
     }
     console.log(command, remove ? input : entry.id, 'Current:',next.index.modules.length,'Archived:',next.history.releases.length);
   } else {
-    throw new Error('Use init REPOSITORY [PATH] [REF], channel NAME FILE, check FILE, verify FILE, summary FILE, apply FILE or remove ID');
+    throw new Error('Use init REPOSITORY [PATH] [REF], channel NAME FILE, promote ID FROM TO, check FILE, verify FILE, summary FILE, apply FILE or remove ID');
   }
 }

@@ -32,6 +32,12 @@ The top-level release is the default that Grid Zero 0.0.42 sees. Its optional `c
 - The default cannot appear again in the map. One module with four releases counts as one listing. All bytes count toward the 512 KiB index limit.
 - Changing the default changes what older clients see. To switch defaults, move the new default to the top level, set its channel and put the previous release under its original key. Preserve each release and version unchanged.
 
+## Promotion
+
+Move an approved release toward Stable along Nightly → Alpha → Beta → Stable. Skipping intermediate channels is allowed. Only the channel label can change. The previously reviewed version, source, hash, signature metadata, compatibility and disclosures must match exactly. The promoted release stays active once. Git and the original PR retain its review history. Archive only displaced or removed releases.
+
+The helper keeps the existing default unless the source was the default, in which case the destination becomes the default. Review the destination version for potential downgrades. A channel change alone does not change version ordering in Grid Zero 0.0.42.
+
 ## Pin one source
 
 - **GitHub** uses `repository` in the form `https://github.com/owner/project/tree/FULL_SHA` with a 40-character lowercase commit ID. Put the relative file or directory in `path`. Omit path for a root addon.json. The manifest must fit 64 KiB and name the client in client.entry. The Hub only retrieves the client. Disclose necessary server setup.

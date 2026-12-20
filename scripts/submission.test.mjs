@@ -66,6 +66,9 @@ test('channel command prepares a merged draft without writing the catalog', t =>
   save('draft.json',fixture);
   assert.equal(run('apply','draft.json').status,0);
   assert.equal(run('channel','custom','beta.json').status,1);
+  const promotion = run('promote',main.id,'beta','stable');
+  assert.equal(promotion.status,0,promotion.stderr);
+  assert.deepEqual(JSON.parse(promotion.stdout),{...channels.beta,channel:'stable'});
   assert.deepEqual(JSON.parse(readFileSync(join(cwd,'index.json'))).modules,[fixture]);
   assert.deepEqual(JSON.parse(readFileSync(join(cwd,'history.json'))).releases,[]);
 });

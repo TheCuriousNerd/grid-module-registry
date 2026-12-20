@@ -79,6 +79,18 @@ Use the [check and submit](#check-and-submit) steps on the resulting file. The s
 
 A complete draft replaces the whole listing. To retire a channel, remove its key, omit the map if empty and explicitly state the remaining default in `channel`. Check that history archives only the intended releases. The `remove` command delists **all** channels. Explain retirements and default switches in the PR, including any risks to saved data when changing channels.
 
+## Promote a tested release
+
+From the current approved catalog, generate a draft by moving an existing release toward Stable. For example, to promote Sketchbook from Beta to Stable, run
+
+```sh
+node scripts/submit.mjs promote ext.example.sketchbook beta stable > ../listing.json
+```
+
+Follow [Check and submit](#check-and-submit) with the draft. Link the previous review in your PR, confirm the source pin again, retest compatibility and confirm all disclosures. Explain the effect on the default and on subscribers to the former channel. Maintainer approval is required.
+
+Promotion preserves the exact release, including any prerelease suffix in its manifest. If you need a different version or changed metadata, submit a new release. The former channel closes unless you include another release for it in the same draft.
+
 ## Review
 
 New and relisted modules receive a full review. For an update, explain what changed, how you tested it and any impact on saved data. You may distribute nightly builds directly between approved registry releases.

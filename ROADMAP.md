@@ -22,6 +22,10 @@ Publishers can maintain one or more channels under the same module ID and publis
 
 The v1 index stores [additional channels](CATALOG.md#release-channels) inside each listing. Grid Zero 0.0.42 reads only the top-level default. Publishers select Stable (recommended), Beta or Alpha through a reviewed submission. Nightly requires explicit opt-in. Channel selection is future client work. Changing the publisher default must preserve existing explicit channel subscriptions. Let each profile explicitly opt into another channel and switch back. Check for updates within the selected channel and respect version pins. When switching would install an older version, apply the existing rollback and saved-data warnings.
 
+## Alpha · Reviewed promotions
+
+Publishers can [promote a tested release](CONTRIBUTING.md#promote-a-tested-release) without rebuilding. Recheck compatibility, disclosures and source integrity and require maintainer approval. Future clients should reuse locally verified bytes when the publisher, module and integrity pin match. Ask before changing a subscription.
+
 ## Alpha · Retired release channels
 
 When a successful catalog refresh confirms that a subscribed channel has disappeared from an otherwise active listing, keep the installed version and its data. A failed refresh does not establish retirement. Notify the user and offer to review the publisher’s default, choose another channel or keep the current version. Never silently switch channels, downgrade or remove software. Continue showing applicable security advisories even when updates are paused.
@@ -314,6 +318,10 @@ Let publishers recommend a successor channel, specify compatible source and dest
 ## Future · Release channel preferences
 
 Let users choose a preferred channel across modules and override it per module. Keep explicit subscriptions and version pins intact when publisher defaults change. Require explicit opt-in for Nightly.
+
+## Future · Automated promotion pipelines
+
+Allow publishers to define minimum testing periods, required test results and automated compatibility checks before proposing a promotion. Attach the results to the review and preserve the exact tested release.
 
 ## Future · Custom release channels
 

@@ -2,7 +2,7 @@
 import { appendFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual as equal } from 'node:util';
-import { readRegistry, checkRegistry, releases, releaseKey } from './catalog.mjs';
+import { readRegistry, checkRegistry, releases, releaseKey, isPromotion } from './catalog.mjs';
 
 const sensitive = new Map([
   ['privacy', 'Permissions and privacy'], ['license', 'License and redistribution'],
@@ -33,14 +33,29 @@ export function review(base, next) {
         (old.channel ?? 'stable') + ' → ' + (item.channel ?? 'stable'));
     }
   }
+  const promotions = new Map();
+  const moved = new Set();
+  for (const item of next.index.modules) {
+    const old = base.index.modules.find(m => m.id === item.id);
+    if (!old) continue;
+    const candidates = releases(old);
+    for (const target of releases(item)) {
+      const source = candidates.find(m => isPromotion(m,target));
+      if (source) {
+        promotions.set(releaseKey(target),source);
+        moved.add(releaseKey(source));
+      }
+    }
+  }
   for (const id of new Set([...before.keys(), ...after.keys()])) {
     const previous = before.get(id);
     const current = after.get(id);
-    if (equal(previous,current)) continue;
+    if (equal(previous,current) || (!current && moved.has(id))) continue;
     changed = true;
     const old = previous ?? prior.get(id);
     const remaining = !current && next.index.modules.find(item => item.id === old.id);
-    const kind = !current ? (remaining ? 'Channel retirement' : 'Delisting')
+    const sourceRelease = promotions.get(id);
+    const kind = sourceRelease ? 'Promotion' : !current ? (remaining ? 'Channel retirement' : 'Delisting')
       : !previous ? (old ? 'Relisting' : 'New listing') : 'Update';
     lines.push('', '### ' + kind + ' · ' + id, '');
     if (!current) {
@@ -49,7 +64,11 @@ export function review(base, next) {
       lines.push('Check the removal reason and archived release.', '', '    Removed ' + old.version);
       continue;
     }
-    if (!previous) lines.push('Full review required before listing.', '');
+    if (sourceRelease) {
+      lines.push('Exact release from ' + sourceRelease.channel + ' · ' + current.version + '.',
+        'Recheck the pin, compatibility and disclosures. Maintainer approval required.', '',
+        '    ' + current.integrity, '');
+    } else if (!previous) lines.push('Full review required before listing.', '');
     if (!old) {
       lines.push('    Version ' + current.version, '    Publisher ' + display(current.publisher.id));
       continue;

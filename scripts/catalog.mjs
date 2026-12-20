@@ -44,9 +44,15 @@ function validateListing(entry, label, archived = false) {
   }
 }
 
+// Channel order runs from most mature to least mature. Only the label may change.
+export function isPromotion({channel:from = 'stable', ...source}, {channel:to = 'stable', ...target}) {
+  return channelNames.indexOf(to) < channelNames.indexOf(from) && isDeepStrictEqual(source,target);
+}
+
 export function superseded(previous, current) {
-  const active = new Map(current.flatMap(releases).map(item => [releaseKey(item),item]));
-  return previous.flatMap(releases).filter(item => !isDeepStrictEqual(active.get(releaseKey(item)),item));
+  const active = new Map(current.map(item => [item.id,releases(item)]));
+  return previous.flatMap(releases).filter(old => !(active.get(old.id) ?? []).some(item =>
+    isDeepStrictEqual(old,item) || isPromotion(old,item)));
 }
 
 export function validate(bytes) {
