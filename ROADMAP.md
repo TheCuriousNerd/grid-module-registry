@@ -138,6 +138,14 @@ Ask developers to select all applicable [privacy categories](CATALOG.md#compatib
 
 Start from the current listing, preserve its ID and publisher, and refresh the version, source revision and integrity pin. Ask what changed and collect release notes. Let developers review unchanged answers together and edit affected sections, including permissions, privacy, licensing, pricing, dependencies, compatibility and saved data. Show the differences and require confirmation that the whole listing remains accurate before submission.
 
+### Testing checklist
+
+Ask developers to report the Grid version and platforms tested for this release. Include installation, startup, basic functionality, disabling and re-enabling, removal and upgrades from a previous version where applicable. Record each result as passed, failed, untested or not applicable. Include known issues and untested platforms in the pull request. Developers can submit without access to every platform.
+
+## Future · Automated compatibility testing
+
+Provide an isolated Grid environment that developers and reviewers can use to test installation, module lifecycle, dependencies and runtime errors. Report the exact module version, Grid version and platform exercised so reviewers can see what still needs manual testing.
+
 ## Future · Source-assisted privacy review
 
 Explore analyzing module source without running it to suggest capabilities and flag possible omissions. Explain each suggestion so developers can confirm or correct it. Keep the developer responsible for the final disclosures even when analysis finds nothing.
