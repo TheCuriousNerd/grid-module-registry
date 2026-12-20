@@ -48,6 +48,12 @@ In the Module Hub installation review, proceed normally for supported and platfo
 
 Block activation while a mandatory runtime requirement is known to be unmet. A platform override never bypasses this block, integrity verification, security restrictions or permission checks.
 
+## Alpha · Shared packages and independent profiles
+
+Store one copy of identical verified package bytes per Grid installation. Check the requested integrity pin before reuse. Each profile independently controls installation, enabled status, permissions, trust, settings, saved data, version selection and recovery snapshots. Reusing cached bytes grants no permissions and never activates a module for another profile.
+
+Each profile can select one version per module. Different profiles can select different versions. Keep package files until no profile or retained recovery dependency needs them. Updating or uninstalling in one profile leaves the others unchanged.
+
 ## Alpha · Dependency installation
 
 Grid should reuse compatible installed modules and look for missing dependencies in registries the user has configured. Never add or trust a new registry automatically.
@@ -163,9 +169,13 @@ Let authors supply a portable 3D model, interface or simplified behavior built w
 
 Explore running a module in an isolated sandbox for the duration of a visit without a permanent installation. Define how visitors grant capabilities, how the runtime isolates each space’s data and how it stops temporary code and releases its permissions when the visitor leaves. Keep the option to continue without the module.
 
+## Future · Administrator-managed installation
+
+Allow administrators in managed environments such as schools and labs to install and configure modules across profiles. Make managed settings visible and keep personal data and recovery snapshots separate.
+
 ## Future · Side-by-side module versions
 
-Allow multiple versions of the same module to stay installed at once. Explore how a saved space can select its compatible version, how dependencies resolve to the intended release and how to prevent incompatible versions from overwriting each other’s data.
+Allow multiple versions of the same module to stay installed within a single profile at once. Explore how a saved space can select its compatible version, how dependencies resolve to the intended release and how to prevent incompatible versions from overwriting each other’s data.
 
 ## Future · Featured collections and community discovery
 
