@@ -67,6 +67,12 @@ For an update, start from the current listing, keep its publisher and ID, and su
 
 ## Review
 
+New and relisted modules receive a full review. For an update, explain what changed, how you tested it and any impact on saved data. You may distribute nightly builds directly between approved registry releases.
+
+Open **Check catalog → Summary** on the pull request to compare the proposed listings with the approved catalog. The comparison highlights changes to publisher identity, license, declared access and privacy, runtime and dependencies, source location and signature metadata. Investigate each flag and inspect the source even when declarations are unchanged. Publisher ID changes remain blocked. The maintainer approves every official catalog change.
+
+To reproduce the report locally, run `node scripts/review.mjs /path/to/approved-registry` from the proposed registry checkout using trusted tooling. The command validates the proposed catalog and its history offline. It compares metadata and cannot detect undeclared code changes.
+
 The maintainer checks publisher control, license and redistribution terms, source revision and integrity, literal JS manifest, required services, dependency ranges and privacy declarations. Check anonymous browser access including CORS, redirects and size limits. Inspect source before testing it in an isolated profile. Try installation, launch, disable, re-enable, removal and, where applicable, an upgrade. Record what you could not test. Automation does not establish ownership, runtime safety or legal rights.
 
 ## Contribution terms

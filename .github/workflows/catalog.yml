@@ -34,11 +34,11 @@ jobs:
             node "$trusted/catalog.mjs" "$trusted/index.json"
             exit 0
           fi
-          for file in scripts/catalog.mjs scripts/metadata.mjs index.json history.json publishers.json; do
+          for file in scripts/catalog.mjs scripts/metadata.mjs scripts/review.mjs index.json history.json publishers.json; do
             mkdir -p "$trusted/$(dirname "$file")"
             git show "$BASE:$file" > "$trusted/$file"
           done
-          node "$trusted/scripts/catalog.mjs" --base "$trusted"
+          node "$trusted/scripts/review.mjs" "$trusted"
       - run: node --test scripts/*.test.mjs
       - run: node scripts/catalog.mjs
 
