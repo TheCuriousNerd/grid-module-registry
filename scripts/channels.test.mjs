@@ -90,3 +90,16 @@ test('a nonstable default is preserved and mixed sources report all verification
   const request = async url => url.includes('api.github.com') ? Response.json({sha:url.split('/').pop()}) : new Response('changed');
   await assert.rejects(verifyListing({...direct,channels:{beta}},request),/stable: .*direct sources.*\nbeta: .*integrity/);
 });
+
+test('publisher defaults allow early releases but Nightly stays opt-in, including after removal',()=>{
+  for (const channel of ['stable','alpha','beta']) {
+    assert.equal(validateOne({...stable,channel}),1);
+  }
+  const nightly = {...beta,version:'1.1.0-nightly.1'};
+  assert.throws(()=>validateOne({...nightly,channel:'nightly'}),/opt-in/);
+  assert.throws(()=>validateOne({...nightly,channel:'nightly',channels:{stable}}),/opt-in/);
+  const active = propose(blank,{...stable,channels:{nightly}});
+  const removed = propose(active,{...stable,channel:'stable'});
+  assert.deepEqual(removed.history.releases,[{...nightly,channel:'nightly'}]);
+  checkRegistry(removed,active);
+});

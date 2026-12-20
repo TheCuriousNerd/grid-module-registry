@@ -29,6 +29,7 @@ function validateListing(entry, label, archived = false) {
   ensure(object(entry), 'expected a module');
   const {channels, channel = 'stable', ...main} = entry;
   ensure(channelNames.includes(channel), 'unknown default channel');
+  ensure(archived || channel !== 'nightly', 'Nightly requires opt-in and cannot be the default');
   validateEntry(main,ensure);
   if (channels === undefined) return;
   ensure(!archived && object(channels) && Object.keys(channels).length > 0, 'expected nonempty channels on an active listing');

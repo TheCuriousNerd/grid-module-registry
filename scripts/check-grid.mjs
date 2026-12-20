@@ -46,6 +46,15 @@ try {
   }
   await load(data);
   const beta = JSON.parse(readFileSync(new URL('../examples/channels.json',import.meta.url))).channels.beta;
+  for (const channel of ['alpha','beta']) {
+    const selected = {...item,channel,version:'1.1.0-' + channel + '.1',
+      channels:{nightly:{...beta,version:'1.2.0-nightly.1'}}};
+    const entries = await load(Buffer.from(JSON.stringify({...JSON.parse(data),modules:[selected]})));
+    assert.equal(entries.length,1);
+    assert.equal(entries[0].version,selected.version);
+    assert.equal(entries[0].integrity,item.integrity);
+    assert.equal(entries[0].repository,item.repository);
+  }
   for (const example of [item,{...item,path:undefined},
     {...item,repository:undefined,path:undefined,url:'https://example.org/v1/client.js',
       revision:sha,publisher:{id:'https://example.org',name:'Example'}}]) {

@@ -20,7 +20,7 @@ Let users choose an older compatible version for installation or replace the ins
 
 Publishers can maintain one or more channels under the same module ID and publisher. **Stable** is for general use, **Beta** previews upcoming features, **Alpha** offers experimental releases and **Nightly** tracks frequent development builds. Maintaining a single channel is sufficient. A channel selects an update stream. Maturity describes an individual release.
 
-The v1 index stores [additional channels](CATALOG.md#release-channels) inside each listing. Grid Zero 0.0.42 reads only the top-level default. Channel selection is future client work. Let each profile explicitly opt into another channel and switch back. Check for updates within the selected channel and respect version pins. When switching would install an older version, apply the existing rollback and saved-data warnings.
+The v1 index stores [additional channels](CATALOG.md#release-channels) inside each listing. Grid Zero 0.0.42 reads only the top-level default. Publishers select Stable (recommended), Beta or Alpha through a reviewed submission. Nightly requires explicit opt-in. Channel selection is future client work. Changing the publisher default must preserve existing explicit channel subscriptions. Let each profile explicitly opt into another channel and switch back. Check for updates within the selected channel and respect version pins. When switching would install an older version, apply the existing rollback and saved-data warnings.
 
 ## Alpha · Installed module updates
 
@@ -302,6 +302,10 @@ Explore a form in Grid or on the web with a live preview of how the module will 
 ## Future · Trusted publisher automation
 
 Explore explicit, revocable authorization for qualifying publishers to distribute signed updates automatically within maintainer-defined limits. Verify signatures and run automated checks for every release. Route changes outside the authorized scope to manual review.
+
+## Future · Release channel preferences
+
+Let users choose a preferred channel across modules and override it per module. Keep explicit subscriptions and version pins intact when publisher defaults change. Require explicit opt-in for Nightly.
 
 ## Future · Custom release channels
 

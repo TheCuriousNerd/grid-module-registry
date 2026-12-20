@@ -67,7 +67,7 @@ For an update, start from the current listing, keep its publisher and ID, and su
 
 ## Add or update a channel
 
-For one release, use the ordinary listing. Set `channel` explicitly if the default is not stable. For multiple releases, see the [complete example](examples/channels.json) and [channel rules](CATALOG.md#release-channels). The default is the only version offered to Grid Zero 0.0.42.
+For one release, use the ordinary listing. Prefer Stable when available. Set `channel` to `alpha` or `beta` for an early default, even if it is the only release. Keep Nightly under `channels.nightly` for explicit opt-in. If you only publish nightly builds, distribute them directly until you have a recommended release. For multiple releases, see the [complete example](examples/channels.json) and [channel rules](CATALOG.md#release-channels). The default is the only version offered to Grid Zero 0.0.42.
 
 For an existing listing, generate and complete a single release draft as above, without channel fields. From a current branch, combine it with the existing releases. For example, to add or replace a beta, run
 
