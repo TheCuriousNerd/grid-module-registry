@@ -38,7 +38,7 @@ A nomination never adds a module to the catalog. Silence leaves it unlisted. Clo
 
 1. Open a pull request using the [submission guide](CONTRIBUTING.md). The submitter checks the certification in the PR description. A maintainer cannot certify for someone else.
 2. Keep the branch current with main. The catalog and certification checks must pass. The checkbox records a declaration. The maintainer still reviews the submitter’s authority, source, license, integrity pin and disclosures.
-3. Address review feedback and resolve all review conversations. The maintainer reviews the final changes, verifies the certification and merges or explains what needs to change.
+3. Address review feedback and resolve all review conversations. The maintainer reviews the final changes, verifies the certification and approves the submission for a [signed catalog batch](SIGNING.md#batch-approved-changes) or explains what needs to change. Approval can precede publication. Urgent security removals can be processed immediately.
 
 First listings and relistings require full review. For updates, use the automated comparison to focus additional scrutiny on sensitive changes. Passing checks never approves a release automatically.
 
@@ -48,7 +48,7 @@ Anyone can propose a [listing correction](CONTRIBUTING.md#correct-listing-metada
 
 ## Voluntary withdrawal
 
-Publishers can [request delisting](CONTRIBUTING.md#withdraw-a-module) at any time. Verify the request through the established publisher account or source repository. Identify the module and record the voluntary withdrawal in the removal PR. Confirm that all active channels leave the index and their exact records are preserved in history. The maintainer reviews and merges the change.
+Publishers can [request delisting](CONTRIBUTING.md#withdraw-a-module) at any time. Verify the request through the established publisher account or source repository. Identify the module and record the voluntary withdrawal in the removal PR. Confirm that all active channels leave the index and their exact records are preserved in history. The maintainer reviews the change and includes it in a signed catalog batch.
 
 Withdrawal alone carries no security finding. Handle suspected compromise privately and separately. A returning publisher can request relisting under the same ID through full review. Keep archived records intact.
 

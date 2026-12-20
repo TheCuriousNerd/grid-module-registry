@@ -12,6 +12,10 @@ If a publisher removes a release, new installations may fail. The registry canno
 
 Use [detached registry signatures](SIGNING.md) for every approved catalog revision. Require both Ed25519 and ML-DSA-65 in supporting clients and keep the last verified snapshot on failure. Keep publisher signatures optional. Grid Zero 0.0.42 continues reading the v1 index without signature enforcement.
 
+## Alpha · Batch signing
+
+Group individually approved changes into [one locally signed revision](SIGNING.md#batch-approved-changes). Verify and distribute the catalog and detached signatures together. Process urgent security removals immediately in a separate batch.
+
 ## Alpha · Cached registry browsing
 
 Plan for Module Hub to keep the last successfully validated catalog for each configured registry across restarts. Grid Zero 0.0.42 does not yet provide this fallback.
@@ -379,6 +383,10 @@ Offer an optional GitHub Action that publishers can install in their module repo
 ## Future · Optional automatic revocation
 
 Let users choose which advisory providers they trust, including independent registries. Offer advisory-only, ask-first and automatic modes. Automatic disabling requires explicit opt-in and a verified, signed revocation from a trusted provider that matches the installed release. Preserve local data, explain what was disabled and provide a recovery path if the advisory is withdrawn or a fix becomes available.
+
+## Future · Automated registry signing
+
+Explore an isolated signing service that verifies approval of the exact batch, signs it with both algorithms and records an audit trail. Keep private signing keys out of GitHub Actions. Retain a manual path for urgent removals and recovery.
 
 ## Future · Distributed signing authority
 

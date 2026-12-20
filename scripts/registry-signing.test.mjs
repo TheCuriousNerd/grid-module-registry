@@ -2,9 +2,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
-import { appendFileSync, copyFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { appendFileSync, copyFileSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { checkRegistry } from './catalog.mjs';
+import { propose } from './submit.mjs';
 import { publicPins, snapshot, signSnapshot, verifySnapshot } from './registry-signing.mjs';
 
 const [major,minor] = process.versions.node.split('.').map(Number);
@@ -55,4 +57,30 @@ test('detached signature covers the exact bytes of all three catalog files',opti
     const changed = {...hashes,[name]:snapshot(folder)[name]};
     assert.throws(()=>verifySnapshot(changed,signed,pins),/Invalid signature/);
   }
+});
+
+test('one signature pair covers two changes and an urgent removal invalidates the old batch',options,t=>{
+  const {folder,keys,pins} = fixture(t);
+  const empty = {index:{format:'grid-module-registry',version:1,modules:[]},
+    history:{format:'grid-module-history',version:1,releases:[]},publishers:{}};
+  const example = JSON.parse(readFileSync(new URL('../examples/listing.json',import.meta.url)));
+  const second = {...example,id:'ext.example.second',name:'Second'};
+  const batch = propose(propose(empty,example),second);
+  checkRegistry(batch,empty);
+  function stage(state) {
+    for (const [key,value] of Object.entries(state))
+      writeFileSync(join(folder,key+'.json'),JSON.stringify(value));
+    return snapshot(folder);
+  }
+  const original = stage(batch);
+  const signed = signSnapshot(original,8,keys,pins);
+  assert.equal(verifySnapshot(original,signed,pins,8),8);
+  const removal = propose(batch,null,example.id);
+  assert.deepEqual(removal.index.modules,[second]);
+  assert.deepEqual(removal.history.releases,[example]);
+  const revised = stage(removal);
+  assert.throws(()=>verifySnapshot(revised,signed,pins),/Invalid signature/);
+  const urgent = signSnapshot(revised,9,keys,pins);
+  assert.equal(verifySnapshot(revised,urgent,pins,9),9);
+  assert.throws(()=>verifySnapshot(original,signed,pins,9),/stale/);
 });

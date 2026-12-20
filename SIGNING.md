@@ -24,6 +24,16 @@ node scripts/registry-signing.mjs verify "$SNAPSHOT" "$MINIMUM_REVISION"
 
 Verification checks the catalog structure, both signatures and the supplied revision floor. A signature alone cannot establish freshness. Clients should retain the highest verified revision for each registry, reject older revisions and reject different content at the same revision. Keep the last verified cache on failure. Grid Zero 0.0.42 only reads the existing v1 index. It does not enforce registry signatures.
 
+## Batch approved changes
+
+1. Review each submission and its contributor certification independently. Record the approved PR and commit IDs in the batch PR. Keep pending catalog edits off the default branch because Grid Zero 0.0.42 reads its index directly.
+2. Start a staging branch from the latest approved catalog. Combine the reviewed changes there. Keep publisher designations in a separate batch. Resolve conflicts and recheck affected approvals. If two changes replace the same release, use separate revisions so history matches each published transition.
+3. Compare the combined result with the approved base using `node scripts/review.mjs /path/to/approved-registry` from the trusted staging checkout. Run the catalog tests. Prepare one snapshot of the approved data files.
+4. [Sign and verify](#sign-an-approved-revision) the snapshot locally. Commit the detached signature alongside the catalog changes on the staging branch. Verify the final Git bytes before merging. If the catalog changes after signing, review again and use a fresh revision.
+5. Merge the verified batch as a single update to the default branch. Fetch the four files from the resulting commit and verify them together. Link the resulting revision back to the individual PRs.
+
+For an urgent security removal, start from the last published revision and immediately process the removal as its own signed batch. Rebase pending work on the result and check that it cannot restore the withdrawn release.
+
 ## Sign an approved revision
 
 On a trusted offline signing host, stage the exact approved bytes of `index.json`, `history.json` and `publishers.json` in a fresh directory. Review the diff and the approved source revision first. Use the next unused positive integer for the registry revision. Never run code from a submission on the signing host.
