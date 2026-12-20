@@ -241,6 +241,12 @@ Let developers link a local module directory in the Cyberdeck and clearly label 
 
 When ready, let developers prepare a draft registry submission from the workspace. Verify the published client and its integrity pin before submission. Keep local paths and logs out of the listing.
 
+## Alpha · Development sessions
+
+[Grid Zero 0.0.42 already supports multiple windows and profiles](https://github.com/TheCuriousNerd/grid/blob/v0.0.42/docs/PROFILES.md). Use **File → New Window** to test interactions between different profiles on the same local server. Those windows share server state.
+
+For linked modules, offer an isolated development session by default, a temporary copy of the current space or explicit use of the current profile and space. Keep test writes separate from live data in the isolated and copy modes. Explain which data and services each mode shares before launch. Provide controls for live reload, the developer console and network connections. Default to live reload and console on, external networking off.
+
 ## Alpha · Interactive submission wizard
 
 The [submission helper](CONTRIBUTING.md#generate-a-draft) resolves GitHub revisions, reads add-on manifests and calculates integrity pins. For Alpha, add a terminal wizard that walks developers through the remaining questions in plain language, validates their answers and previews the listing and pull request description. Keep the existing JSON and individual commands available for automation. Developers review and certify their own submissions.
@@ -270,6 +276,10 @@ Explore analyzing module source without running it to suggest capabilities and f
 ## Future · Automated repository setup
 
 Let developers start with their module repository and a GitHub sign-in. Offer to fork and clone the registry, prepare a branch and submit a pull request after review, without requiring manual Git setup. Keep personal certification and maintainer approval in place.
+
+## Future · Multi-instance development testing
+
+Build on the existing multi-window profile workflow. Let developers launch coordinated test instances with independent servers and data directories where needed, choose profiles, permissions and core images, and simulate network conditions. Support repeatable multiplayer and federation tests on one computer.
 
 ## Future · Module development in Grid Editor
 
