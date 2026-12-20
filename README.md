@@ -20,6 +20,10 @@ Select **Review & install** to inspect the client source before installation. A 
 
 The catalog does not install server add-ons or replace the Grid runtime.
 
+## Catalog verification
+
+See [registry signatures](SIGNING.md) for public fingerprints, offline verification and compatibility. Grid Zero 0.0.42 does not verify detached registry signatures.
+
 ## Maintaining the registry
 
 The root [index.json](index.json) contains one default release per module and optional [nested release channels](CATALOG.md#release-channels). Grid Zero 0.0.42 sees only the default. Its version describes the catalog format. Module releases have their own versions.

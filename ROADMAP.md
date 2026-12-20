@@ -8,6 +8,10 @@ For a GitHub listing, use a full commit ID and a separate path. Reviewers check 
 
 If a publisher removes a release, new installations may fail. The registry cannot recover the file from its hash. Removing a listing leaves installed copies in place.
 
+## Alpha · Registry signatures
+
+Use [detached registry signatures](SIGNING.md) for every approved catalog revision. Require both Ed25519 and ML-DSA-65 in supporting clients and keep the last verified snapshot on failure. Keep publisher signatures optional. Grid Zero 0.0.42 continues reading the v1 index without signature enforcement.
+
 ## Alpha · Cached registry browsing
 
 Plan for Module Hub to keep the last successfully validated catalog for each configured registry across restarts. Grid Zero 0.0.42 does not yet provide this fallback.
@@ -375,6 +379,10 @@ Offer an optional GitHub Action that publishers can install in their module repo
 ## Future · Optional automatic revocation
 
 Let users choose which advisory providers they trust, including independent registries. Offer advisory-only, ask-first and automatic modes. Automatic disabling requires explicit opt-in and a verified, signed revocation from a trusted provider that matches the installed release. Preserve local data, explain what was disabled and provide a recovery path if the advisory is withdrawn or a fix becomes available.
+
+## Future · Distributed signing authority
+
+Support multiple trusted maintainers, threshold approval, key rotation, recovery and revocable delegation for independent registry operators. Keep each registry’s authority separate from module publisher identity.
 
 ## Future · Cryptographic publisher identities
 
