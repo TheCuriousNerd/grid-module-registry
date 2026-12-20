@@ -124,9 +124,17 @@ Show optional screenshots, demonstrations, tutorials, documentation, changelogs,
 
 Explore reviews signed with portable Grid identities. Let independent registries choose which reviews to aggregate and how to moderate them. Consider how readers can distinguish reviews of older versions from those of the current release.
 
-## Future · Guided submissions and update detection
+## Alpha · Interactive submission wizard
 
-The [submission helper](CONTRIBUTING.md#generate-a-draft) resolves GitHub revisions, reads add-on manifests and calculates integrity pins. Add an interactive flow for the remaining disclosures and an opt-in way to watch upstream releases. Proposed updates should open reviewable pull requests and require maintainer approval.
+The [submission helper](CONTRIBUTING.md#generate-a-draft) resolves GitHub revisions, reads add-on manifests and calculates integrity pins. For Alpha, add a terminal wizard that walks developers through the remaining questions in plain language, validates their answers and previews the listing and pull request description. Keep the existing JSON and individual commands available for automation. Developers review and certify their own submissions.
+
+## Future · Graphical submission tool
+
+Explore a form in Grid or on the web with a live preview of how the module will appear in Browse. Use the same listing format, validation rules and maintainer review process as the terminal wizard.
+
+## Future · Update detection
+
+Offer an opt-in way to watch upstream releases. Proposed updates should open reviewable pull requests and require maintainer approval.
 
 ## Future · Optional automatic revocation
 
