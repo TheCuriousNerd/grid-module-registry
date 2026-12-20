@@ -1,0 +1,56 @@
+# Alpha catalog reference
+
+[Example listing](examples/listing.json) · [Submit a module](CONTRIBUTING.md) · [Grid 0.0.42 format](https://github.com/TheCuriousNerd/grid/blob/v0.0.42/docs/module-registry/README.md)
+
+## What Grid reads
+
+The root [index](index.json) stays at format `grid-module-registry`, version 1. It contains at most 200 current listings and 512 KiB of UTF-8 JSON. Each module ID appears once. Grid Zero 0.0.42 reads the name, description, ID, version, icon, source and integrity fields. It ignores the new fields. In particular, it cannot display the declarations, resolve dependencies, enforce publisher identity or install historical releases from this metadata. The additional fields support review and future clients.
+
+## Listing fields
+
+| Field | Meaning |
+| --- | --- |
+| id | Unique external ID, up to 128 characters. Begin with an ASCII letter or digit. Dots, underscores, colons and hyphens are also allowed. Reserve core.* and the three bundled IDs. |
+| name, description | Trimmed text up to 128 and 1,000 characters respectively. |
+| version | Three numeric components with optional prerelease and build identifiers, matching the JS manifest. Build labels alone do not distinguish releases. |
+| category, tags | One [category](CONTRIBUTING.md#categories-and-tags). Optional tags are unique ignoring case and at most 64 characters each. |
+| icon | Optional Grid icon token such as `grid:puzzle`. |
+| publisher | An object with a display name and stable id. Use `github:owner` in lowercase for GitHub, or the HTTPS origin for direct hosting. |
+| license | An object with name, url and redistribution. Prefer an SPDX name when applicable. Use permitted, restricted or unknown for redistribution. Review applicable conditions before sharing. |
+| integrity | sha256- followed by 64 lowercase hexadecimal digits for the decoded UTF-8 client source, excluding a leading byte order mark. Maximum client size is 1 MiB. |
+| compatibility | Runtime and dependency requirements, described below. |
+| privacy | The developer declarations below. |
+| links | Optional HTTPS links under website, documentation, tutorial, changelog, discussion, support, donate or video. Use an array for screenshots. |
+| signature | Optional detached signature reference with algorithm, keyId and url. The tools check the reference format only. They do not authenticate the signature. |
+
+## Pin one source
+
+- **GitHub** uses `repository` in the form `https://github.com/owner/project/tree/FULL_SHA` with a 40-character lowercase commit ID. Put the relative file or directory in `path`. Omit path for a root addon.json. The manifest must fit 64 KiB and name the client in client.entry. The Hub only retrieves the client. Disclose necessary server setup.
+- **Direct HTTPS** uses `url` for a stable JS download and `revision` for its full source commit. Omit repository and path. For raw.githubusercontent.com, pin the same SHA in the URL and use the GitHub owner identity. Provide the source repository for human review in the PR.
+
+Use public HTTPS links without credentials, query strings or fragments. Keep secrets, private reports and executable packages out of the registry.
+
+## Compatibility and privacy
+
+Set compatibility.runtime to a Grid range such as `>=0.0.42 <0.1.0`. The required and optional arrays contain objects with id and range. External dependencies also need publisher, the publisher ID string. Use `*` for an unversioned built-in module. A dependency may come from an independent registry. The check validates declarations and known publisher conflicts. It does not resolve availability or installation order.
+
+Set privacy.execution to sandboxed or unrestricted. Supply short text for each of the following fields, up to 1,000 characters per answer.
+
+| Field | What to disclose |
+| --- | --- |
+| data | Files, profiles, messages and spaces read or written |
+| network | Remote services and information sent |
+| hardware | Camera, microphone, controllers and other devices |
+| collection | Analytics, telemetry and other collection |
+| retention | Storage locations, duration and deletion |
+| accounts | Sign-in or account requirements |
+| subscriptions | Charges and features that require payment |
+| server | Additional server components or setup |
+
+## Publisher reviews and history
+
+Default listings are community submissions. The maintainer records verified and official designations in [publishers.json](publishers.json) in a separate review. Each key is the publisher ID. Its value has a level of verified or official and an evidence URL pointing to a public review record. Never include private identity documents. Verification concerns identity only. Review control of the actual distribution source on every release.
+
+The [history file](history.json) has format grid-module-history, version 1 and an append-only releases array. Archive the entire old listing when replacing or removing it. Active and historical records share the same publisher for each ID. The global ID restriction in this catalog avoids ambiguity in 0.0.42. It does not reserve names across registries.
+
+History preserves metadata and source pointers. Availability depends on the host. Before using an older release, check current advisories and saved-data compatibility. Historical entries are never offered as automatic downgrades.

@@ -4,6 +4,10 @@ This is the default catalog for **Cyberdeck → Modules → Browse** in [Grid Ze
 
 [Browse the catalog](index.json) · [Roadmap](ROADMAP.md) · [Submit a module](CONTRIBUTING.md) · [Registry format](https://github.com/TheCuriousNerd/grid/blob/v0.0.42/docs/module-registry/README.md)
 
+## List a module
+
+Use the [submission helper](CONTRIBUTING.md#generate-a-draft) to pin a public GitHub release and compute a client hash. Review the [example](examples/listing.json) and [field reference](CATALOG.md). Publisher designations and archived releases live outside the active catalog. Grid 0.0.42 continues to read the v1 fields.
+
 ## Using the catalog
 
 Browse reads the catalog anonymously. If a registry is private, unavailable or rate limited, the bundled modules remain available. You can also add an independent registry or review a module directly from its GitHub URL in **Registries and GitHub**.
@@ -22,6 +26,8 @@ Run the checks with Node.js 22 or newer. No package installation is required.
 node scripts/catalog.mjs
 node --test scripts/*.test.mjs
 ```
+
+To exercise the actual Grid loader offline, run `node scripts/check-grid.mjs /path/to/trusted/grid` against a trusted Grid 0.0.42 checkout with its dependencies installed.
 
 GitHub Actions runs both checks on pull requests and pushes to main. The checks validate the index offline. Maintainers separately verify the publisher, license, source, hash and behavior before accepting a listing.
 

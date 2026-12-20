@@ -10,7 +10,7 @@ If a publisher removes a release, new installations may fail. The registry canno
 
 ## Alpha · Version history and rollback
 
-Keep one current listing per module ID in the v1 index. Grid Zero 0.0.42 rejects duplicate IDs. Plan a separate release history for each publisher and module ID so older clients can keep reading the index.
+Keep one current listing per module ID in the v1 index. Grid Zero 0.0.42 rejects duplicate IDs. The separate [release history](history.json) keeps superseded and delisted records out of the current index.
 
 For each accepted release, retain the version, source revision, integrity hash, compatibility requirements and dependencies. Show current security advisories for that version, including any issued after its release. Older releases depend on the publisher keeping the source available until archival mirrors exist.
 
@@ -18,7 +18,7 @@ Let users choose an older compatible version for installation or replace the ins
 
 ## Alpha · Module compatibility
 
-Publishers should declare supported runtime version ranges and list required and optional module dependencies by ID and applicable version range. Explain what still works when an optional dependency is missing. Record these details in the submission until the catalog and Module Hub support structured declarations.
+Publishers should declare supported runtime version ranges and list required and optional module dependencies by ID and applicable version range. Explain what still works when an optional dependency is missing. The catalog records these declarations. Displaying and resolving them in Module Hub is future client work.
 
 The planned Module Hub display distinguishes four outcomes. A supported runtime with all dependencies is **Compatible**. A missing optional dependency means **Limited functionality**. A confirmed unmet requirement means **Incompatible**. Show **Unknown** when the client lacks enough information to decide.
 
@@ -124,9 +124,9 @@ Show optional screenshots, demonstrations, tutorials, documentation, changelogs,
 
 Explore reviews signed with portable Grid identities. Let independent registries choose which reviews to aggregate and how to moderate them. Consider how readers can distinguish reviews of older versions from those of the current release.
 
-## Future · Module submission generator
+## Future · Guided submissions and update detection
 
-Start with a GitHub repository URL. Resolve a specific commit, extract available metadata from the manifest and repository without executing module code, and calculate the client integrity hash. Ask the developer to supply missing details and confirm permissions and privacy disclosures. Generate an editable catalog entry and submission summary for review before sending anything.
+The [submission helper](CONTRIBUTING.md#generate-a-draft) resolves GitHub revisions, reads add-on manifests and calculates integrity pins. Add an interactive flow for the remaining disclosures and an opt-in way to watch upstream releases. Proposed updates should open reviewable pull requests and require maintainer approval.
 
 ## Future · Optional automatic revocation
 

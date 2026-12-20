@@ -1,22 +1,16 @@
 ## What changes?
 
-Give the module ID, version, primary category and a short description. Tags are optional. Which runtime versions and dependencies does it need? Is this a new listing, update, removal or registry change?
+Give the module ID, version and change summary. For updates, explain any compatibility or data migration concerns.
 
 ## Source and rights
 
-Name the publisher and link the repository, source revision and license. How are you associated with the project?
+Link the exact source revision and license. How are you associated with the publisher? Mention any redistribution conditions.
 
-## Access and data
+## Access and verification
 
-What permissions, storage, network services or server add-ons does the module use? What happens to user data during updates or removal?
+Highlight sensitive permissions, paid services, optional dependencies or changed disclosures. How did you verify the client hash? Which Grid version and platforms did you test? Include any untested behavior.
 
-## Verification
-
-How did you check the client hash? Which Grid version and platforms did you test? Include steps to reproduce the result and any untested behavior.
-
-Optional extras such as demos, documentation, changelogs or support links are welcome. A link to your README is enough.
-
-Use **N/A** for questions that do not apply. Keep secrets and private user data out of the PR.
+Use **N/A** where appropriate. Keep credentials and private user data out of the PR.
 
 ## Contributor certification
 
