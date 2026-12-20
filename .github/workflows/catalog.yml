@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 name: Check catalog
 on:
   pull_request:

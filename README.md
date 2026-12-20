@@ -26,3 +26,7 @@ node --test scripts/catalog.test.mjs
 GitHub Actions runs both checks on pull requests and pushes to main. The checks validate the index offline. Maintainers separately verify the publisher, license, source, hash and behavior before accepting a listing.
 
 Report security concerns privately to [grid@thecuriousnerd.com](mailto:grid@thecuriousnerd.com). Include the module ID, version and source revision. Keep credentials and private Grid data out of issues and pull requests.
+
+## Licensing
+
+Catalog metadata is dedicated under CC0 1.0. Tooling uses MIT and documentation uses CC BY 4.0. Each module keeps its own license. See the [registry licenses](LICENSE.md) for reuse, credit and branding details.

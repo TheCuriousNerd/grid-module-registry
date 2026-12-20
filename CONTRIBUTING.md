@@ -68,3 +68,9 @@ Here is an illustrative template. Replace all example values and the placeholder
 Confirm that the submitter can represent the project, the source has a clear license, and the ID belongs to this module. Check the [release pinning policy](ROADMAP.md), confirm that the source resolves anonymously, recompute its hash, and compare the ID and version with the listing. Read the code and the changes since the previous pin before running it in an isolated test profile. Check network calls, stored data, requested permissions and any additional server requirements. Automated checks do not fetch or execute submitted modules.
 
 For removal, identify the listing, explain why it should be removed and describe any migration advice. Delisting does not uninstall existing copies. Report sensitive issues privately to grid@thecuriousnerd.com.
+
+## Contribution terms
+
+By submitting a change for inclusion, you confirm that you have the right to contribute it under the [registry licenses](LICENSE.md). You dedicate original catalog metadata under CC0 1.0, license tooling changes under MIT and license documentation changes under CC BY 4.0.
+
+Write your own short listing description or obtain permission to dedicate it under CC0. Link to third-party documentation, artwork and videos rather than copying them into the catalog. The module itself keeps its own license. Include a link to that license in your submission.
