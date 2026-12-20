@@ -8,6 +8,14 @@ For a GitHub listing, use a full commit ID and a separate path. Reviewers check 
 
 If a publisher removes a release, new installations may fail. The registry cannot recover the file from its hash. Removing a listing leaves installed copies in place.
 
+## Alpha · Version history and rollback
+
+Keep one current listing per module ID in the v1 index. Grid Zero 0.0.42 rejects duplicate IDs. Plan a separate release history for each publisher and module ID so older clients can keep reading the index.
+
+For each accepted release, retain the version, source revision, integrity hash, compatibility requirements and dependencies. Show current security advisories for that version, including any issued after its release. Older releases depend on the publisher keeping the source available until archival mirrors exist.
+
+Let users choose an older compatible version for installation or replace the installed version with it. Recheck dependencies and integrity before switching. Warn when a newer version has migrated saved data. Rolling back code does not undo data migrations.
+
 ## Alpha · Module compatibility
 
 Publishers should declare supported runtime version ranges and list required and optional module dependencies by ID and applicable version range. Explain what still works when an optional dependency is missing. Record these details in the submission until the catalog and Module Hub support structured declarations.
@@ -41,6 +49,10 @@ A short description and links to the publisher’s repository and source are eno
 ## Alpha · Categories and tags
 
 Use [one primary category](CONTRIBUTING.md#categories-and-tags) per listing and optional tags chosen by the publisher. Plan for alphabetical browsing by default. As the catalog grows, add filters for compatibility, license and publisher verification.
+
+## Future · Side-by-side module versions
+
+Allow multiple versions of the same module to stay installed at once. Explore how a saved space can select its compatible version, how dependencies resolve to the intended release and how to prevent incompatible versions from overwriting each other’s data.
 
 ## Future · Featured collections and community discovery
 
