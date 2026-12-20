@@ -16,6 +16,10 @@ For each accepted release, retain the version, source revision, integrity hash, 
 
 Let users choose an older compatible version for installation or replace the installed version with it. Recheck dependencies and integrity before switching. Warn when a newer version has migrated saved data. Rolling back code does not undo data migrations.
 
+## Alpha · Installed module updates
+
+Periodically check configured registries for updates by default. Let users disable automatic checks, check manually, skip a release or pin an installed version. Show the current and proposed versions, publisher, compatibility, release notes and changes to access or saved data. Install only when the user chooses to update. Recheck publisher identity, dependencies and integrity before switching versions.
+
 ## Alpha · Module compatibility
 
 Publishers should declare supported runtime version ranges and list required and optional module dependencies by ID and applicable version range. Explain what still works when an optional dependency is missing. The catalog records these declarations. Displaying and resolving them in Module Hub is future client work.
@@ -185,7 +189,11 @@ Let developers start with their module repository and a GitHub sign-in. Offer to
 
 Explore a form in Grid or on the web with a live preview of how the module will appear in Browse. Use the same listing format, validation rules and maintainer review process as the terminal wizard.
 
-## Future · Update detection
+## Future · Configurable automatic installation
+
+Offer global and per-module choices for manual checks, notifications only, automatic patch updates or automatic compatible releases. Respect version pins and skipped releases. Always require explicit review and confirmation for permission, publisher identity or license changes and significant data migrations. Preserve source verification and compatibility safeguards in every mode.
+
+## Future · Publisher release detection
 
 Offer an optional GitHub Action that publishers can install in their module repositories. When a publisher releases a new version, prepare a registry update pull request with the proposed changes. The developer still reviews and personally certifies the submission, and the maintainer reviews and approves it before merge.
 
