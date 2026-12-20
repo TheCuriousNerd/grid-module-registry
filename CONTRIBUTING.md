@@ -2,6 +2,12 @@
 
 You can distribute modules directly or through your own registry without listing them here. To request a listing in the default catalog, open a pull request changing the root [index.json](index.json). Keep the implementation in its own repository. For an update, edit the existing entry and retain its ID.
 
+## What to provide
+
+For a new listing or update, include the module ID, name, short description, version, source location and integrity hash in the catalog entry. In the pull request, identify the publisher, link the repository, exact revision and license, list supported runtime versions and dependencies, and explain permissions and data handling. One sentence is enough when a module uses no permissions and collects no data.
+
+**Optional extras** include screenshots, demonstration videos, documentation, tutorials, changelogs, discussion and support links, a website and donation links. Share any of these in the pull request or link an existing README. The current Grid browser does not display these as structured fields.
+
 ## Prepare the client
 
 1. Publish a self-contained UTF-8 JavaScript entry file with a literal module ID and version. Bundle its dependencies. Grid reads up to 1 MiB of source. The entry must be available anonymously without redirects and allow browser access from Grid.
@@ -31,7 +37,7 @@ Here is an illustrative template. Replace all example values and the placeholder
 ```
 
 - Add the object to the modules array. Use a unique external ID up to 128 characters. The core. prefix is reserved. Avoid IDs already bundled with Grid.
-- Use a display name up to 128 characters and an optional description up to 1,000. The optional icon is a Grid icon token. The version should match the client manifest.
+- Use a display name up to 128 characters and a short description up to 1,000. The optional icon is a Grid icon token. The version must match the client manifest.
 - For a direct HTTPS file, replace both repository and path with a single url field. Use a release-specific address without credentials, access tokens or expiring query parameters. Include the exact source revision in the PR for review.
 - Grid supports unpinned third-party catalogs. This catalog checks for a SHA-256 pin on each entry. Update the version, source revision and pin together when releasing new code.
 - Keep the v1 catalog within 200 entries and 512 KiB. Run both [local checks](README.md#maintaining-the-registry) before opening a PR.

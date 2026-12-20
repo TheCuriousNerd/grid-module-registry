@@ -34,6 +34,22 @@ When a release is confirmed malicious or compromised, delist the affected releas
 
 Grid should warn users whose installed copies match the advisory and offer to disable or remove the module. The user decides what to do. Delisting alone should never disable an installation or flag unaffected releases.
 
+## Alpha · Simple listings
+
+A short description and links to the publisher’s repository and source are enough to introduce a module. Keep the [submission requirements](CONTRIBUTING.md#what-to-provide) focused on identity, compatibility, rights and safety. Developers can include optional materials in the submission or project README. A listing can stand on its own without a screenshot, video or promotional page.
+
+## Future · Richer listings
+
+Show optional screenshots, demonstrations, tutorials, documentation, changelogs, discussions, support, project websites and donation links in Module Hub. Keep listings usable when these materials are absent.
+
+## Future · Decentralized reviews
+
+Explore reviews signed with portable Grid identities. Let independent registries choose which reviews to aggregate and how to moderate them. Consider how readers can distinguish reviews of older versions from those of the current release.
+
+## Future · Module submission generator
+
+Start with a GitHub repository URL. Resolve a specific commit, extract available metadata from the manifest and repository without executing module code, and calculate the client integrity hash. Ask the developer to supply missing details and confirm permissions and privacy disclosures. Generate an editable catalog entry and submission summary for review before sending anything.
+
 ## Future · Optional automatic revocation
 
 Let users choose which advisory providers they trust, including independent registries. Offer advisory-only, ask-first and automatic modes. Automatic disabling requires explicit opt-in and a verified, signed revocation from a trusted provider that matches the installed release. Preserve local data, explain what was disabled and provide a recovery path if the advisory is withdrawn or a fix becomes available.
