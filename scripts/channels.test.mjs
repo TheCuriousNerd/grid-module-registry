@@ -36,7 +36,7 @@ test('nested releases require full metadata, unique versions and the same identi
 });
 
 test('beta update archives only beta, flags sensitive changes and protects immutable history',()=>{
-  const update = {...beta,version:'1.1.0-beta.2',privacy:{...beta.privacy,network:'Sync'}};
+  const update = {...beta,version:'1.1.1',privacy:{...beta.privacy,network:'Sync'}};
   const next = propose(state,channelDraft(state,'beta',update));
   assert.deepEqual(next.history.releases,[{...beta,channel:'beta'}]);
   assert.deepEqual(releases(next.index.modules[0])[0],stable);
@@ -84,7 +84,7 @@ test('online verification checks every GitHub channel and reports a bad nested p
 
 test('a nonstable default is preserved and mixed sources report all verification gaps',async()=>{
   const initial = propose(blank,{...beta,channel:'beta'});
-  const next = channelDraft(initial,'beta',{...beta,version:'1.1.0-beta.2'});
+  const next = channelDraft(initial,'beta',{...beta,version:'1.1.1'});
   assert.equal(next.channel,'beta');
   assert.equal(propose(initial,next).history.releases[0].channel,'beta');
   const direct = {...stable,revision:'a'.repeat(40),url:'https://raw.githubusercontent.com/example/sketchbook/'+ 'a'.repeat(40)+'/client.js'};
@@ -141,4 +141,15 @@ test('promotion preserves unrelated streams and can promote a single default',()
   for (const pair of [['beta','beta'],['stable','beta'],['alpha','beta'],['beta','unknown'],['bad','stable']])
     assert.throws(()=>promotionDraft(state,stable.id,...pair));
   assert.throws(()=>promotionDraft(state,'ext.absent','beta','stable'));
+});
+
+test('channel selection and promotion preserve both numeric and prerelease versions',()=>{
+  for (const version of ['1.1.0','1.1.0-beta.1']) {
+    const release = {...beta,version};
+    const initial = propose(blank,{...release,channel:'alpha'});
+    const candidate = propose(initial,promotionDraft(initial,release.id,'alpha','beta'));
+    const promoted = promotionDraft(candidate,release.id,'beta','stable');
+    assert.deepEqual(promoted,{...release,channel:'stable'});
+    assert.deepEqual(propose(candidate,promoted).history.releases,[]);
+  }
 });

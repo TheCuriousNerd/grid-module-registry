@@ -55,7 +55,7 @@
     "beta": {
       "id": "ext.example.sketchbook",
       "name": "Sketchbook",
-      "version": "1.1.0-beta.1",
+      "version": "1.1.0",
       "description": "Draw and organize sketches in a Grid space.",
       "category": "Creativity",
       "tags": [

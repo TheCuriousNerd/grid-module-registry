@@ -25,6 +25,8 @@ The root [index](index.json) stays at format `grid-module-registry`, version 1. 
 
 ## Release channels
 
+Use ordinary three-part versions on any channel. The version identifies the build and the channel identifies its release stream. Prerelease suffixes remain optional. The registry never infers a channel from the version string.
+
 The top-level release is the default that Grid Zero 0.0.42 sees. Its optional `channel` is `stable` when omitted. Publishers may choose `stable`, `beta` or `alpha` as the default. Prefer Stable when available. The `nightly` channel requires explicit opt-in and can only appear as an alternate in the active index. Use the optional `channels` object for additional releases keyed by channel name. Omit it when there are no alternatives. See the [two-channel example](examples/channels.json).
 
 - Each alternate value is a complete release with the same module ID and publisher ID. Its key supplies its channel. Nested values cannot contain `channel` or `channels`.
