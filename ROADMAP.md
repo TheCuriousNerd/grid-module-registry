@@ -38,6 +38,12 @@ When someone enters a shared space, group missing modules and their dependencies
 - **Continue Without** opens the space with the available features and shows placeholders for unsupported components.
 - **Leave Space** exits without installing anything.
 
+## Alpha · Preserve data when a module is missing
+
+Keep unsupported components and their saved configuration intact when a user edits, saves, reopens or shares a space. Show a placeholder that identifies the missing module and offers a way to review it for installation.
+
+Let users move, rotate, scale and duplicate the object without interpreting or discarding the missing component’s data. When a compatible module becomes available, restore the component with its saved settings and retain the user’s edits. Test this by editing a space on a second client without the module and reopening the saved result on the original client.
+
 ## Alpha · Module identity across registries
 
 Identify a module by its publisher and module ID. Use verified control of the publisher’s source repository as evidence of identity. Record the publisher, repository and registry used at installation so users can trace where an update comes from.
@@ -57,6 +63,10 @@ A short description and links to the publisher’s repository and source are eno
 ## Alpha · Categories and tags
 
 Use [one primary category](CONTRIBUTING.md#categories-and-tags) per listing and optional tags chosen by the publisher. Plan for alphabetical browsing by default. As the catalog grows, add filters for compatibility, license and publisher verification.
+
+## Future · Portable fallback representations
+
+Let authors supply a portable 3D model, interface or simplified behavior built with standard Grid components. A visitor without a synthesizer module could still see its keys and controls. Keep the original configuration alongside the fallback so the full instrument can work again when the module is available.
 
 ## Future · Temporary sandboxed modules for shared spaces
 
