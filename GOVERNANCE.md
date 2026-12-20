@@ -44,7 +44,7 @@ First listings and relistings require full review. For updates, use the automate
 
 ## Community corrections
 
-Anyone can propose a [listing correction](CONTRIBUTING.md#correct-listing-metadata) through a certified PR. The maintainer checks accuracy, link destinations and media rights. Before accepting changes to funding, support contacts or other sensitive information, verify the publisher’s authorization for the exact change through an established publisher account or source repository. Record the decision in the PR without exposing private evidence. Keep disputed changes pending. A contributor’s certification alone cannot establish publisher consent. The existing restrictions on ownership changes still apply.
+Anyone can propose a [listing correction](CONTRIBUTING.md#correct-listing-metadata) through a certified PR. The maintainer checks accuracy, link destinations and media rights. Before accepting changes to maintenance status, funding, support contacts or other sensitive information, verify the publisher’s authorization for the exact change through an established publisher account or source repository. Record the decision in the PR without exposing private evidence. Keep disputed changes pending. A contributor’s certification alone cannot establish publisher consent. The existing restrictions on ownership changes still apply.
 
 ## Voluntary withdrawal
 

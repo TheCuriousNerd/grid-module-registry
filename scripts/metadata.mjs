@@ -4,6 +4,11 @@ export const categories = [
   'Communication & Social', 'Audio & Music', 'Networking', 'Hardware & Integrations',
   'Utilities', 'Customization', 'Experimental', 'Other'
 ];
+export const maturityLevels = ['experimental','alpha','beta','stable'];
+export const maintenanceStates = ['active','maintenance-only','seeking-maintainers','archived','unavailable'];
+export const platforms = ['windows','macos','linux','browser','mobile','webxr'];
+export const supportLevels = ['supported','limited','untested','unsupported'];
+export const relationshipTypes = ['fork','alternative','successor','replacement','extension'];
 export const disclosures = [
   'data', 'network', 'hardware', 'collection', 'retention', 'accounts',
   'subscriptions', 'server'
@@ -11,7 +16,7 @@ export const disclosures = [
 const bundled = new Set(['ext.ai-dev', 'ext.player-stats', 'ext.hello-grid']);
 const validID = value => typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(value);
 const plain = (s, max = 128) => typeof s === 'string' && s.length > 0 && s.length <= max &&
-  s === s.trim() && !/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(s);
+  s === s.trim() && !/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/u.test(s);
 export const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 function fields(value, allowed, name, check) {
   check(object(value), name + ' must be an object');
@@ -66,7 +71,8 @@ export function validatePublishers(records, check) {
 
 export function validateEntry(entry, check) {
   fields(entry, ['id','name','version','description','category','tags','icon','publisher','license',
-    'repository','path','url','revision','integrity','compatibility','privacy','links','signature','releaseNotes'], 'entry', check);
+    'repository','path','url','revision','integrity','compatibility','privacy','links','signature','releaseNotes',
+    'maturity','maintenance','platforms','limitations','relationships'], 'entry', check);
   const {id,name,version,description,category,tags = [],icon,publisher,license,repository,path,
     url,revision,integrity,compatibility,privacy,links,signature} = entry;
   check(validID(id) && !id.startsWith('core.') && !bundled.has(id), 'invalid or bundled module ID');
@@ -76,6 +82,31 @@ export function validateEntry(entry, check) {
       'releaseNotes must be a short plain-text line (1–1,000 characters)');
   check(validVersion(version), 'expected a three-part module version');
   check(icon === undefined || (plain(icon) && /^grid:[a-z][A-Za-z0-9]*$/.test(icon)), 'invalid icon');
+  check(maturityLevels.includes(entry.maturity), 'choose a maturity level');
+  check(maintenanceStates.includes(entry.maintenance), 'choose a maintenance status');
+  if (entry.limitations !== undefined) check(plain(entry.limitations,1000),'invalid limitations');
+  if (entry.platforms !== 'independent') {
+    fields(entry.platforms,platforms,'platforms',check);
+    for (const name of platforms) {
+      check(supportLevels.includes(entry.platforms[name]),'declare support for '+name);
+      if (entry.platforms[name] === 'limited') check(entry.limitations,'explain limited platform support');
+    }
+  }
+  if (entry.relationships !== undefined) {
+    check(Array.isArray(entry.relationships),'expected a list of relationships');
+    const seen = new Set();
+    for (const link of entry.relationships) {
+      fields(link,['type','publisher','id','details'],'relationship',check);
+      check(relationshipTypes.includes(link.type) && validPublisher(link.publisher) && validID(link.id),
+        'invalid relationship type or identity');
+      check(link.id !== id || link.publisher !== publisher?.id,'cannot link a module to itself');
+      const key = JSON.stringify([link.type,link.publisher,link.id]);
+      check(!seen.has(key),'duplicate relationship');
+      seen.add(key);
+      if (link.type === 'replacement' || link.details !== undefined)
+        check(plain(link.details,1000),'describe the relationship and compatibility scope');
+    }
+  }
   check(categories.includes(category), 'unknown category');
   check(Array.isArray(tags) && tags.every(t => plain(t,64)) &&
     new Set(tags.map(t => t.toLowerCase())).size === tags.length, 'expected unique tags');

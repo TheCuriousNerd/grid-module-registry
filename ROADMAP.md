@@ -300,9 +300,9 @@ For linked modules, offer an isolated development session by default, a temporar
 
 ## Alpha · Interactive submission wizard
 
-The [submission helper](CONTRIBUTING.md#generate-a-draft) resolves GitHub revisions, reads add-on manifests and calculates integrity pins. For Alpha, add a terminal wizard that walks developers through the remaining questions in plain language, validates their answers and previews the listing and pull request description. Keep the existing JSON and individual commands available for automation. Developers review and certify their own submissions.
+The [submission helper](CONTRIBUTING.md#generate-a-draft) resolves GitHub revisions, reads add-on manifests and calculates integrity pins. The [terminal wizard](CONTRIBUTING.md#guided-submission) walks developers through the remaining questions in plain language, validates their answers and previews the listing and pull request description. Keep the existing JSON and individual commands available for automation. Developers review and certify their own submissions.
 
-From an existing registry checkout, offer to create a local branch and prepare the catalog changes. Show the diff, destination and proposed pull request before submission. Require explicit confirmation before committing, pushing or opening a pull request. Developers can stop at any step and finish manually. Leave the certification checkbox for the developer to complete.
+From an existing registry checkout, the wizard offers to create a local branch and prepare the catalog changes. It shows the diff, destination and proposed pull request before submission. It requires explicit confirmation before committing, pushing or opening a pull request. Developers can stop at any step and finish manually. Leave the certification checkbox for the developer to complete.
 
 ### Adaptive privacy questions
 

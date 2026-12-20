@@ -3,6 +3,9 @@
   "name": "Sketchbook",
   "version": "1.0.0",
   "description": "Draw and organize sketches in a Grid space.",
+  "maturity": "stable",
+  "maintenance": "active",
+  "platforms": "independent",
   "category": "Creativity",
   "tags": [
     "drawing",
@@ -58,6 +61,9 @@
       "version": "1.1.0",
       "releaseNotes": "Added pressure-sensitive brushes for supported tablets.",
       "description": "Draw and organize sketches in a Grid space.",
+      "maturity": "beta",
+      "maintenance": "active",
+      "platforms": "independent",
       "category": "Creativity",
       "tags": [
         "drawing",

@@ -1,0 +1,5 @@
+# Catalog signatures bind the exact UTF-8 bytes on every platform.
+/index.json text eol=lf
+/history.json text eol=lf
+/publishers.json text eol=lf
+/registry.sig.json text eol=lf

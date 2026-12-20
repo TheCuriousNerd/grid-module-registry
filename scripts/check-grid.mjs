@@ -45,6 +45,11 @@ try {
     return entries;
   }
   await load(data);
+  const enriched = {...item,limitations:'Requires a keyboard on desktop.',
+    platforms:{windows:'supported',macos:'limited',linux:'untested',browser:'supported',mobile:'unsupported',webxr:'untested'},
+    relationships:[{type:'extension',id:'ext.example.tools',publisher:'github:example'}]};
+  const fixture = entry => Buffer.from(JSON.stringify({...JSON.parse(data),modules:[entry]}));
+  assert.deepEqual(await load(fixture(enriched)),await load(fixture(item)));
   const beta = JSON.parse(readFileSync(new URL('../examples/channels.json',import.meta.url))).channels.beta;
   for (const channel of ['alpha','beta']) {
     const selected = {...item,channel,version:'1.1.0-' + channel + '.1',

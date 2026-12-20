@@ -12,6 +12,23 @@ If someone else publishes a module you would like to see listed, search the cata
 
 The maintainer invites the publisher to confirm interest. The publisher can open the listing PR or authorize someone to submit it. Link the nomination and confirmation in the PR. The submitter certifies their own contribution. The publisher continues hosting the module and controlling distribution. See [how nominations are reviewed](GOVERNANCE.md#community-nominations).
 
+## Guided submission
+
+Start with an up-to-date clone of your fork of this **registry**. Keep your module in its own repository. In the registry root, use Node.js 22 or newer. No package installation is needed.
+
+```sh
+node scripts/submit.mjs
+```
+
+1. Choose **new**, **update**, **correct**, **promote**, **withdraw** or **draft**. Draft loads a completed JSON file. Type `:quit` at any prompt to stop.
+2. For a new release, enter the public GitHub project, path and tag or commit. For direct HTTPS hosting, supply the public URL, source commit and a local copy of the exact JS file to hash. Local paths stay out of the listing.
+3. Describe compatibility, license, maturity and service use. Select applicable privacy topics or explicitly choose none. Review the complete disclosure. Updates carry forward the previous answers and let you select changed sections.
+4. Review the proposed changes and report your test results. You can report untested platforms. Leave private information out of your answers. The wizard previews a PR and saves the draft files in a temporary directory outside Git. Copy them elsewhere if you need longer storage.
+5. Stop there to [submit manually](#check-and-submit), or approve a new branch and inspect the Git diff. Commit, push and opening a draft PR each require separate confirmation. Declining a later action keeps earlier local work. The wizard commits only the changed index and history files.
+6. Read the proposed PR and personally complete the [certification](#contribution-terms) on GitHub. Mark the draft ready when you are satisfied. The maintainer handles catalog signing.
+
+The assisted path requires a clean checkout at the current upstream main commit. For pushing, configure a single GitHub `origin` pointing to your fork or the registry and authenticate the GitHub CLI. The wizard checks the destination before pushing. It never signs, merges or publishes the catalog.
+
 ## Generate a draft
 
 Work in a branch of this registry with Node.js 22 or newer. Run commands from the repository root. No package installation is needed. Choose a new filename outside the checkout for your draft.
@@ -38,6 +55,7 @@ node scripts/catalog.mjs --pin /path/to/client.js
 - In `privacy.subscriptions`, describe independent paid services, whether they are required and what works without them. For example, “Local inference is free. Optional hosted inference requires a separate API key and the provider charges per request.” Use `none` if no paid services apply. Mention required paid services in the description so Grid 0.0.42 users see them before installation.
 - Declare the supported runtime range, required and optional dependencies and which features need them.
 - Complete every privacy declaration. Use **none** when something does not apply. Describe actual data use, permissions, services and retention. Do not assume a sandbox based on the listing alone.
+- Choose a maturity level, maintenance status and [platform support](CATALOG.md#platforms-and-relationships). Report actual test results separately.
 - Choose one category. Tags, media, documentation, support and funding links are optional.
 
 See the [field reference](CATALOG.md) for accepted values and source formats.
@@ -85,7 +103,7 @@ node --test scripts/*.test.mjs
 git diff -- index.json history.json
 ```
 
-**check** previews validation locally. **verify** is an explicit online GitHub source check. For direct sources, compare the locally calculated pin with the draft instead. **summary** writes a suggested PR description. Review it, fill in the test results and complete the personal certification yourself. **apply** edits local JSON only. Review the diff and submit the listing in a pull request. The CLI never commits, publishes, signs or certifies for you.
+**check** previews validation locally. **verify** is an explicit online GitHub source check. For direct sources, compare the locally calculated pin with the draft instead. **summary** writes a suggested PR description. Review it, fill in the test results and complete the personal certification yourself. **apply** edits local JSON only. Review the diff and submit the listing in a pull request. These individual commands never commit, publish, sign or certify for you.
 
 For an update, start from the current listing, keep its publisher and ID, and supply a new version, revision and pin. Describe changes to privileges and saved data. The helper archives the previous listing.
 
@@ -109,7 +127,7 @@ Anyone can propose a correction. Identify yourself as a community contributor if
 
 Adding, replacing or removing donation or support destinations requires publisher authorization. Link to confirmation from the publisher or ask them to confirm the exact change in the PR. The maintainer verifies it before merging. Other sensitive changes, including identity or access changes, require publisher authorization and the applicable separate review. Publisher ID changes remain blocked.
 
-Copy the current complete listing from `index.json`, including all channels. You can correct the description, category, tags, documentation, screenshots, support and donation links without rebuilding. Keep the version and original release notes. Follow [Check and submit](#check-and-submit) and explain the correction in the PR. Reviewers check the wording and link destinations. The Git diff and PR record the correction without adding a release to `history.json`.
+Copy the current complete listing from `index.json`, including all channels. You can correct the description, category, tags, documentation, screenshots, support and donation links without rebuilding. The publisher can also update maintenance status through a reviewed correction. Keep the version and original release notes. Follow [Check and submit](#check-and-submit) and explain the correction in the PR. Reviewers check the wording and link destinations. The Git diff and PR record the correction without adding a release to `history.json`.
 
 For example, to fix a broken guide link, edit only `links.documentation`. Keep the source, integrity pin, permissions, license and dependencies unchanged. Submit promotions separately from corrections to the promoted release.
 

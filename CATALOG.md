@@ -14,6 +14,11 @@ The root [index](index.json) stays at format `grid-module-registry`, version 1. 
 | name, description | Trimmed text up to 128 and 1,000 characters respectively. |
 | version | Three numeric components with optional prerelease and build identifiers, matching the JS manifest. Build labels alone do not distinguish releases. |
 | releaseNotes | One trimmed plain-text line, up to 1,000 characters. Required for new versions after initial listing. See [release notes](CONTRIBUTING.md#release-notes). |
+| maturity | One of `experimental`, `alpha`, `beta` or `stable`. Describe actual readiness independently of the channel. |
+| maintenance | `active`, `maintenance-only`, `seeking-maintainers`, `archived` or `unavailable`. A publisher can update this through a reviewed correction. |
+| platforms | `independent` or a [support map](#platforms-and-relationships) for all six environments. |
+| limitations | Plain text, up to 1,000 characters. Required for limited support. |
+| relationships | Optional list of related modules with publisher and module IDs. |
 | category, tags | One [category](CONTRIBUTING.md#categories-and-tags). Optional tags are unique ignoring case and at most 64 characters each. |
 | icon | Optional Grid icon token such as `grid:puzzle`. |
 | publisher | An object with a display name and stable id. Use `github:owner` in lowercase for GitHub, or the HTTPS origin for direct hosting. |
@@ -23,6 +28,34 @@ The root [index](index.json) stays at format `grid-module-registry`, version 1. 
 | privacy | The developer declarations below. |
 | links | Optional HTTPS links under website, documentation, tutorial, changelog, discussion, support, donate or video. Use an array for screenshots. |
 | signature | Optional detached signature reference with algorithm, keyId and url. The tools check the reference format only. They do not authenticate the signature. |
+
+## Platforms and relationships
+
+Use `"platforms": "independent"` if the module only needs standard Grid APIs. Otherwise declare each platform as `supported`, `limited`, `untested` or `unsupported`. Describe limitations and known issues. Actual test results belong in the PR.
+
+```json
+{
+  "platforms": {
+    "windows": "supported",
+    "macos": "supported",
+    "linux": "untested",
+    "browser": "supported",
+    "mobile": "limited",
+    "webxr": "unsupported"
+  },
+  "limitations": "Keyboard shortcuts require a connected keyboard on mobile.",
+  "relationships": [
+    {
+      "type": "replacement",
+      "publisher": "github:example",
+      "id": "ext.example.original",
+      "details": "Reads the original version 1 drawing format."
+    }
+  ]
+}
+```
+
+Choose `fork`, `alternative`, `successor`, `replacement` or `extension`. Include `details` for a replacement. Relationships are informational and grant no permissions, trust or update rights.
 
 ## Release channels
 
@@ -37,7 +70,7 @@ The top-level release is the default that Grid Zero 0.0.42 sees. Its optional `c
 
 ## Metadata corrections
 
-On an active release, a reviewed correction may change only `description`, `category`, `tags`, `links.documentation`, `links.screenshots`, `links.support` and `links.donate`. The same rules apply to each channel. Changes to support or donation destinations require [publisher authorization](GOVERNANCE.md#community-corrections), including removals. Existing validation still applies. Other release fields stay fixed for that version. Git and PR history preserve the before and after values. When a release is eventually replaced or removed, archive its last approved metadata. Archived records remain immutable.
+On an active release, a reviewed correction may change only `maintenance`, `description`, `category`, `tags`, `links.documentation`, `links.screenshots`, `links.support` and `links.donate`. The same rules apply to each channel. Changes to maintenance status, support or donation destinations require [publisher authorization](GOVERNANCE.md#community-corrections), including removals. Existing validation still applies. Other release fields stay fixed for that version. Git and PR history preserve the before and after values. When a release is eventually replaced or removed, archive its last approved metadata. Archived records remain immutable.
 
 ## Promotion
 

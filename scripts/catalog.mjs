@@ -51,7 +51,7 @@ export function isPromotion({channel:from = 'stable', ...source}, {channel:to = 
 
 // Compare every field except the explicitly editable presentation fields.
 // New schema fields stay locked by default. Operate on individual releases only.
-function lockedFields({description, category, tags, links = {}, ...locked}) {
+function lockedFields({description, category, tags, maintenance, links = {}, ...locked}) {
   const {documentation, screenshots, support, donate, ...otherLinks} = links;
   return {...locked, links:otherLinks};
 }

@@ -34,6 +34,10 @@ Verification checks the catalog structure, both signatures and the supplied revi
 
 For an urgent security removal, start from the last published revision and immediately process the removal as its own signed batch. Rebase pending work on the result and check that it cannot restore the withdrawn release.
 
+## Review checks
+
+The catalog workflow uses Node.js 26. For an ordinary proposal, leave `registry.sig.json` untouched. The workflow checks the signed base and labels pending data changes as unsigned proposals. Passing the proposal checks is not authorization to merge those files into main. Only merge a verified batch. A changed signature must verify against the proposed files and advance the signed revision. The push check verifies the resulting main snapshot again.
+
 ## Sign an approved revision
 
 On a trusted offline signing host, stage the exact approved bytes of `index.json`, `history.json` and `publishers.json` in a fresh directory. Review the diff and the approved source revision first. Use the next unused positive integer for the registry revision. Never run code from a submission on the signing host.

@@ -7,7 +7,8 @@ import { readRegistry, checkRegistry, releases, releaseKey, isPromotion, isMetad
 const sensitive = new Map([
   ['privacy', 'Permissions and privacy'], ['license', 'License and redistribution'],
   ['compatibility', 'Runtime and dependencies'], ['publisher', 'Publisher'],
-  ['signature', 'Signature']
+  ['signature', 'Signature'], ['platforms','Platform support'], ['relationships','Module relationships'],
+  ['maturity','Maturity'], ['limitations','Limitations']
 ]);
 
 // Only fixed headings and validated IDs appear outside indented code blocks.
@@ -79,6 +80,7 @@ export function review(base, next) {
     if (correction) lines.push('Community corrections welcome. Verify accuracy and link destinations. Release pins are unchanged.', '');
     // Human review verifies authority. A contributor checkbox cannot prove control.
     const affected = ['donate','support'].filter(key => old?.links?.[key] !== current.links?.[key]);
+    if (old && old.maintenance !== current.maintenance) affected.push('maintenance');
     if (old && !equal(old.publisher,current.publisher)) affected.push('publisher');
     if (affected.length) {
       lines.push('**Publisher authorization required** — ' + affected.join(', ') +

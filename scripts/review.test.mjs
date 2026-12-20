@@ -36,6 +36,8 @@ test('routine patch shows source and pin changes without extra flags',()=>{
 test('summarizes changed disclosures, including removed fields, as inert text',()=>{
   const next = structuredClone(patch);
   next.privacy.network = '## heading\u2028@user';
+  assert.throws(()=>propose(base,next),/privacy.network/);
+  next.privacy.network = '## heading @user';
   next.license.redistribution = 'restricted';
   next.compatibility.required = [];
   next.publisher.name = 'Changed';
@@ -43,7 +45,7 @@ test('summarizes changed disclosures, including removed fields, as inert text',(
   delete next.links;
   const output = review(base,propose(base,next));
   assert.match(output,/Closer review.*Permissions.*License.*dependencies.*Publisher.*Source location/);
-  assert.match(output,/privacy.network  "none" → "## heading\\u2028@user"/);
+  assert.match(output,/privacy.network  "none" → "## heading @user"/);
   assert.match(output,/compatibility.required .*→ \[\]/);
   assert.match(output,/links .*→ \(absent\)/);
   assert.doesNotMatch(output,/^@user/m);

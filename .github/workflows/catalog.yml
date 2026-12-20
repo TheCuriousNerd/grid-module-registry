@@ -19,6 +19,10 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '26'
+          package-manager-cache: false
       - name: Validate the proposed index using the trusted base
         if: github.event_name == 'pull_request'
         env:
@@ -32,13 +36,27 @@ jobs:
             git show "$BASE:scripts/catalog.mjs" > "$trusted/catalog.mjs"
             git show HEAD:index.json > "$trusted/index.json"
             node "$trusted/catalog.mjs" "$trusted/index.json"
+            node scripts/registry-signing.mjs verify . 1
             exit 0
           fi
-          for file in scripts/catalog.mjs scripts/metadata.mjs scripts/review.mjs index.json history.json publishers.json; do
+          for file in scripts/catalog.mjs scripts/metadata.mjs scripts/review.mjs scripts/registry-signing.mjs \
+              signing/ed25519.pub.pem signing/ml-dsa-65.pub.pem registry.sig.json index.json history.json publishers.json; do
             mkdir -p "$trusted/$(dirname "$file")"
             git show "$BASE:$file" > "$trusted/$file"
           done
           node "$trusted/scripts/review.mjs" "$trusted"
+          node "$trusted/scripts/registry-signing.mjs" verify "$trusted" 1
+          if ! git diff --quiet "$BASE" HEAD -- registry.sig.json; then
+            minimum=$(node -p "require('$trusted/registry.sig.json').revision + 1")
+            node "$trusted/scripts/registry-signing.mjs" verify . "$minimum"
+          elif ! git diff --quiet "$BASE" HEAD -- index.json history.json publishers.json; then
+            echo '### Unsigned proposal only. Include the approved changes in a signed batch before merging to main.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            node "$trusted/scripts/registry-signing.mjs" verify . 1
+          fi
+      - name: Verify the published snapshot
+        if: github.event_name == 'push'
+        run: node scripts/registry-signing.mjs verify . 1
       - run: node --test scripts/*.test.mjs
       - run: node scripts/catalog.mjs
 
