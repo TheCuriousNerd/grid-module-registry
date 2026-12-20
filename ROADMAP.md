@@ -134,6 +134,18 @@ A short description and links to the publisher’s repository and source are eno
 
 Use [one primary category](CONTRIBUTING.md#categories-and-tags) per listing and optional tags chosen by the publisher. Plan for alphabetical browsing by default. As the catalog grows, add filters for compatibility, license and publisher verification.
 
+## Alpha · Module maintenance
+
+Show maintenance status separately from release maturity. A stable module can remain useful for years without updates. Never infer abandonment from release age alone.
+
+- **Active** — The publisher actively maintains the module.
+- **Maintenance only** — Work focuses on bug fixes and security updates.
+- **Seeking maintainers** — The publisher welcomes contributors or a successor.
+- **Archived** — Development has deliberately ended.
+- **Unavailable** — The source or distribution cannot be reached.
+
+Keep archived listings discoverable with a notice. Encourage community forks and link successors where available. A successor link does not authorize an update or transfer ownership.
+
 ## Alpha · Module maturity
 
 Publishers choose a maturity level for each listed release and disclose known limitations. All levels share the same catalog and undergo the same security, licensing and integrity review.
@@ -260,6 +272,10 @@ Let users choose which advisory providers they trust, including independent regi
 ## Future · Cryptographic publisher identities
 
 Explore portable publisher keys so users can verify continuity across repository moves, self-hosted distribution and independent registries. Design for key rotation, recovery and revocation. Keep publisher identity separate from a registry’s review of a particular release.
+
+## Future · Automated module health monitoring
+
+Periodically check source and download availability, repository archival status, compatibility and known security advisories. Send findings to the maintainer for review before changing a listing. A failed check alone never establishes abandonment.
 
 ## Future · Signed publisher transfers
 
