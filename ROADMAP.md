@@ -114,6 +114,12 @@ Identify a module by its publisher and module ID. Use verified control of the pu
 
 Different registries can list the same module. Group their listings only when the publisher and module ID match. A matching ID alone never authorizes an update. If another publisher uses the same ID, show the conflict and prevent silent replacement. If ownership is uncertain, keep the installed copy and ask the user to review the source.
 
+## Alpha · Verified publisher transfers
+
+Keep the module ID only when both publishers confirm the handoff and the maintainer verifies source control and approves it. Record the previous publisher, successor, effective release and approval publicly. Preserve the publisher attribution on every historical release. If the original publisher is unavailable, require a fork with a new ID.
+
+Ask existing users to accept the new publisher before installing its first update. Declining keeps the installed copy. The current catalog requires one publisher per ID across history. Keep that safeguard until validation can verify the transfer record and clients can enforce the consent step.
+
 ## Alpha · Compromised releases
 
 When a release is confirmed malicious or compromised, delist the affected release and publish a security advisory. Identify the publisher, module ID, affected versions and known integrity hashes. Explain the risk and link to a verified fix when one is available.
@@ -254,6 +260,10 @@ Let users choose which advisory providers they trust, including independent regi
 ## Future · Cryptographic publisher identities
 
 Explore portable publisher keys so users can verify continuity across repository moves, self-hosted distribution and independent registries. Design for key rotation, recovery and revocation. Keep publisher identity separate from a registry’s review of a particular release.
+
+## Future · Signed publisher transfers
+
+Let both publishers sign a handoff binding the module ID, outgoing and incoming publisher identities and effective release. Independent registries can verify the handoff with publisher keys while retaining their own review policies. Keep user confirmation for the first update from the new publisher.
 
 ## Future · Advanced dependency resolution
 
