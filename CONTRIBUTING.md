@@ -1,0 +1,43 @@
+# Submit or update a module
+
+You can distribute modules directly or through your own registry without listing them here. To request a listing in the default catalog, open a pull request changing the root [index.json](index.json). Keep the implementation in its own repository. For an update, edit the existing entry and retain its ID.
+
+## Prepare the client
+
+1. Publish a self-contained UTF-8 JavaScript entry file with a literal module ID and version. Bundle its dependencies. Grid reads up to 1 MiB of source. The entry must be available anonymously without redirects and allow browser access from Grid.
+2. Test the module in a separate Grid profile. Check installation, launch, disable, re-enable and removal. For updates, test upgrading from the previous version and describe changes to saved data.
+3. Choose a stable source. Prefer a full Git commit ID in the repository URL. Use the separate path field for the client file or a directory containing addon.json. For a root addon.json, omit path. Grid reads client.entry from that manifest and checks its ID. The catalog only installs the client.
+4. Compute the integrity pin from the exact client JavaScript distributed to users. For an add-on directory, hash the client entry, not the manifest. Use the same line endings as the hosted source.
+
+```sh
+node scripts/catalog.mjs --pin /path/to/client.js
+```
+
+## Add an entry
+
+Here is an illustrative template. Replace all example values and the placeholder pin before submitting.
+
+```json
+{
+  "id": "ext.example.sketchbook",
+  "name": "Sketchbook",
+  "description": "Draw and organize sketches in a Grid space.",
+  "version": "1.0.0",
+  "icon": "grid:puzzle",
+  "repository": "https://github.com/owner/sketchbook/tree/COMMIT_SHA",
+  "path": "dist/client.js",
+  "integrity": "sha256-REPLACE_WITH_64_LOWERCASE_HEX_DIGITS"
+}
+```
+
+- Add the object to the modules array. Use a unique external ID up to 128 characters. The core. prefix is reserved. Avoid IDs already bundled with Grid.
+- Use a display name up to 128 characters and an optional description up to 1,000. The optional icon is a Grid icon token. The version should match the client manifest.
+- For a direct HTTPS file, replace both repository and path with a single url field. Use a stable address without credentials, access tokens or expiring query parameters.
+- Grid supports unpinned third-party catalogs. This catalog checks for a SHA-256 pin on each entry. Update the version, source revision and pin together when releasing new code.
+- Keep the v1 catalog within 200 entries and 512 KiB. Run both [local checks](README.md#maintaining-the-registry) before opening a PR.
+
+## What the reviewer checks
+
+Confirm that the submitter can represent the project, the source has a clear license, and the ID belongs to this module. Check that the source resolves anonymously, recompute its hash, and compare the ID and version with the listing. Read the code and the changes since the previous pin before running it in an isolated test profile. Check network calls, stored data, requested permissions and any additional server requirements. Automated checks do not fetch or execute submitted modules.
+
+For removal, identify the listing, explain why it should be removed and describe any migration advice. Delisting does not uninstall existing copies. Report sensitive issues privately to grid@thecuriousnerd.com.

@@ -1,0 +1,28 @@
+# Grid Zero Module Registry
+
+This is the default catalog for **Cyberdeck → Modules → Browse** in [Grid Zero](https://github.com/TheCuriousNerd/grid). The catalog lists independently distributed client modules. Hello Grid, Player Stats and AI Dev already ship with Grid and appear separately.
+
+[Browse the catalog](index.json) · [Submit a module](CONTRIBUTING.md) · [Registry format](https://github.com/TheCuriousNerd/grid/blob/v0.0.42/docs/module-registry/README.md)
+
+## Using the catalog
+
+Browse reads the catalog anonymously. If a registry is private, unavailable or rate limited, the bundled modules remain available. You can also add an independent registry or review a module directly from its GitHub URL in **Registries and GitHub**.
+
+Select **Review & install** to inspect the client source before installation. A listing does not guarantee safety. Modules can run with broad access to Grid. A source hash identifies the reviewed code and cannot establish what that code does. Review changes before installing updates.
+
+The catalog does not install server add-ons or replace the Grid runtime.
+
+## Maintaining the registry
+
+The root [index.json](index.json) is the catalog. Its version describes the catalog format. Module releases have their own versions.
+
+Run the checks with Node.js 22 or newer. No package installation is required.
+
+```sh
+node scripts/catalog.mjs
+node --test scripts/catalog.test.mjs
+```
+
+GitHub Actions runs both checks on pull requests and pushes to main. The checks validate the index offline. Maintainers separately verify the publisher, license, source, hash and behavior before accepting a listing.
+
+Report security concerns privately to [grid@thecuriousnerd.com](mailto:grid@thecuriousnerd.com). Include the module ID, version and source revision. Keep credentials and private Grid data out of issues and pull requests.
