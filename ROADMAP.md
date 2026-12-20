@@ -267,6 +267,10 @@ Ask developers to select all applicable [privacy categories](CATALOG.md#compatib
 
 Start from the current listing, preserve its ID and publisher, and refresh the version, source revision and integrity pin. Ask what changed and collect release notes. Let developers review unchanged answers together and edit affected sections, including permissions, privacy, licensing, pricing, dependencies, compatibility and saved data. Show the differences and require confirmation that the whole listing remains accurate before submission.
 
+### Streamlined release reviews
+
+Review initial submissions in full. For each update, automate validation and summarize differences from the last approved release. Highlight changes to permissions, licensing, dependencies and publisher identity for closer review. Require maintainer approval for each official catalog release. Publishers may distribute nightly builds directly between reviewed releases.
+
 ### Testing checklist
 
 Ask developers to report the Grid version and platforms tested for this release. Include installation, startup, basic functionality, disabling and re-enabling, removal and upgrades from a previous version where applicable. Record each result as passed, failed, untested or not applicable. Include known issues and untested platforms in the pull request. Developers can submit without access to every platform.
@@ -294,6 +298,10 @@ Connect Grid Editor to developer workspaces so authors can create, edit, debug a
 ## Future · Graphical submission tool
 
 Explore a form in Grid or on the web with a live preview of how the module will appear in Browse. Use the same listing format, validation rules and maintainer review process as the terminal wizard.
+
+## Future · Trusted publisher automation
+
+Explore explicit, revocable authorization for qualifying publishers to distribute signed updates automatically within maintainer-defined limits. Verify signatures and run automated checks for every release. Route changes outside the authorized scope to manual review.
 
 ## Future · Custom release channels
 
