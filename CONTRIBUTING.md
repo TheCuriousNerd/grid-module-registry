@@ -143,6 +143,8 @@ Promotion preserves the exact release, including any prerelease suffix in its ma
 
 ## Review
 
+We [review every module by the same standards](GOVERNANCE.md#development-tools-and-review). No AI development disclosure is required. If your module uses AI at runtime, apply the usual privacy and service disclosures. For example, if a user can send a drawing to a hosted model, explain what leaves the device, which service receives it, what permissions it needs and any account or usage costs. Distinguish local processing from optional online features.
+
 New and relisted modules receive a full review. For an update, explain what changed, how you tested it and any impact on saved data. You may distribute nightly builds directly between approved registry releases.
 
 Open **Check catalog → Summary** on the pull request to compare the proposed listings with the approved catalog. The comparison highlights changes to publisher identity, license, declared access and privacy, runtime and dependencies, source location and signature metadata. Investigate each flag and inspect the source even when declarations are unchanged. Publisher ID changes remain blocked. The maintainer approves every official catalog change.

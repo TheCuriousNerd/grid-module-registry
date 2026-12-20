@@ -12,6 +12,12 @@ A free module may connect to an independent service that charges for access or u
 
 This policy applies only to the official catalog. Developers can distribute paid modules directly or through independent registries under their own policies.
 
+### Development tools and review
+
+The same eligibility, quality, security and licensing standards apply to every module, including AI-assisted and AI-generated work. Developers do not need to disclose whether they used AI to build a module. The submitter remains responsible for the contribution and the accuracy of its disclosures.
+
+Reviewers consider how well the module serves its stated purpose, how it handles errors and how easily others can test and maintain it. Community members are encouraged to reproduce issues and suggest improvements. Report sensitive findings through the [private reporting route](README.md#report-a-problem).
+
 ### Grounds for declining or removing a listing
 
 - Malware, credential theft or deliberately destructive behavior.
