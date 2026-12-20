@@ -1,6 +1,12 @@
 # Grid Zero Module Registry governance
 
-Anyone with repository access can propose listings, test changes, discuss policy and review pull requests. Alexander Strupinski (TheCuriousNerd) maintains the official catalog and is the only person authorized to merge into main. Community reviews inform that decision. No additional approving review is required.
+Anyone with repository access can nominate modules, test changes, discuss policy and review pull requests. Alexander Strupinski (TheCuriousNerd) maintains the official catalog and is the only person authorized to merge into main. Community reviews inform that decision. No additional approving review is required.
+
+## Community nominations
+
+Anyone can [nominate a publicly available module](CONTRIBUTING.md#nominate-a-module). Check for duplicates, identify the original publisher and invite them to participate. Verify agreement through an established publisher account or the source repository before accepting a submission from a representative. A publisher’s own listing PR can serve as confirmation. Record the outcome without exposing private correspondence.
+
+A nomination never adds a module to the catalog. Silence leaves it unlisted. Close declined nominations and respect the publisher’s choice. After confirmation, follow the normal full review and maintainer approval process. Only reuse nomination text or media when the submitter has the necessary rights.
 
 ## How a listing is accepted
 

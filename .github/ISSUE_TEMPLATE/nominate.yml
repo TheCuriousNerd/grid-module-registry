@@ -1,0 +1,32 @@
+name: Nominate a module
+description: Suggest a publicly available Grid module for publisher confirmation and review.
+title: "[Nomination] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues and listings first. A nomination starts a conversation.
+        The publisher must agree before a listing can proceed to review.
+        Use public information only. Keep credentials, private contact details and security reports out of this form.
+  - type: input
+    id: module-name
+    attributes:
+      label: Module name
+      placeholder: Sketchbook
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public repository or publisher page
+      description: Link to the original project so the maintainer can identify its publisher.
+      placeholder: https://github.com/example/sketchbook
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What does it do?
+      description: In your own words, explain how someone would use this module in Grid.
+    validations:
+      required: true

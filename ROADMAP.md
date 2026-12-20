@@ -152,6 +152,10 @@ When a release is confirmed malicious or compromised, delist the affected releas
 
 Grid should warn users whose installed copies match the advisory and offer to disable or remove the module. The user decides what to do. Delisting alone should never disable an installation or flag unaffected releases.
 
+## Alpha · Community nominations
+
+Anyone can [nominate a public module](CONTRIBUTING.md#nominate-a-module) through GitHub Issues. Require publisher confirmation and a reviewed, certified pull request before listing it.
+
 ## Alpha · Simple listings
 
 A short description and links to the publisher’s repository and source are enough to introduce a module. Keep the [submission requirements](CONTRIBUTING.md#what-to-provide) focused on identity, compatibility, rights and safety. Developers can include optional materials in the submission or project README. A listing can stand on its own without a screenshot, video or promotional page.

@@ -2,6 +2,12 @@
 
 A listing points to your independently hosted client. You can also distribute a module directly or run your own registry. No promotional materials or registry account are required.
 
+## Nominate a module
+
+If someone else publishes a module you would like to see listed, search the catalog and existing issues first. Open a [module nomination](https://github.com/TheCuriousNerd/grid-module-registry/issues/new?template=nominate.yml) with the module name, a public project link and a short description in your own words. No fork, code upload or contributor certification is needed to nominate a module.
+
+The maintainer invites the publisher to confirm interest. The publisher can open the listing PR or authorize someone to submit it. Link the nomination and confirmation in the PR. The submitter certifies their own contribution. The publisher continues hosting the module and controlling distribution. See [how nominations are reviewed](GOVERNANCE.md#community-nominations).
+
 ## Generate a draft
 
 Work in a branch of this registry with Node.js 22 or newer. Run commands from the repository root. No package installation is needed. Choose a new filename outside the checkout for your draft.
