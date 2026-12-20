@@ -2,11 +2,20 @@
 
 ## Alpha · Pinned releases
 
-Publishers host their modules. The default registry stores listing metadata, an exact source revision and the SHA-256 integrity pin for the reviewed client entry. Each listing identifies one version. Pushing a change to the publisher’s default branch leaves the listed version unchanged.
+Publishers host their modules. The default registry stores listing metadata, an exact source revision and the SHA-256 integrity pin for the reviewed client entry. Each listing identifies one default release and may include other release channels. Pushing a change to the publisher’s default branch leaves the listed version unchanged.
 
 For a GitHub listing, use a full commit ID and a separate path. Reviewers check that the revision exists, matches the module version and yields the expected hash. The offline validator checks pin syntax. It cannot establish which bytes a remote host serves.
 
 If a publisher removes a release, new installations may fail. The registry cannot recover the file from its hash. Removing a listing leaves installed copies in place.
+
+## Alpha · Cached registry browsing
+
+Plan for Module Hub to keep the last successfully validated catalog for each configured registry across restarts. Grid Zero 0.0.42 does not yet provide this fallback.
+
+- Keep listings visible while refreshing. Replace the cache and its timestamp together only after validating the complete response. A valid empty catalog clears the previous listings.
+- If the registry is unreachable or a response fails validation, retain the last valid copy. Label it as cached, show the last successful refresh and warn that listings and security information may be outdated.
+- Retry when connectivity returns and offer manual refresh. With no cache, show that the registry is unavailable. Keep bundled modules and installed copies available independently.
+- Before installing or updating from a cached listing, refresh and validate the registry, confirm the selected release is still offered and verify the downloaded code against its current integrity pin. If the release changed, show the changes for review. If verification fails, leave installed copies untouched.
 
 ## Alpha · Version history and rollback
 
@@ -396,6 +405,10 @@ Let developers declare the versioned interfaces their modules implement. Allow d
 Evaluate declared requirements against the current hardware, input devices, client APIs and server capabilities. Show which requirements are missing or unknown and which features remain usable. Keep publisher platform guidance visible alongside the result.
 
 Let modules declare individual APIs, interface versions and device capabilities. Clients should check what the running environment provides, including replacements supplied by custom core images and independent clients. For example, a drawing module could require spatial rendering and optionally use pressure input. A compatible implementation should be able to satisfy those requirements under its own name.
+
+## Future · Offline registry mirrors
+
+Let users opt in to downloading a complete catalog and all packages permitted for redistribution. Support offline installation, LAN distribution and self-hosted mirrors. Identify entries whose files are unavailable or excluded. Show the snapshot date and apply the [archival mirror safeguards](#future--optional-archival-mirrors) to each included release. Verify package integrity before offline installation.
 
 ## Future · Optional archival mirrors
 
