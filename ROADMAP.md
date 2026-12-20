@@ -114,6 +114,12 @@ Identify a module by its publisher and module ID. Use verified control of the pu
 
 Different registries can list the same module. Group their listings only when the publisher and module ID match. A matching ID alone never authorizes an update. If another publisher uses the same ID, show the conflict and prevent silent replacement. If ownership is uncertain, keep the installed copy and ask the user to review the source.
 
+## Alpha · Linked forks and alternatives
+
+Let publishers link to another module by publisher and module ID and describe the relationship as **Fork of**, **Alternative to**, **Successor to**, **Compatible replacement for** or **Extension of**. Explain the scope of compatibility, such as which drawing formats a fork can read.
+
+Each listing keeps its own publisher, module ID, permissions and update channel. A relationship alone never transfers trust, replaces an installation or satisfies a dependency.
+
 ## Alpha · Verified publisher transfers
 
 Keep the module ID only when both publishers confirm the handoff and the maintainer verifies source control and approves it. Record the previous publisher, successor, effective release and approval publicly. Preserve the publisher attribution on every historical release. If the original publisher is unavailable, require a fork with a new ID.
@@ -284,6 +290,10 @@ Let both publishers sign a handoff binding the module ID, outgoing and incoming 
 ## Future · Advanced dependency resolution
 
 Explore how to resolve nested dependencies, detect cycles and find versions that satisfy several modules at once. When requirements conflict, explain which modules need incompatible versions and let the user review possible solutions before changing an existing installation.
+
+## Future · Interchangeable module providers
+
+Let developers declare the versioned interfaces their modules implement. Allow dependent modules and spaces to request an interface and users to choose a compatible provider. Check interface requirements and permissions before switching. For example, two independent file managers could provide the same file selection interface without sharing a module ID.
 
 ## Future · Granular capability detection
 
