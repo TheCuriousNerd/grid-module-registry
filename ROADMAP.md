@@ -22,6 +22,16 @@ Before installing anything, show one review prompt that distinguishes the reques
 
 When removing a module, keep dependencies that other installed modules still use.
 
+## Alpha · Module identity across registries
+
+Identify a module by its publisher and module ID. Use verified control of the publisher’s source repository as evidence of identity. Record the publisher, repository and registry used at installation so users can trace where an update comes from.
+
+Different registries can list the same module. Group their listings only when the publisher and module ID match. A matching ID alone never authorizes an update. If another publisher uses the same ID, show the conflict and prevent silent replacement. If ownership is uncertain, keep the installed copy and ask the user to review the source.
+
+## Future · Cryptographic publisher identities
+
+Explore portable publisher keys so users can verify continuity across repository moves, self-hosted distribution and independent registries. Design for key rotation, recovery and revocation. Keep publisher identity separate from a registry’s review of a particular release.
+
 ## Future · Advanced dependency resolution
 
 Explore how to resolve nested dependencies, detect cycles and find versions that satisfy several modules at once. When requirements conflict, explain which modules need incompatible versions and let the user review possible solutions before changing an existing installation.
