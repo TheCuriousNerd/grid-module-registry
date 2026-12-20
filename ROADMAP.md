@@ -54,6 +54,12 @@ Grid Zero 0.0.42 already preserves registered profile data on uninstall and offe
 
 Add a **Data Management** section to the Cyberdeck. Show storage use by module for the current profile, including data left by uninstalled modules. Let users export or explicitly remove retained data without silently reinstalling or running removed code. Preserve objects, files and component data belonging to saved spaces across all three choices.
 
+## Alpha · Encrypted module data transfers
+
+Provide a standard encrypted export and import flow in Cyberdeck Data Management. Let users move settings and saved content between installations or restore them after reinstalling a module. Support exporting one module, a selection or all module data for the active profile. Let users include selected module data in a portable profile backup.
+
+Exclude credentials, authentication tokens and device-specific secrets by default. Before importing, show which modules and data are included, identify existing data that would be replaced and ask for confirmation before overwriting it.
+
 ## Alpha · Direct and peer-to-peer module sharing
 
 Let users share a module through Grid’s file transfers, including on a local network without internet access, when its license permits redistribution and the sender can meet its conditions. If permission is unclear or redistribution is prohibited, share a link to the authorized source instead.
@@ -81,6 +87,10 @@ A short description and links to the publisher’s repository and source are eno
 ## Alpha · Categories and tags
 
 Use [one primary category](CONTRIBUTING.md#categories-and-tags) per listing and optional tags chosen by the publisher. Plan for alphabetical browsing by default. As the catalog grows, add filters for compatibility, license and publisher verification.
+
+## Future · Optional decentralized synchronization
+
+Let users opt in to synchronizing selected module data directly between their devices, through self-hosted storage or through a provider they trust. Keep local use and encrypted transfers available without an official Grid account. Explore how to handle conflicting offline changes and revoke a device’s access.
 
 ## Future · Optional archival restoration
 
