@@ -20,6 +20,8 @@ Found someone else's module? [Nominate it for review](CONTRIBUTING.md#nominate-a
 
 ## Using the catalog
 
+The registry launched with an empty catalog. If **Registries and GitHub** shows **0 modules** for the default registry, Grid loaded the catalog successfully and there are no external listings yet. The three bundled modules still appear in Browse.
+
 Browse reads the catalog anonymously. If a registry is private, unavailable or rate limited, the bundled modules remain available. You can also add an independent registry or review a module directly from its GitHub URL in **Registries and GitHub**.
 
 Select **Review & install** to inspect the client source before installation. A listing does not guarantee safety. Modules can run with broad access to Grid. A source hash identifies the reviewed code and cannot establish what that code does. Review changes before installing updates.
