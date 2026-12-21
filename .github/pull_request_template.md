@@ -1,22 +1,22 @@
 ## What changes?
 
-Give the module ID, version, primary category and a short description. Tags are optional. Which runtime versions and dependencies does it need? Is this a new listing, update, removal or registry change?
+Identify the release and summarize any changes missing from the generated notes. Highlight breaking changes, new permissions and saved-data migrations where applicable.
+
+For a voluntary withdrawal, give the module ID and link the publisher request or identify yourself as the publisher. Keep suspected security incidents private.
 
 ## Source and rights
 
-Name the publisher and link the repository, source revision and license. How are you associated with the project?
+Link the exact source revision and license. How are you associated with the publisher? Mention any redistribution conditions.
 
-## Access and data
+For nominated modules, link the nomination and explain how the publisher confirmed the listing or authorized you to submit it.
 
-What permissions, storage, network services or server add-ons does the module use? What happens to user data during updates or removal?
+For community corrections, cite the source of the correction and explain permission for any screenshots. For changes to donations, support contacts or other sensitive information, where can the maintainer verify publisher authorization?
 
-## Verification
+## Access and verification
 
-How did you check the client hash? Which Grid version and platforms did you test? Include steps to reproduce the result and any untested behavior.
+Confirm that all module features are free. Identify any paid external services and whether they are required. Highlight sensitive permissions, optional dependencies or changed disclosures. How did you verify the client hash? Which Grid version and platforms did you test? Include any untested behavior.
 
-Optional extras such as demos, documentation, changelogs or support links are welcome. A link to your README is enough.
-
-Use **N/A** for questions that do not apply. Keep secrets and private user data out of the PR.
+Use **N/A** where appropriate. Keep credentials and private user data out of the PR.
 
 ## Contributor certification
 

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Private security, privacy or dispute report
+    url: https://github.com/TheCuriousNerd/grid-module-registry/blob/main/README.md#report-a-problem
+    about: Email grid@thecuriousnerd.com for suspected malware, privacy violations or sensitive disputes.

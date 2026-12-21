@@ -1,0 +1,24 @@
+name: Report incorrect listing information
+description: Suggest a correction to a module description, category or public link.
+title: "[Listing] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public report.** For suspected malware, privacy violations or sensitive disputes, email [grid@thecuriousnerd.com](mailto:grid@thecuriousnerd.com) instead.
+        Leave out credentials, private links, personal information and unredacted logs.
+  - type: input
+    id: module
+    attributes:
+      label: Module name or ID
+      description: Include the publisher, release version and channel if known.
+      placeholder: Sketchbook 1.1.0 by Example
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What needs correcting?
+      description: Describe the current information and the correction. Include a public source if available.
+    validations:
+      required: true

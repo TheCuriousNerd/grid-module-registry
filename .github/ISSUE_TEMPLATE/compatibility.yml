@@ -1,0 +1,31 @@
+name: Report a compatibility problem
+description: Report a module that fails on a particular Grid version, platform or configuration.
+title: "[Compatibility] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public report.** For suspected malware, privacy violations or sensitive disputes, email [grid@thecuriousnerd.com](mailto:grid@thecuriousnerd.com) instead.
+        Leave out credentials, private links, personal information and unredacted logs.
+  - type: input
+    id: module
+    attributes:
+      label: Module name or ID
+      description: Include the publisher, release version and channel if known.
+      placeholder: Sketchbook 1.1.0 by Example
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Grid version and platform
+      placeholder: Grid Zero 0.0.42 on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What did you expect and what happened?
+      description: Include brief steps to reproduce and any relevant module dependencies. Use example data.
+    validations:
+      required: true

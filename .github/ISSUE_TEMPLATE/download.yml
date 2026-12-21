@@ -1,0 +1,24 @@
+name: Report a broken download
+description: Report a missing release, broken public link or download error.
+title: "[Download] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public report.** For suspected malware, privacy violations or sensitive disputes, email [grid@thecuriousnerd.com](mailto:grid@thecuriousnerd.com) instead.
+        Leave out credentials, private links, personal information and unredacted logs.
+  - type: input
+    id: module
+    attributes:
+      label: Module name or ID
+      description: Include the publisher, release version and channel if known.
+      placeholder: Sketchbook 1.1.0 by Example
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: What happened when you tried to download it?
+      description: Include the public project link or a short, redacted error message if available. Omit private URLs and access tokens.
+    validations:
+      required: true

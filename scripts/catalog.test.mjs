@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: MIT
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pin, validate } from './catalog.mjs';
 
 const encode = modules => Buffer.from(JSON.stringify({ format: 'grid-module-registry', version: 1, modules }));
-const entry = { id: 'ext.example', name: 'Example', integrity: pin(Buffer.from('hello')),
-  repository: 'https://github.com/owner/project/tree/v1.0.0', path: 'modules/example' };
+const entry = JSON.parse(readFileSync(new URL('../examples/listing.json', import.meta.url)));
+const direct = {...entry,id:'ext.other',repository:undefined,path:undefined,revision:'a'.repeat(40),
+  publisher:{id:'https://example.org',name:'Example'},url:'https://example.org/v1/client.js'};
 
 test('empty index and both source forms', () => {
   assert.equal(validate(encode([])), 0);
-  assert.equal(validate(encode([entry, {id: 'ext.two', name: 'Other', integrity: entry.integrity,
-    url: 'https://example.org/client.js'}])), 2);
+  assert.equal(validate(encode([entry, direct])), 2);
 });
 test('reject duplicate IDs and size violations', () => {
   assert.throws(() => validate(encode([entry, entry])), /duplicate/);
@@ -30,7 +31,7 @@ test('reject invalid records', () => {
   }
 });
 test('pin UTF-8 text as decoded by Grid, preserving line endings', () => {
-  assert.equal(entry.integrity,'sha256-2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824');
+  assert.equal(pin(Buffer.from('hello')),'sha256-2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824');
   assert.equal(pin(Buffer.from('\ufeffhello')),entry.integrity);
   assert.notEqual(pin(Buffer.from('a\r\n')),pin(Buffer.from('a\n')));
 });

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { readFileSync } from 'node:fs';
+import { existsSync, realpathSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 export function certified(body, template) {
@@ -17,7 +17,7 @@ export function certified(body, template) {
   return lines.slice(index + 1).join('\n').trim().replace(/^- \[X\]/, '- [x]') === checked;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
   const template = readFileSync(new URL('../.github/pull_request_template.md', import.meta.url), 'utf8');
   if (!certified(event.pull_request?.body, template)) {
