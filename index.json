@@ -13,7 +13,7 @@
         "tabletop",
         "RPG"
       ],
-      "repository": "https://github.com/TheCuriousNerd/grid-dice-tray/tree/7b0e971e065f3bc05912db262cbde54fa79380f6",
+      "repository": "https://github.com/TheCuriousNerd/grid-dice-tray/tree/5b3d064d85b6882a5a9243113204301d1bbbde7f",
       "integrity": "sha256-993414027bd909c5054d1ceb9cd7e053237d2197a238e32524ae886c509f77d6",
       "maturity": "beta",
       "maintenance": "active",
@@ -25,14 +25,14 @@
         "mobile": "untested",
         "webxr": "untested"
       },
-      "limitations": "Client-local dice and history. The quick picker, toolbar actions and direct settings link require Grid PR #501. Use Cyberdeck or the roll command on Grid 0.0.42. Remove the earlier ext.dice-tray installation before installing this ID. Preferences and toolbar pins do not migrate.",
+      "limitations": "Client-local dice and history. The quick picker, toolbar actions and direct settings link require Grid PR #501. Use Cyberdeck or the roll command on Grid 0.0.42.",
       "publisher": {
         "id": "github:thecuriousnerd",
         "name": "TheCuriousNerd"
       },
       "license": {
         "name": "MIT",
-        "url": "https://github.com/TheCuriousNerd/grid-dice-tray/blob/7b0e971e065f3bc05912db262cbde54fa79380f6/LICENSE.md",
+        "url": "https://github.com/TheCuriousNerd/grid-dice-tray/blob/5b3d064d85b6882a5a9243113204301d1bbbde7f/LICENSE.md",
         "redistribution": "permitted"
       },
       "compatibility": {
@@ -78,7 +78,7 @@
         "server": "none"
       },
       "links": {
-        "documentation": "https://github.com/TheCuriousNerd/grid-dice-tray/blob/7b0e971e065f3bc05912db262cbde54fa79380f6/README.md"
+        "documentation": "https://github.com/TheCuriousNerd/grid-dice-tray/blob/5b3d064d85b6882a5a9243113204301d1bbbde7f/README.md"
       }
     }
   ]
