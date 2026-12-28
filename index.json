@@ -1,5 +1,85 @@
 {
   "format": "grid-module-registry",
   "version": 1,
-  "modules": []
+  "modules": [
+    {
+      "id": "ext.dice-tray",
+      "name": "Dice Tray",
+      "version": "0.1.0",
+      "description": "Roll d4 through d100 with Grid physics, modifiers and a local roll history.",
+      "category": "Games & Entertainment",
+      "tags": [
+        "dice",
+        "tabletop",
+        "RPG"
+      ],
+      "repository": "https://github.com/TheCuriousNerd/grid-dice-tray/tree/2d6de8f8488469de304bf0d9bf2d520707c3c83e",
+      "integrity": "sha256-ececfbc5e8135ac6d217c9314743ac5eda5e8cf13bf5c8d223ff05704a58c5e3",
+      "maturity": "beta",
+      "maintenance": "active",
+      "platforms": {
+        "windows": "untested",
+        "macos": "supported",
+        "linux": "untested",
+        "browser": "limited",
+        "mobile": "untested",
+        "webxr": "untested"
+      },
+      "limitations": "Client-local dice and history. The quick picker, toolbar actions and direct settings link require Grid PR #501. Use Cyberdeck or the roll command on Grid 0.0.42.",
+      "publisher": {
+        "id": "github:thecuriousnerd",
+        "name": "TheCuriousNerd"
+      },
+      "license": {
+        "name": "MIT",
+        "url": "https://github.com/TheCuriousNerd/grid-dice-tray/blob/2d6de8f8488469de304bf0d9bf2d520707c3c83e/LICENSE.md",
+        "redistribution": "permitted"
+      },
+      "compatibility": {
+        "runtime": ">=0.0.42 <=0.0.44",
+        "required": [
+          {
+            "id": "core.ui",
+            "range": "*"
+          },
+          {
+            "id": "core.scene",
+            "range": "*"
+          },
+          {
+            "id": "core.physics",
+            "range": "*"
+          },
+          {
+            "id": "core.console",
+            "range": "*"
+          }
+        ],
+        "optional": [
+          {
+            "id": "core.audio",
+            "range": "*"
+          },
+          {
+            "id": "core.webxr",
+            "range": "*"
+          }
+        ]
+      },
+      "privacy": {
+        "execution": "unrestricted",
+        "data": "Uses pointer input, scene and physics for local rolls. Stores size and keep preferences. Grid saves widget placement and visibility.",
+        "network": "none",
+        "hardware": "none",
+        "collection": "none",
+        "retention": "Rolls and dice last for the session. Preferences remain in the local profile until cleared.",
+        "accounts": "none",
+        "subscriptions": "none",
+        "server": "none"
+      },
+      "links": {
+        "documentation": "https://github.com/TheCuriousNerd/grid-dice-tray/blob/2d6de8f8488469de304bf0d9bf2d520707c3c83e/README.md"
+      }
+    }
+  ]
 }
